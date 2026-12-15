@@ -1045,7 +1045,22 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
   .p3-name { display: none; }
 }
 
-/* Jerry a little smaller in front of the 3D plant, so more of the plant shows (feet stay on the floor) */
-.scene.has-3d .outfit-safety .outfit-img, .scene.has-3d .outfit-safety .outfit-blink { scale: .8; transform-origin: 50% 100%; }
-.scene.has-3d[data-mode="plant"] .bubble { top: 24%; }
-@media (max-width: 620px) { .scene.has-3d[data-mode="plant"] .bubble { top: 14%; } }
+/* Jerry in front of the 3D plant: small, standing in the open gap between steelmaking and the
+   ladle turret, so he covers no machine in any of the four layouts (BF-BOF / EAF x continuous / ingot).
+   The 3D view fits the plant to the box width, so his size and place follow --p3w (the box width),
+   not the 720 x 480 drawing. Feet stay on the floor at the front edge. */
+.scene.has-3d .portal-wrap {
+  --p3w: min(1440px, calc(100vw - 24px));
+  --jx: calc(var(--p3w) * .039);                  /* centre of the gap, right of the plant's middle */
+  --jw: max(34px, calc(var(--p3w) * .064));       /* picture width (the cartoon fills about 89% of it) */
+  --jh: calc(var(--jw) * 866 / 327);              /* picture height */
+}
+.scene.has-3d .outfit-safety .outfit-img, .scene.has-3d .outfit-safety .outfit-blink {
+  left: calc(50% + var(--jx) - var(--jw) / 2);
+  top: auto; bottom: calc(var(--u) * -3);
+  width: var(--jw);
+}
+.scene.has-3d[data-mode="plant"] .bubble {
+  left: calc(50% + var(--jx) + var(--jw) * .3);
+  top: auto; bottom: calc(var(--jh) - var(--u) * 3 - 12px);
+}
