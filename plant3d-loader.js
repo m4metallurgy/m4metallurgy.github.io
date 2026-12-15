@@ -14,7 +14,7 @@
     box.remove();
   }
   window.addEventListener('m4-plant3d-failed', fail);
-  var V = '?v=20261215'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
+  var V = '?v=20261215b'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
   function load(src, next) {
     var s = document.createElement('script');
     s.src = src + V;
@@ -26,7 +26,9 @@
     var on = scene.getAttribute('data-mode') === 'plant';
     if (on && state === 'idle') {
       state = 'loading';
-      load('vendor/three.min.js', function () {
+      // building the plant keeps the browser busy for a moment: start once Jerry has changed
+      // and the desk has faded, so the switch doesn't freeze half-way with the desk still showing
+      setTimeout(function () { load('vendor/three.min.js', function () {
         load('vendor/three-room-environment.js', function () {
           load('plant3d.js', function () {
             if (state === 'failed') return;
@@ -35,7 +37,7 @@
             sync();
           });
         });
-      });
+      }); }, 360);
       return;
     }
     if (state === 'ready') {

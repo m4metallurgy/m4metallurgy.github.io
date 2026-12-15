@@ -109,25 +109,32 @@
 
   /* ---------- desk mode / plant mode ---------- */
   function mode() { return scene.getAttribute('data-mode'); }
-  function setMode(next) {
+  function setMode(next, instant) {
     if (next === mode()) return;
     closePop();
     hideLabel();
     scene.setAttribute('data-mode', next);
     if (corner) corner.hidden = next !== 'plant'; // the lamp is hidden in the plant: show the corner switch there
     var outfit = next === 'plant' ? 'safety' : 'casual';
-    btn.classList.remove('hop');
-    void btn.offsetWidth; // restart the hop animation
-    btn.classList.add('hop');
-    setTimeout(function () {
+    function swap() {
       outfits.casual.classList.toggle('is-on', outfit === 'casual');
       outfits.safety.classList.toggle('is-on', outfit === 'safety');
-    }, reduceMotion ? 0 : 140);
+    }
+    if (instant) { // opening the page straight into the plant: no hop, no fade from the desk
+      scene.classList.add('no-fade');
+      swap();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { scene.classList.remove('no-fade'); }); });
+    } else {
+      btn.classList.remove('hop');
+      void btn.offsetWidth; // restart the hop animation
+      btn.classList.add('hop');
+      setTimeout(swap, reduceMotion ? 0 : 140);
+    }
     say(nextLine(outfit));
     if (next === 'plant') startReadouts(); else stopReadouts();
   }
   // the process pages link back with index.html#plant: open straight into plant mode
-  if (location.hash === '#plant') setTimeout(function () { setMode('plant'); }, 0);
+  if (location.hash === '#plant') setTimeout(function () { setMode('plant', true); }, 0);
   btn.addEventListener('click', function () {
     setMode(mode() === 'plant' ? 'office' : 'plant');
     // re-label once the new outfit is showing
@@ -374,8 +381,8 @@
   }
   function stopReadouts() { clearInterval(readTimer); readTimer = 0; }
 
-  // say hi when the page opens
-  setTimeout(function () { say(lines.casual[0]); }, 700);
+  // say hi when the page opens (at the desk; in the plant he has already said his plant line)
+  setTimeout(function () { if (mode() !== 'plant') say(lines.casual[0]); }, 700);
 
   /* ---------- metals shelf ---------- */
   var tiles = document.querySelectorAll('.el');
