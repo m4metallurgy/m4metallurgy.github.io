@@ -36,7 +36,7 @@
 .cx-fig .cu    { fill: #c77b44; }
 .cx-fig .water { fill: none; stroke: #4dabf7; stroke-width: 2.5; stroke-linecap: round; }
 .cx-fig text   { fill: var(--text); font-size: 13px; }
-.cx-fig .lbl   { font-weight: 700; }
+.cx-fig .lbl   { font-weight: 700; fill: #1f1b17; } /* sits on the grey steel in both themes */
 
 .cx-watch {
   display: inline-block; margin-top: 4px; padding: 8px 14px;

@@ -14,9 +14,10 @@
     box.remove();
   }
   window.addEventListener('m4-plant3d-failed', fail);
+  var V = '?v=20261215'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
   function load(src, next) {
     var s = document.createElement('script');
-    s.src = src;
+    s.src = src + V;
     s.onload = next;
     s.onerror = fail;
     document.body.appendChild(s);

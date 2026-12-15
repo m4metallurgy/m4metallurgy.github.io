@@ -41,6 +41,7 @@
 .fc-svg .ll[data-id="H2"] { fill: var(--h2); }
 .fc-svg .ll.is-red { fill: var(--red-ln); font-weight: 700; }
 .fc-svg .ll.is-ox { fill: var(--ox-ln); font-weight: 700; }
+[data-theme="light"] .fc-svg .ll.is-ox { fill: #c05f00; } /* a shade darker than the line, readable on white */
 .fc-svg .ll.on { fill: var(--hot); font-weight: 700; }
 
 .fc-svg .mk { fill: var(--card); stroke: var(--text); stroke-width: 1.2; }

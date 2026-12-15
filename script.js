@@ -114,6 +114,7 @@
     closePop();
     hideLabel();
     scene.setAttribute('data-mode', next);
+    if (corner) corner.hidden = next !== 'plant'; // the lamp is hidden in the plant: show the corner switch there
     var outfit = next === 'plant' ? 'safety' : 'casual';
     btn.classList.remove('hop');
     void btn.offsetWidth; // restart the hop animation

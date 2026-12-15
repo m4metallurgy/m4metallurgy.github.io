@@ -639,7 +639,7 @@
   function loadVoice() {
     return voice || (voice = new Promise(function (ok, fail) {
       var s = el('script');
-      s.src = 'vendor/mespeak.js';
+      s.src = 'vendor/mespeak.js?v=20261215';
       s.onload = function () { ok(window.meSpeak); };
       s.onerror = function () { voice = null; fail(new Error('The voice file vendor/mespeak.js is missing, so no audio could be made.')); };
       document.head.appendChild(s);

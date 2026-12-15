@@ -10,11 +10,16 @@
   <meta name="robots" content="noindex, nofollow">
   <title>m4metallurgy</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261215">
+  <script src="theme.js?v=20261215"></script>
 </head>
 <body>
-  <!-- light / dark: click the hanging lamp in the picture -->
+  <!-- light / dark: click the hanging lamp in the picture. In the plant the lamp is hidden,
+       so this button (top right) does it there; script.js shows it only in plant mode. -->
+  <button class="theme-toggle plant-theme" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode" hidden>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
 
   <main>
     <!-- ============ HERO: Jerry's desk, and the steel plant (click Jerry to switch) ============
@@ -832,9 +837,9 @@
     <p>Operators watch casting speed, mould level and temperatures here, and adjust speed and cooling to keep the strand healthy.</p>
   </template>
 
-  <script src="world-map.js"></script>
-  <script src="world.js"></script>
-  <script src="script.js"></script>
-  <script src="plant3d-loader.js"></script>
+  <script src="world-map.js?v=20261215"></script>
+  <script src="world.js?v=20261215"></script>
+  <script src="script.js?v=20261215"></script>
+  <script src="plant3d-loader.js?v=20261215"></script>
 </body>
 </html>
