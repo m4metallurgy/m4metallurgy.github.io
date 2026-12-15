@@ -1,0 +1,103 @@
+/* Global metal production page (metal-production.html).
+   Colours, fonts and cards come from styles.css and concept.css. Chart colours are checked for colour-blind safety. */
+.mp {
+  --mp-bar: #257de0;
+  --mp-seg-1: #257de0;
+  --mp-seg-2: #f47230;
+  --mp-seg-3: #00b894;
+  --mp-track: #efe7db;
+  --mp-ink-2: #6b6259;
+}
+[data-theme="dark"] .mp {
+  --mp-bar: #338ced;
+  --mp-seg-1: #338ced;
+  --mp-seg-2: #e76624;
+  --mp-seg-3: #00a888;
+  --mp-track: #34302a;
+  --mp-ink-2: #a1968a;
+}
+
+.mp-head { display: flex; align-items: center; gap: 18px; }
+.mp-head .cx-shelf img { height: 120px; }
+.mp-asof { margin: 6px 0 0; color: var(--muted); }
+.mp-sub { margin: -4px 0 14px; font: 14px var(--sans); color: var(--mp-ink-2); }
+.mp-note { margin: 14px 0 0; font-size: 16px; }
+
+/* headline numbers */
+.mp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.mp-tile { padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.mp-tile p { margin: 0; }
+.mp-tile-label { font: 600 13px var(--sans); color: var(--mp-ink-2); }
+.mp-tile-value { margin: 4px 0 2px !important; font: 650 27px/1.1 var(--sans); white-space: nowrap; color: var(--text); letter-spacing: -.01em; }
+.mp-tile-delta { font: 13px var(--sans); color: var(--mp-ink-2); }
+
+/* bar charts (drawn by metal-production.js from the tables) */
+.mp-bars { display: grid; gap: 6px; font: 14px var(--sans); }
+.mp-row {
+  display: grid; grid-template-columns: minmax(110px, 34%) 1fr; align-items: center; gap: 10px;
+  padding: 2px 4px; margin: 0 -4px;
+  border-radius: 6px;
+  outline: none;
+}
+.mp-row:hover, .mp-row:focus-visible { background: var(--accent-soft); }
+.mp-row:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.mp-name { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-name small { color: var(--mp-ink-2); font-size: 12.5px; }
+.mp-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mp-bar {
+  height: 16px; width: 0;
+  background: var(--mp-bar);
+  border-radius: 0 4px 4px 0;          /* square at the baseline, rounded at the data end */
+  transition: width .7s cubic-bezier(.2,.8,.2,1);
+  flex: 0 0 auto;
+}
+.mp-val { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the tall segmented bar: one whole split into parts */
+.mp-seg { display: flex; gap: 2px; height: 28px; margin: 4px 0 10px; }
+.mp-part {
+  display: flex; align-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: #fff; font: 700 13px var(--sans);
+  white-space: nowrap; overflow: hidden;
+  outline: none;
+}
+.mp-part:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+.mp-p1 { background: var(--mp-seg-1); }
+.mp-p2 { background: var(--mp-seg-2); }
+.mp-p3 { background: var(--mp-seg-3); padding: 0; }
+.mp-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font: 13.5px var(--sans); color: var(--mp-ink-2); }
+.mp-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+
+/* the hover tooltip */
+.mp-tip {
+  position: fixed; z-index: 40;
+  max-width: 260px;
+  padding: 7px 10px;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.14);
+  font: 13px/1.4 var(--sans);
+  pointer-events: none;
+}
+.mp-tip b { display: block; }
+
+/* tables (the numbers behind each chart) */
+.mp-table { margin-top: 12px; font: 14px var(--sans); }
+.mp-table summary { cursor: pointer; color: var(--mp-ink-2); font-weight: 600; }
+.mp-table table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.mp-table th, .mp-table td { padding: 5px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.mp-table td + td, .mp-table th + th { text-align: right; font-variant-numeric: tabular-nums; }
+.mp-sources ul { margin: 0 0 8px; padding-left: 20px; }
+.mp-sources li { margin: 4px 0; }
+.mp-sources a { color: var(--steel); }
+[data-theme="dark"] .mp-sources a { color: #8fbbe8; }
+
+@media (max-width: 560px) {
+  .mp-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .mp-head .cx-shelf img { height: 84px; }
+  .mp-row { grid-template-columns: 38% 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .mp-bar { transition: none; } }

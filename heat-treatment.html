@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Heat treatment · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- Concept page: edit the text freely. Each section is a <section class="cx-card">. -->
+  <main class="cx-page">
+    <a class="cx-back" href="concepts.html">← All concepts</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Concept · Physical metallurgy</p>
+      <h1>Heat treatment: quench and temper</h1>
+      <p class="cx-lede">The same piece of steel can be soft and bendy, glass-hard and brittle, or tough and strong. Heating and cooling it in the right way decides which.</p>
+    </header>
+
+    <section class="cx-card cx-analogy">
+      <h2>The everyday analogy</h2>
+      <p>Picture a crowd dancing in a big hall (austenite). Slow the music down and everyone finds a partner and settles into neat rows (pearlite). Cut the lights off suddenly and everyone freezes where they stand, jammed and strained (martensite). Tempering lets them shuffle a little to get comfortable.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Austenitize.</b> Heat the steel into the austenite (γ) range, above the A₃ or A₁ line on the <a href="fe-c.html">iron–carbon diagram</a>, so carbon dissolves.</li>
+        <li><b>Quench.</b> Cool it fast in water, oil or polymer. Carbon has no time to move out, so instead of ferrite and pearlite you get <b>martensite</b>: very hard, strained, and brittle. How fast is fast enough is read from <a href="ttt-cct.html">TTT and CCT diagrams</a>.</li>
+        <li><b>Temper.</b> Reheat to a moderate temperature (roughly 150–650 °C). A little carbon comes out as fine carbides and the strain relaxes, so the steel gives up some hardness and gains a lot of toughness.</li>
+      </ol>
+    </section>
+
+    <section class="cx-card">
+      <h2>The family of treatments</h2>
+      <ul>
+        <li><b>Annealing:</b> slow furnace cooling. Softest, easiest to machine.</li>
+        <li><b>Normalizing:</b> cooling in still air. Finer, more even grains.</li>
+        <li><b>Quench and temper:</b> strong and tough, for shafts, gears, bolts and tools.</li>
+        <li><b>Case hardening:</b> a hard skin on a tough core, for gears and bearings.</li>
+      </ul>
+    </section>
+
+    <section class="cx-card">
+      <h2>Why it matters</h2>
+      <p>Heat treatment lets one steel composition cover very different jobs. It's also where things go wrong: quench too hard and parts crack or distort; temper in the wrong range and some steels turn brittle.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Watch me explain it</h2>
+      <p>I explain this with everyday analogies on my channel.</p>
+      <a class="cx-watch" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">m4metallurgy on YouTube ↗</a>
+    </section>
+
+    <nav class="cx-next" aria-label="More concepts"><a href="agglomeration.html">← Agglomeration: sinter and pellets</a><a href="index.html">Back to my desk →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+</body>
+</html>

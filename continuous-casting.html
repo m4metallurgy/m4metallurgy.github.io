@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Continuous casting · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- Concept page: edit the text freely. Each section is a <section class="cx-card">. -->
+  <main class="cx-page">
+    <a class="cx-back" href="concepts.html">← All concepts</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Concept · Steelmaking</p>
+      <h1>Continuous casting</h1>
+      <p class="cx-lede">Liquid steel is poured into a bottomless, water-cooled copper mould and pulled out underneath as a solid strand, without stopping. The strand is then cut into slabs, blooms or billets.</p>
+    </header>
+
+    <section class="cx-card cx-analogy">
+      <h2>The everyday analogy</h2>
+      <p>Think of squeezing toothpaste out into icy air. The outside sets first and the middle stays soft for a while, so you have to keep it supported until it has set all the way through.</p>
+    </section>
+
+    <figure class="cx-fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="Sketch of a continuous caster: ladle, tundish, oscillating copper mould, curved strand with water sprays and rolls, and a torch cutter.">
+        <path class="steel" d="M60 20 L160 20 L150 80 L70 80 Z"/><path class="ink" d="M60 20 L160 20 L150 80 L70 80 Z"/>
+        <text class="lbl" x="110" y="55" text-anchor="middle">Ladle</text>
+        <rect class="molten" x="106" y="80" width="8" height="26"/>
+        <path class="steel" d="M40 106 L200 106 L188 136 L52 136 Z"/><path class="ink" d="M40 106 L200 106 L188 136 L52 136 Z"/>
+        <text class="lbl" x="120" y="126" text-anchor="middle">Tundish</text>
+        <rect class="molten" x="116" y="136" width="8" height="14"/>
+        <rect class="cu" x="100" y="150" width="40" height="34" rx="3"/><rect class="ink" x="100" y="150" width="40" height="34" rx="3"/>
+        <text x="150" y="172">Copper mould (water-cooled, oscillating)</text>
+        <path d="M120 184 L120 196 Q120 224 190 224 L620 224" fill="none" stroke="#ff9a3c" stroke-width="20" stroke-linecap="butt"/>
+        <path d="M120 184 L120 196 Q120 224 190 224 L620 224" fill="none" stroke="#ffe08a" stroke-width="8" stroke-dasharray="4 10"/>
+        <path class="water" d="M96 196 L84 192 M96 204 L84 206 M150 214 L160 206 M170 240 L176 248"/>
+        <text x="200" y="208">Sprays + rolls: secondary cooling</text>
+        <path class="ink" d="M540 196 L540 212"/><path d="M534 212 L546 212 L540 220 Z" fill="#ffd25a"/>
+        <text x="500" y="190">Torch cutter</text>
+        <text x="380" y="250">Solid strand → slabs, blooms, billets</text>
+      </svg>
+      <figcaption>A simple sketch, not to scale. The liquid core (pale stripes) shrinks until the strand is solid all the way through.</figcaption>
+    </figure>
+
+    <section class="cx-card">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Ladle.</b> Refined liquid steel arrives at about 1550–1600 °C.</li>
+        <li><b>Tundish.</b> A buffer vessel that keeps the flow steady between ladles, so casting never has to stop, and gives inclusions time to float up.</li>
+        <li><b>Mould.</b> A water-cooled copper mould freezes a thin solid shell against its walls. It oscillates up and down, and mould powder melts into a lubricating slag film, so the shell doesn't stick and tear.</li>
+        <li><b>Secondary cooling.</b> Below the mould, rolls support the strand and water sprays keep pulling heat out until the liquid core is gone.</li>
+        <li><b>Cutting.</b> Once the strand is solid all the way through, a torch cuts it to length.</li>
+      </ol>
+      <p class="cx-small">The shell leaving the mould is only a couple of centimetres thick, with liquid steel inside. Slab casters typically run at roughly 1–2 metres per minute.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Why it matters</h2>
+      <p>Before continuous casting, steel was poured into separate ingot moulds that then had to be reheated and rolled down. Casting straight to near-final shape saves energy, time and metal, which is why almost all of the world's steel is now continuously cast.</p>
+      <p>The process also decides the quality of the steel: cracks, inclusions trapped in the shell, and centreline segregation all start here. Peritectic steels (about 0.09–0.17 % C) are the tricky ones: see the <a href="fe-c.html">iron–carbon diagram</a>.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Watch me explain it</h2>
+      <p>I explain this with everyday analogies on my channel.</p>
+      <a class="cx-watch" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">m4metallurgy on YouTube ↗</a>
+    </section>
+
+    <nav class="cx-next" aria-label="More concepts"><a href="fe-c.html">← The iron–carbon phase diagram</a><a href="agglomeration.html">Agglomeration: sinter and pellets →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+</body>
+</html>

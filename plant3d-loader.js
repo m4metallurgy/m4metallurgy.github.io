@@ -1,0 +1,46 @@
+// Loads the 3D steel plant (three.js + plant3d.js) the first time Jerry suits up.
+// Everything comes from this folder. If the browser can't do 3D, the drawn plant stays instead.
+(function () {
+  'use strict';
+  var scene = document.querySelector('.scene');
+  var box = scene && scene.querySelector('.plant3d');
+  if (!box) return;
+  if (!window.WebGLRenderingContext) { box.remove(); return; }
+  scene.classList.add('has-3d');
+  var state = 'idle';
+  function fail() {
+    state = 'failed';
+    scene.classList.remove('has-3d');
+    box.remove();
+  }
+  window.addEventListener('m4-plant3d-failed', fail);
+  function load(src, next) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = next;
+    s.onerror = fail;
+    document.body.appendChild(s);
+  }
+  function sync() {
+    var on = scene.getAttribute('data-mode') === 'plant';
+    if (on && state === 'idle') {
+      state = 'loading';
+      load('vendor/three.min.js', function () {
+        load('vendor/three-room-environment.js', function () {
+          load('plant3d.js', function () {
+            if (state === 'failed') return;
+            if (!window.M4Plant3D) { fail(); return; }
+            state = 'ready';
+            sync();
+          });
+        });
+      });
+      return;
+    }
+    if (state === 'ready') {
+      if (on) window.M4Plant3D.start(); else window.M4Plant3D.stop();
+    }
+  }
+  new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['data-mode'] });
+  sync();
+})();

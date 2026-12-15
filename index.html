@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: this page may only load files from its own folder. No outside scripts,
+       fonts, trackers or network requests are allowed, so nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <!-- light / dark: click the hanging lamp in the picture -->
+
+  <main>
+    <!-- ============ HERO: Jerry's desk, and the steel plant (click Jerry to switch) ============
+         Hover an item to see its label, click it for a pop-up.
+         Pop-up texts live in the <template> blocks further down: edit them freely. -->
+    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the steel plant.">
+
+      <!-- plant mode: a steel-blue wall panel -->
+      <div class="plant-wall" aria-hidden="true"></div>
+
+      <!-- ===== plant mode in 3D (plant3d.js): primary metallurgy left of Jerry, casting right of him =====
+           The machines are drawn in plant3d.js. These buttons sit over them: hover for a label, click for a pop-up.
+           Their labels and pop-ups change with the route (data-label and data-pop are set by plant3d.js). -->
+      <div class="plant3d" data-route="bof" data-cast="cc">
+        <div class="p3-stage"></div>
+        <div class="p3-tags">
+          <button type="button" class="hot p3-tag" data-p3="yard" data-pop="" data-label=""><span class="p3-name">Raw materials</span></button>
+          <button type="button" class="hot p3-tag" data-p3="crush" data-pop="" data-label=""><span class="p3-name">Ore conditioning</span></button>
+          <button type="button" class="hot p3-tag" data-p3="agglo" data-pop="" data-label=""><span class="p3-name">Agglomeration</span></button>
+          <button type="button" class="hot p3-tag" data-p3="furnace" data-pop="" data-label=""><span class="p3-name">Blast furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="stoves" data-pop="" data-label=""><span class="p3-name">Hot blast stoves</span></button>
+          <button type="button" class="hot p3-tag" data-p3="torpedo" data-pop="" data-label=""><span class="p3-name">Torpedo car</span></button>
+          <button type="button" class="hot p3-tag" data-p3="conv" data-pop="" data-label=""><span class="p3-name">Oxygen converter (BOF)</span></button>
+          <button type="button" class="hot p3-tag" data-p3="lf" data-pop="" data-label=""><span class="p3-name">Ladle furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="turret" data-pop="" data-label=""><span class="p3-name">Ladle turret</span></button>
+          <button type="button" class="hot p3-tag" data-p3="tundish" data-pop="" data-label=""><span class="p3-name">Tundish</span></button>
+          <button type="button" class="hot p3-tag" data-p3="mould" data-pop="" data-label=""><span class="p3-name">Mould</span></button>
+          <button type="button" class="hot p3-tag" data-p3="strand" data-pop="" data-label=""><span class="p3-name">Strand &amp; spray cooling</span></button>
+          <button type="button" class="hot p3-tag" data-p3="cutter" data-pop="" data-label=""><span class="p3-name">Torch cutting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="pulpit" data-pop="" data-label=""><span class="p3-name">Control pulpit</span></button>
+          <button type="button" class="hot p3-tag" data-p3="slabyard" data-pop="" data-label=""><span class="p3-name">Slab yard</span></button>
+          <button type="button" class="hot p3-tag" data-p3="ingot" data-pop="" data-label=""><span class="p3-name">Ingot casting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="soak" data-pop="" data-label=""><span class="p3-name">Soaking pits</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="slagbf" data-pop="" data-label=""><span class="p3-name">BF slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="gasbf" data-pop="" data-label=""><span class="p3-name">BF gas cleaning</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="slagbof" data-pop="" data-label=""><span class="p3-name">Converter slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="gasbof" data-pop="" data-label=""><span class="p3-name">Converter gas</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="slageaf" data-pop="" data-label=""><span class="p3-name">EAF slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="dusteaf" data-pop="" data-label=""><span class="p3-name">Fume &amp; dust</span></button>
+        </div>
+        <div class="p3-bar p3-bar-l">
+          <span class="p3-title">Primary metallurgy</span>
+          <span class="p3-switch" role="radiogroup" aria-label="Steelmaking route">
+            <button type="button" role="radio" aria-checked="true" data-route="bof">BF–BOF</button>
+            <button type="button" role="radio" aria-checked="false" data-route="eaf">EAF</button>
+          </span>
+        </div>
+        <div class="p3-bar p3-bar-r">
+          <span class="p3-title">Casting</span>
+          <span class="p3-switch" role="radiogroup" aria-label="Casting">
+            <button type="button" role="radio" aria-checked="true" data-cast="cc">Continuous</button>
+            <button type="button" role="radio" aria-checked="false" data-cast="ingot">Ingot</button>
+          </span>
+        </div>
+      </div>
+
+      <!-- office wall: a clock with your real local time (click: the steel timeline) and a hanging lamp (click: light / dark) -->
+      <div class="office-wall">
+        <div class="clock hot" tabindex="0" role="button" data-pop="timeline" data-label="Steel through the ages" aria-label="Clock with your local time. Click for the timeline of steel.">
+          <svg viewBox="0 0 120 144" aria-hidden="true">
+            <path class="clock-chain" d="M50 114 L44 126 M70 114 L76 126"/>
+            <rect class="clock-tag" x="24" y="124" width="72" height="19" rx="6"/>
+            <text class="clock-digital" x="60" y="137.6">--:--</text>
+            <circle class="clock-rim" cx="60" cy="60" r="56"/>
+            <circle class="clock-face" cx="60" cy="60" r="48"/>
+            <path class="clock-minor" d="M64.5 16.7 L64.8 14.3 M69.0 17.5 L69.6 15.0 M73.4 18.6 L74.2 16.3 M77.7 20.3 L78.7 18.0 M85.6 24.8 L87.0 22.8 M89.1 27.7 L90.8 25.8 M92.3 30.9 L94.2 29.2 M95.2 34.4 L97.2 33.0 M99.7 42.3 L102.0 41.3 M101.4 46.6 L103.7 45.8 M102.5 51.0 L105.0 50.4 M103.3 55.5 L105.7 55.2 M103.3 64.5 L105.7 64.8 M102.5 69.0 L105.0 69.6 M101.4 73.4 L103.7 74.2 M99.7 77.7 L102.0 78.7 M95.2 85.6 L97.2 87.0 M92.3 89.1 L94.2 90.8 M89.1 92.3 L90.8 94.2 M85.6 95.2 L87.0 97.2 M77.7 99.7 L78.7 102.0 M73.4 101.4 L74.2 103.7 M69.0 102.5 L69.6 105.0 M64.5 103.3 L64.8 105.7 M55.5 103.3 L55.2 105.7 M51.0 102.5 L50.4 105.0 M46.6 101.4 L45.8 103.7 M42.3 99.7 L41.3 102.0 M34.4 95.2 L33.0 97.2 M30.9 92.3 L29.2 94.2 M27.7 89.1 L25.8 90.8 M24.8 85.6 L22.8 87.0 M20.3 77.7 L18.0 78.7 M18.6 73.4 L16.3 74.2 M17.5 69.0 L15.0 69.6 M16.7 64.5 L14.3 64.8 M16.7 55.5 L14.3 55.2 M17.5 51.0 L15.0 50.4 M18.6 46.6 L16.3 45.8 M20.3 42.3 L18.0 41.3 M24.8 34.4 L22.8 33.0 M27.7 30.9 L25.8 29.2 M30.9 27.7 L29.2 25.8 M34.4 24.8 L33.0 22.8 M42.3 20.3 L41.3 18.0 M46.6 18.6 L45.8 16.3 M51.0 17.5 L50.4 15.0 M55.5 16.7 L55.2 14.3"/>
+            <path class="clock-ticks" d="M60.0 20.0 L60.0 14.0 M80.0 25.4 L83.0 20.2 M94.6 40.0 L99.8 37.0 M100.0 60.0 L106.0 60.0 M94.6 80.0 L99.8 83.0 M80.0 94.6 L83.0 99.8 M60.0 100.0 L60.0 106.0 M40.0 94.6 L37.0 99.8 M25.4 80.0 L20.2 83.0 M20.0 60.0 L14.0 60.0 M25.4 40.0 L20.2 37.0 M40.0 25.4 L37.0 20.2"/>
+            <text class="clock-num" x="60" y="31">12</text><text class="clock-num" x="91" y="64">3</text>
+            <text class="clock-num" x="60" y="97">6</text><text class="clock-num" x="29" y="64">9</text>
+            <text class="clock-place" x="60" y="44">local time</text>
+            <text class="clock-brand" x="60" y="82">m4</text>
+            <path class="clock-hour" d="M60 64 L60 37"/>
+            <path class="clock-min" d="M60 66 L60 22"/>
+            <path class="clock-sec" d="M60 70 L60 18"/>
+            <circle class="clock-pin" cx="60" cy="60" r="3.6"/>
+          </svg>
+        </div>
+
+        <div class="lamp hot" tabindex="0" role="button" data-pop="theme" data-label="Lights on / off" aria-label="Hanging lamp: switch light and dark mode">
+          <svg viewBox="0 0 100 210" aria-hidden="true">
+            <defs>
+              <linearGradient id="lamp-beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe7a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="lamp-swing">
+              <path class="lamp-beam" d="M40 92 L60 92 L100 210 L0 210 Z"/>
+              <path class="lamp-cord" d="M50 -40 L50 52"/>
+              <rect class="lamp-cap" x="44" y="50" width="12" height="10" rx="2"/>
+              <path class="lamp-shade label-anchor" d="M28 88 Q31 62 50 60 Q69 62 72 88 Z"/>
+              <path class="lamp-rim" d="M28 88 L72 88"/>
+              <ellipse class="lamp-bulb" cx="50" cy="92" rx="9" ry="7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ===== plant mode: background (agglomeration, continuous caster, sensors) ===== -->
+      <svg class="plant-back" viewBox="0 0 720 480">
+        <defs>
+          <linearGradient id="pl-strand" gradientUnits="userSpaceOnUse" x1="616" y1="214" x2="720" y2="330">
+            <stop offset="0" stop-color="#ffe08a"/><stop offset=".4" stop-color="#ff9a3c"/><stop offset="1" stop-color="#c2461f"/>
+          </linearGradient>
+        </defs>
+
+        <!-- overhead crane and safety sign -->
+        <g class="pl d1">
+          <rect class="crane-beam" x="-10" y="2" width="740" height="12" rx="2"/>
+          <path class="crane-truss" d="M10 14 L24 2 L38 14 L52 2 L66 14 L80 2 L94 14 L108 2 L122 14 L136 2 L150 14 L164 2 L178 14 L192 2 L206 14 M520 14 L534 2 L548 14 L562 2 L576 14 L590 2 L604 14 L618 2 L632 14 L646 2 L660 14 L674 2 L688 14 L702 2 L716 14"/>
+          <rect class="sign" x="118" y="30" width="98" height="22" rx="4"/>
+          <text class="sign-text" x="167" y="45">⚠ SAFETY FIRST</text>
+        </g>
+
+        <!-- agglomeration: hopper, pelletizing disc, conveyor -->
+        <g class="pl d2 hot" tabindex="0" role="button" data-pop="agglo" data-label="Agglomeration" aria-label="Agglomeration">
+          <rect class="hot-pad" x="16" y="58" width="196" height="262" rx="12"/>
+          <path class="steel" d="M28 64 L98 64 L82 106 L44 106 Z"/>
+          <rect class="steel-dark" x="56" y="106" width="14" height="10"/>
+          <g class="fines">
+            <circle class="fine f1" cx="63" cy="122" r="2.2"/><circle class="fine f2" cx="60" cy="122" r="1.8"/>
+            <circle class="fine f3" cx="66" cy="122" r="2"/><circle class="fine f4" cx="62" cy="122" r="1.6"/>
+          </g>
+          <path class="disc-leg" d="M80 214 L66 300 M128 214 L142 300 M70 270 L138 270"/>
+          <g transform="translate(100 186) rotate(-18)">
+            <ellipse class="disc-rim" rx="76" ry="38"/>
+            <ellipse class="disc-floor" rx="66" ry="31"/>
+            <g transform="scale(1 .47)"><g class="spin">
+              <circle class="pellet" cx="40" cy="30" r="6"/><circle class="pellet" cx="18" cy="48" r="6"/><circle class="pellet" cx="-8" cy="52" r="6"/>
+              <circle class="pellet" cx="-34" cy="42" r="6"/><circle class="pellet" cx="-50" cy="18" r="6"/><circle class="pellet" cx="54" cy="8" r="5"/>
+              <circle class="pellet" cx="28" cy="20" r="5"/><circle class="pellet" cx="2" cy="34" r="5"/><circle class="pellet" cx="-22" cy="26" r="5"/>
+              <circle class="pellet" cx="-40" cy="-12" r="5"/><circle class="pellet" cx="44" cy="-26" r="5"/><circle class="pellet" cx="-14" cy="-44" r="5"/>
+              <circle class="pellet" cx="20" cy="-46" r="5"/><circle class="pellet" cx="-50" cy="-30" r="4"/><circle class="pellet" cx="58" cy="-10" r="4"/>
+            </g></g>
+          </g>
+          <g class="drop"><circle class="pellet p1" cx="158" cy="226" r="4.5"/><circle class="pellet p2" cx="158" cy="226" r="4.5"/></g>
+          <path class="belt-leg" d="M30 310 L26 330 M160 310 L164 330"/>
+          <rect class="belt" x="14" y="298" width="162" height="12" rx="6"/>
+          <circle class="belt-end" cx="20" cy="304" r="5"/><circle class="belt-end" cx="170" cy="304" r="5"/>
+          <g class="belt-load">
+            <circle class="pellet" cx="28" cy="292" r="4.5"/><circle class="pellet" cx="44" cy="292" r="4.5"/><circle class="pellet" cx="60" cy="292" r="4.5"/>
+            <circle class="pellet" cx="76" cy="292" r="4.5"/><circle class="pellet" cx="92" cy="292" r="4.5"/><circle class="pellet" cx="108" cy="292" r="4.5"/>
+            <circle class="pellet" cx="124" cy="292" r="4.5"/><circle class="pellet" cx="140" cy="292" r="4.5"/>
+          </g>
+        </g>
+
+        <!-- ladle hanging from the crane -->
+        <g class="pl d2 hot" tabindex="0" role="button" data-pop="ladle" data-label="Ladle" aria-label="Ladle">
+          <rect class="hot-pad" x="556" y="16" width="120" height="114" rx="10"/>
+          <rect class="trolley" x="598" y="14" width="36" height="10" rx="3"/>
+          <path class="cable" d="M616 24 L616 34"/>
+          <path class="hook" d="M616 34 Q608 40 614 44"/>
+          <path class="bail" d="M564 70 C564 30 668 30 668 70"/>
+          <path class="ladle" d="M568 52 L664 52 L654 120 Q653 126 646 126 L586 126 Q579 126 578 120 Z"/>
+          <rect class="ladle-lip" x="564" y="47" width="104" height="9" rx="3"/>
+          <path class="ladle-band" d="M574 88 L658 88"/>
+          <circle class="trunnion" cx="566" cy="70" r="6"/><circle class="trunnion" cx="666" cy="70" r="6"/>
+          <rect class="shroud" x="611" y="126" width="10" height="26"/>
+        </g>
+
+        <!-- tundish -->
+        <g class="pl d3 hot" tabindex="0" role="button" data-pop="tundish" data-label="Tundish" aria-label="Tundish">
+          <rect class="hot-pad" x="536" y="140" width="160" height="42" rx="8"/>
+          <path class="tundish" d="M540 148 L692 148 L680 178 L552 178 Z"/>
+          <rect class="melt-line" x="548" y="151" width="136" height="6" rx="3"/>
+          <rect class="shroud" x="611" y="178" width="10" height="18"/>
+        </g>
+
+        <!-- the strand: continuous casting -->
+        <g class="pl d3 hot" tabindex="0" role="button" data-pop="caster" data-label="Continuous casting" aria-label="Continuous casting strand">
+          <path class="hot-pad-path" d="M616 214 L616 250 Q616 330 696 330 L730 330"/>
+          <path class="strand-edge" d="M616 214 L616 250 Q616 330 696 330 L730 330"/>
+          <path class="strand" d="M616 214 L616 250 Q616 330 696 330 L730 330"/>
+          <path class="strand-flow" d="M616 214 L616 250 Q616 330 696 330 L730 330"/>
+          <g class="roller" transform="translate(603.0 224.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(629.0 224.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(603.0 241.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(629.0 241.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(603.2 258.8)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(629.2 257.4)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(605.6 277.5)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(631.0 272.3)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(611.4 296.3)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(635.3 286.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(622.0 313.8)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(642.2 297.4)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(637.4 327.9)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(651.9 306.3)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(655.5 336.9)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(664.1 312.3)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(674.3 341.5)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(678.2 315.8)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(692.9 343.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(693.4 317.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(710.1 343.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(710.1 317.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(727.1 343.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="roller" transform="translate(727.1 317.0)"><circle r="5"/><line x1="-3.5" y1="0" x2="3.5" y2="0"/></g>
+          <g class="spray" transform="translate(593.1 268.9) rotate(-7)"><path d="M0 0 L9 -5 M0 0 L10 0 M0 0 L9 5"/></g>
+          <g class="spray" transform="translate(606.3 310.4) rotate(-30)"><path d="M0 0 L9 -5 M0 0 L10 0 M0 0 L9 5"/></g>
+          <g class="spray" transform="translate(640.7 342.5) rotate(-63)"><path d="M0 0 L9 -5 M0 0 L10 0 M0 0 L9 5"/></g>
+        </g>
+
+        <!-- copper mould -->
+        <g class="pl d4 hot" tabindex="0" role="button" data-pop="mould" data-label="Copper mould" aria-label="Copper mould">
+          <rect class="hot-pad" x="584" y="184" width="64" height="38" rx="6"/>
+          <g class="mould-osc">
+            <path class="water" d="M582 196 L596 196 M636 196 L650 196 M582 208 L596 208 M636 208 L650 208"/>
+            <rect class="mould" x="596" y="188" width="40" height="30" rx="3"/>
+            <rect class="meniscus" x="603" y="191" width="26" height="4" rx="2"/>
+            <circle class="tc" cx="602" cy="204" r="1.8"/><circle class="tc" cx="602" cy="212" r="1.8"/>
+            <circle class="tc" cx="630" cy="204" r="1.8"/><circle class="tc" cx="630" cy="212" r="1.8"/>
+          </g>
+        </g>
+
+        <!-- torch cutter -->
+        <g class="pl d5 hot" tabindex="0" role="button" data-pop="cutter" data-label="Torch cutting" aria-label="Torch cutter">
+          <rect class="hot-pad" x="664" y="290" width="56" height="64" rx="8"/>
+          <path class="rail" d="M664 300 L720 300"/>
+          <rect class="torch-box" x="682" y="296" width="24" height="12" rx="2"/>
+          <path class="torch" d="M694 308 L694 318"/>
+          <path class="flame" d="M690 318 L698 318 L694 326 Z"/>
+          <circle class="spark k1" cx="694" cy="338" r="1.8"/><circle class="spark k2" cx="694" cy="338" r="1.6"/>
+          <circle class="spark k3" cx="694" cy="338" r="1.4"/><circle class="spark k4" cx="694" cy="338" r="1.8"/>
+        </g>
+
+        <!-- sensors -->
+        <g class="pl d5 hot sensor" tabindex="0" role="button" data-pop="sensors" data-label="Sensors" aria-label="Tundish thermocouple">
+          <rect class="hot-pad" x="664" y="100" width="56" height="38" rx="6"/>
+          <path class="probe" d="M676 114 L672 160"/>
+          <rect class="sensor-box" x="668" y="104" width="16" height="11" rx="2"/>
+          <circle class="led" cx="676" cy="109.5" r="2.4"/>
+          <rect class="tag" x="684" y="120" width="34" height="14" rx="3"/>
+          <text class="tag-text" id="pl-t-tundish" x="701" y="130.5">1545 °C</text>
+        </g>
+        <g class="pl d5 hot sensor" tabindex="0" role="button" data-pop="sensors" data-label="Sensors" aria-label="Mould level sensor">
+          <rect class="hot-pad" x="512" y="176" width="80" height="24" rx="6"/>
+          <rect class="sensor-box" x="574" y="182" width="16" height="11" rx="2"/>
+          <circle class="led" cx="582" cy="187.5" r="2.4"/>
+          <rect class="tag" x="516" y="181" width="54" height="14" rx="3"/>
+          <text class="tag-text" id="pl-level" x="543" y="191.5">Level +1 mm</text>
+        </g>
+        <g class="pl d5 hot sensor" tabindex="0" role="button" data-pop="sensors" data-label="Sensors" aria-label="Strand pyrometer">
+          <rect class="hot-pad" x="528" y="280" width="64" height="62" rx="6"/>
+          <path class="beam" d="M570 292 L620 300"/>
+          <path class="pole" d="M559 298 L559 342"/>
+          <rect class="sensor-box" x="548" y="286" width="22" height="12" rx="2"/>
+          <circle class="led" cx="554" cy="292" r="2.4"/>
+          <rect class="tag" x="532" y="306" width="54" height="14" rx="3"/>
+          <text class="tag-text" id="pl-t-strand" x="559" y="316.5">1050 °C</text>
+        </g>
+      </svg>
+
+      <!-- the glowing furnace door, with Jerry in front of it -->
+      <div class="portal-wrap">
+        <div class="portal" aria-hidden="true">
+          <span class="glow"></span>
+          <span class="embers"></span>
+          <span class="rim"></span>
+        </div>
+        <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the steel plant." data-label="Suit me up!" data-label-plant="Back to my desk">
+          <span class="me" aria-hidden="true">
+            <span class="outfit outfit-casual is-on">
+              <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
+              <img class="outfit-blink" src="img/blink-desk.webp" alt="" width="1366" height="932" draggable="false">
+              <span class="hit hit-a"></span><span class="hit hit-b"></span>
+            </span>
+            <span class="outfit outfit-safety">
+              <img class="outfit-img" src="img/me-full-safety.webp" alt="" width="327" height="866" draggable="false">
+              <img class="outfit-blink" src="img/blink-full-safety.webp" alt="" width="327" height="866" draggable="false">
+            </span>
+            <span class="poof"></span>
+          </span>
+        </button>
+        <div class="bubble" role="status" aria-live="polite"><span class="bubble-text">Hi! I'm Jerry 👋</span></div>
+      </div>
+
+      <!-- ===== office mode: the clickable things in the desk picture (img/me-desk.webp) =====
+           Shapes are in the picture's own pixels (1518 x 1036). data-href opens a page,
+           data-scroll jumps down this page, data-pop opens a pop-up. -->
+      <svg class="desk-hots" viewBox="0 0 1518 1036">
+        <!-- the stack of books, as one bundle: all the concepts -->
+        <polygon class="hot" tabindex="0" role="button" data-pop="concepts" data-label="Important concepts" aria-label="Stack of books: important concepts"
+                 points="88,353 292,352 302,362 302,394 305,410 305,436 308,448 308,470 314,484 314,510 304,518 100,522 60,510 58,480 72,470 70,445 80,438 75,404 92,400 86,370"/>
+        <!-- glass flask: the basics of physics and chemistry -->
+        <rect class="hot" tabindex="0" role="button" data-pop="basics" data-label="Basics" aria-label="Glass flask: basics of physics and chemistry"
+              x="328" y="382" width="106" height="144" rx="18"/>
+        <!-- notebook: the manuscript summariser -->
+        <polygon class="hot" tabindex="0" role="link" data-href="manuscript.html" data-label="Summarise manuscript" aria-label="Notebook: summarise manuscript"
+                 points="508,492 600,476 724,506 720,534 612,546 504,520"/>
+        <!-- laptop: YouTube -->
+        <polygon class="hot" tabindex="0" role="button" data-pop="youtube" data-label="My YouTube channel" aria-label="Laptop: my YouTube channel"
+                 points="722,480 868,474 922,305 1144,305 1112,515 920,522 725,500"/>
+        <!-- metal cube and iron ore: into the plant -->
+        <rect class="hot" tabindex="0" role="button" data-pop="plant" data-label="Ore to steel: into the plant!" aria-label="Iron ore and a steel cube: go into the plant"
+              x="1098" y="442" width="210" height="92" rx="12"/>
+        <!-- software box and CD: the software page (the small icons above them are just part of the picture) -->
+        <rect class="hot" tabindex="0" role="link" data-href="software.html" data-label="Softwares" aria-label="Software box and CD: softwares"
+              x="1068" y="650" width="162" height="92" rx="10"/>
+        <!-- camera: Instagram -->
+        <rect class="hot" tabindex="0" role="button" data-pop="instagram" data-label="My Instagram" aria-label="Camera: my Instagram"
+              x="1236" y="650" width="100" height="84" rx="12"/>
+        <rect class="hot" tabindex="0" role="button" data-pop="world" data-label="World metal making figures" aria-label="Globe: world metal making figures"
+              x="1336" y="578" width="112" height="158" rx="16"/>
+        <!-- newspaper: news -->
+        <rect class="hot" tabindex="0" role="button" data-pop="news" data-label="Daily news" aria-label="Newspaper: daily news"
+              x="1056" y="760" width="222" height="144" rx="10"/>
+      </svg>
+
+      <!-- ===== plant mode: the control pulpit, to the right of Jerry ===== -->
+      <svg class="plant-front" viewBox="0 0 720 480">
+        <defs>
+          <pattern id="pl-hazard" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="16" fill="#f5c518"/><rect x="8" width="8" height="16" fill="#2b2622"/>
+          </pattern>
+        </defs>
+        <g class="pl d4">
+         <g transform="translate(374 189.6) scale(.6)">
+          <g class="hot" tabindex="0" role="button" data-pop="pulpit" data-label="Control pulpit" aria-label="Control pulpit screen">
+            <rect class="mon-stand" x="352" y="394" width="16" height="10"/>
+            <rect class="mon-body" x="278" y="326" width="164" height="70" rx="7"/>
+            <rect class="mon-screen" x="286" y="333" width="148" height="56" rx="3"/>
+            <text class="mon-title" x="292" y="344">CASTER 1</text>
+            <text class="mon-val" id="pl-speed" x="428" y="344">1.20 m/min</text>
+            <path class="mon-grid" d="M292 360 L428 360 M292 372 L428 372"/>
+            <polyline class="mon-trend" id="pl-trend" points="292,366 428,366"/>
+            <text class="mon-small" x="292" y="384">MOULD LEVEL</text>
+            <circle class="led" cx="424" cy="381" r="2.4"/>
+          </g>
+          <path class="console-top" d="M168 402 L552 402 L574 434 L146 434 Z"/>
+          <rect class="console-front" x="146" y="434" width="428" height="40" rx="3"/>
+          <rect class="hazard" x="146" y="462" width="428" height="12" fill="url(#pl-hazard)"/>
+          <circle class="btn-g" cx="196" cy="418" r="6"/>
+          <circle class="btn-y" cx="216" cy="418" r="6"/>
+          <circle class="btn-r" cx="236" cy="418" r="6"/>
+          <rect class="slider" x="470" y="414" width="34" height="6" rx="3"/>
+          <circle class="estop-base" cx="530" cy="420" r="11"/>
+          <circle class="estop" cx="530" cy="416" r="8"/>
+         </g>
+        </g>
+      </svg>
+
+      <!-- hand-written hover label (gkoberger style) and the pop-up card -->
+      <div class="hover-label" aria-hidden="true">
+        <span class="hl-text"></span>
+        <svg class="hl-arrow" viewBox="0 0 40 44"><path d="M8 4 C 22 10, 28 22, 21 38"/><path d="M13 31 L21 39 L29 31"/></svg>
+      </div>
+      <div class="pop" role="dialog" aria-label="Details" hidden>
+        <button class="pop-close" type="button" aria-label="Close">×</button>
+        <div class="pop-body"></div>
+      </div>
+    </section>
+
+    <!-- ============ the steel timeline (opens from the clock). Edit, add or remove <li> blocks freely.
+         Each picture is a file in img/timeline/: swap in your own (.svg, .png, .jpg or .webp) by changing src. ============ -->
+    <div class="tl" hidden role="dialog" aria-modal="true" aria-labelledby="tl-title">
+      <div class="tl-box">
+        <button class="tl-close" type="button" aria-label="Close">×</button>
+        <h2 id="tl-title">⏳ Steel through the ages</h2>
+        <p class="tl-sub">From the first bloomery to hydrogen steel. Scroll sideways →</p>
+        <div class="tl-wrap">
+          <button class="tl-arrow tl-prev" type="button" aria-label="Earlier">‹</button>
+          <ol class="tl-track">
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/01-iron-age.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">~1200 BCE</b>
+          <h3>The Iron Age</h3>
+          <p>Bloomery furnaces turn ore into a spongy lump of iron, hammered into tools.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/02-cast-iron.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">~500 BCE</b>
+          <h3>Cast iron in China</h3>
+          <p>Early blast furnaces melt iron so it can be poured into moulds.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/03-wootz.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">~300 BCE</b>
+          <h3>Wootz steel</h3>
+          <p>South Indian crucible steel, later famous in wavy-patterned "Damascus" blades.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/04-coke.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1709</b>
+          <h3>Coke replaces charcoal</h3>
+          <p>Abraham Darby smelts iron with coke, so furnaces can grow much bigger.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/05-crucible.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1740s</b>
+          <h3>Crucible steel</h3>
+          <p>Benjamin Huntsman melts steel in clay crucibles in Sheffield.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/06-bessemer.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1856</b>
+          <h3>Bessemer converter</h3>
+          <p>Blowing air through molten iron burns out carbon: cheap steel at scale.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/07-open-hearth.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1865</b>
+          <h3>Open hearth</h3>
+          <p>The Siemens–Martin furnace melts scrap and pig iron in a big shallow bath.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/08-eaf.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1900</b>
+          <h3>Electric arc furnace</h3>
+          <p>Paul Héroult melts steel with electric arcs from carbon electrodes.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/09-stainless.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1913</b>
+          <h3>Stainless steel</h3>
+          <p>Harry Brearley adds chromium in Sheffield: steel that doesn't rust.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/10-bof.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1952</b>
+          <h3>Oxygen steelmaking</h3>
+          <p>The LD / BOF converter starts in Linz: pure oxygen makes a heat in minutes.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/11-continuous-casting.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">1950s–80s</b>
+          <h3>Continuous casting</h3>
+          <p>Steel is cast non-stop into a strand instead of separate ingots.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/12-hybrit.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">2021</b>
+          <h3>Fossil-free steel</h3>
+          <p>HYBRIT in Sweden delivers the first steel made with hydrogen instead of coal.</p>
+        </li>
+        <li class="tl-item">
+          <img class="tl-pic" src="img/timeline/13-green-steel.svg" alt="" width="240" height="150" loading="lazy">
+          <b class="tl-year">Today</b>
+          <h3>Green steel</h3>
+          <p>Hydrogen DRI and electric furnaces on clean power aim for near-zero CO₂.</p>
+        </li>
+          </ol>
+          <button class="tl-arrow tl-next" type="button" aria-label="Later">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ world metal production (opens from the globe). The numbers live in world.js ============ -->
+    <div class="wp" hidden role="dialog" aria-modal="true" aria-labelledby="wp-title">
+      <div class="tl-box">
+        <button class="tl-close" type="button" aria-label="Close">×</button>
+        <h2 id="wp-title">🌍 World metal making figures</h2>
+        <p class="tl-sub">2025 production. Pick a metal and a view, or click a country.</p>
+        <div class="wp-chips" role="radiogroup" aria-label="Metal">
+          <button type="button" role="radio" data-metal="steel">Steel</button>
+          <button type="button" role="radio" data-metal="aluminium">Aluminium</button>
+          <button type="button" role="radio" data-metal="copper">Copper</button>
+          <button type="button" role="radio" data-metal="nickel">Nickel</button>
+          <button type="button" role="radio" data-metal="titanium">Titanium</button>
+          <button type="button" role="radio" data-metal="magnesium">Magnesium</button>
+          <button type="button" role="radio" data-metal="lithium">Lithium</button>
+        </div>
+        <div class="wp-chips wp-views" role="radiogroup" aria-label="View">
+          <button type="button" role="radio" data-view="country">By country</button>
+          <button type="button" role="radio" data-view="method">By method</button>
+          <button type="button" role="radio" data-view="casting">By casting</button>
+        </div>
+        <div class="wp-body"></div>
+        <p class="wp-more"><a class="pop-btn" href="metal-production.html">More insights: regions, routes, companies, six metals →</a></p>
+      </div>
+    </div>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro">
+      <p>
+        Hi, I'm Jerry and this is <span class="brand"><span class="brand-dot" aria-hidden="true"></span>m4metallurgy</span>.
+        I'm into metals: how they're cast, heat treated, tested, and why they sometimes break.
+        This is my own little corner of the internet. Well, of <em>my computer</em>, because this site doesn't live anywhere else.
+      </p>
+      <p class="signature" aria-label="Signed, Jerry">Jerry</p>
+    </section>
+
+    <!-- ============ PROJECTS / TIMELINE ============
+         To add a project: copy one <article class="card"> block and change the text.
+         Remove class "placeholder" once a card has real content. -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title">Stuff I'm working on</h2>
+      <div class="timeline">
+        <span class="year">2026</span>
+
+        <article class="card">
+          <div class="card-art art-orange" aria-hidden="true"><span>🔥</span></div>
+          <div class="card-body">
+            <h3>m4metallurgy</h3>
+            <p>This site. A small, private home for my metallurgy work that runs only on my own computer.</p>
+          </div>
+        </article>
+
+        <article class="card placeholder">
+          <div class="card-art art-steel" aria-hidden="true"><span>🔬</span></div>
+          <div class="card-body">
+            <h3>Your next project</h3>
+            <p>Replace this card with a casting study, a lab report, a failure analysis or a tool you built.</p>
+          </div>
+        </article>
+
+        <article class="card placeholder">
+          <div class="card-art art-copper" aria-hidden="true"><span>⚙️</span></div>
+          <div class="card-body">
+            <h3>Something I'm learning</h3>
+            <p>Heat treatment? Microstructures? Write a line about what you're digging into right now.</p>
+          </div>
+        </article>
+
+        <article class="card placeholder">
+          <div class="card-art art-gold" aria-hidden="true"><span>🏆</span></div>
+          <div class="card-body">
+            <h3>A win worth remembering</h3>
+            <p>A course, a certificate, a part that finally passed inspection. Put it here.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ METALS SHELF ============ -->
+    <section class="metals" id="metals" aria-labelledby="metals-title">
+      <h2 id="metals-title" class="section-title">Metals I think about a lot</h2>
+      <p class="hint">Tap a tile.</p>
+      <div class="shelf">
+        <button class="el" type="button" data-num="26" data-sym="Fe" data-name="Iron" data-melt="1538 °C" data-fact="The backbone of steel. A little carbon makes it far stronger.">Fe</button>
+        <button class="el" type="button" data-num="24" data-sym="Cr" data-name="Chromium" data-melt="1907 °C" data-fact="At least 10.5% of it is what makes steel stainless.">Cr</button>
+        <button class="el" type="button" data-num="28" data-sym="Ni" data-name="Nickel" data-melt="1455 °C" data-fact="The base of the superalloys that survive inside jet engines.">Ni</button>
+        <button class="el" type="button" data-num="29" data-sym="Cu" data-name="Copper" data-melt="1085 °C" data-fact="The second best electrical conductor, right after silver.">Cu</button>
+        <button class="el" type="button" data-num="13" data-sym="Al" data-name="Aluminium" data-melt="660 °C" data-fact="About a third as dense as steel.">Al</button>
+        <button class="el" type="button" data-num="22" data-sym="Ti" data-name="Titanium" data-melt="1668 °C" data-fact="Steel-like strength at roughly 40% less weight.">Ti</button>
+        <button class="el" type="button" data-num="74" data-sym="W" data-name="Tungsten" data-melt="3422 °C" data-fact="The highest melting point of any metal.">W</button>
+        <button class="el" type="button" data-num="50" data-sym="Sn" data-name="Tin" data-melt="232 °C" data-fact="Mix it into copper and you get bronze.">Sn</button>
+      </div>
+      <div class="el-card" aria-live="polite">
+        <span class="el-card-sym">Fe</span>
+        <span class="el-card-info"><strong class="el-card-name">Iron</strong> · <span class="el-card-num">26</span> · melts at <span class="el-card-melt">1538 °C</span><br><span class="el-card-fact">The backbone of steel. A little carbon makes it far stronger.</span></span>
+      </div>
+    </section>
+
+    <!-- ============ ELSEWHERE ============ -->
+    <section class="elsewhere" id="elsewhere">
+      <a class="pill" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path class="pill-play" d="M10 9 L10 15 L15.5 12 Z"/></svg>
+        YouTube: m4metallurgy
+      </a>
+      <a class="pill" href="https://github.com/m4metallurgy-glitch" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        m4metallurgy-glitch
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p><span aria-hidden="true">🔒</span> This site lives only on this computer. No trackers, no cookies, no outside requests.</p>
+  </footer>
+
+  <!-- what Jerry says (edit freely). The first desk line is said when the page opens.
+       Clicking Jerry switches between the desk and the plant and says a line from the matching list. -->
+  <ul class="lines lines-casual" hidden>
+    <li>Hi! I'm Jerry 👋</li>
+    <li>Back at my desk. Coffee first. ☕</li>
+    <li>Steel is just iron with ambition.</li>
+    <li>Hover over my stuff. Everything has a story.</li>
+  </ul>
+  <ul class="lines lines-safety" hidden>
+    <li>Safety first! ⛑️ Welcome to the plant.</li>
+    <li>Hard hat on. Let's cast some steel. 🔥</li>
+    <li>Hover over the machines to learn what they do.</li>
+    <li>Iron and steel are made on the left. They are cast on the right.</li>
+  </ul>
+
+  <!-- ============ POP-UP TEXTS (edit freely) ============ -->
+  <template id="pop-youtube">
+    <h3>📺 My YouTube channel</h3>
+    <p>Metallurgy explained with everyday analogies: steelmaking, continuous casting, heat treatment, recycling and more.</p>
+    <a class="pop-btn" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+  </template>
+
+
+  <!-- the camera on the shelf. Change the address below if your Instagram handle is different. -->
+  <template id="pop-instagram">
+    <h3>📷 My Instagram</h3>
+    <p>Pictures and short clips from the world of metals.</p>
+    <a class="pop-btn" href="https://www.instagram.com/m4metallurgy/" target="_blank" rel="noopener noreferrer">Open Instagram ↗</a>
+  </template>
+
+  <template id="pop-concepts" data-wide>
+    <h3>📚 Important concepts</h3>
+    <ul class="pop-list">
+      <li><a href="fe-c.html">The iron–carbon phase diagram</a><span>Phases, reactions, and cooling an alloy step by step</span></li>
+      <li><a href="ttt-cct.html">TTT and CCT diagrams</a><span>When steel cools too fast for the Fe–C diagram: pearlite, bainite or martensite</span></li>
+      <li><a href="ellingham.html">The Ellingham diagram</a><span>Which oxides are stable, and what can reduce them at what temperature</span></li>
+      <li><a href="continuous-casting.html">Continuous casting</a><span>Liquid steel in, solid slab out, without stopping</span></li>
+      <li><a href="agglomeration.html">Agglomeration: sinter and pellets</a><span>Why iron ore fines get baked into lumps</span></li>
+      <li><a href="heat-treatment.html">Heat treatment: quench and temper</a><span>Same steel, very different properties</span></li>
+      <li><a href="furnaces.html">Types of furnaces</a><span>Fuel, resistance, induction, arc, beam and sun: from a lab bench furnace to a blast furnace</span></li>
+      <li><a href="software.html">Software for metallurgy</a><span>Which tool for which job, what each does best, and where it falls short</span></li>
+    </ul>
+    <a class="pop-btn" href="concepts.html">All concepts →</a>
+  </template>
+
+
+  <!-- the glass flask: the basics. Each line links to its section of basics.html -->
+  <template id="pop-basics" data-wide>
+    <h3>🧪 Basics</h3>
+    <p class="pop-note">The physics and chemistry behind everything else on this desk.</p>
+    <ul class="pop-list">
+      <li><a href="basics.html#density">Density</a><span>How much mass fits in a space</span></li>
+      <li><a href="basics.html#melting">Melting and boiling</a><span>Why metals melt at such different temperatures</span></li>
+      <li><a href="basics.html#heat">Heat and energy</a><span>Heat capacity and latent heat</span></li>
+      <li><a href="basics.html#expansion">Thermal expansion</a><span>Why hot steel grows and cold steel shrinks</span></li>
+      <li><a href="basics.html#conductivity">Conductivity</a><span>How heat and electricity move through a metal</span></li>
+      <li><a href="basics.html#crystals">Atoms and crystals</a><span>How atoms stack up into crystals</span></li>
+      <li><a href="basics.html#redox">Oxidation and reduction</a><span>Rust, and taking the oxygen back out</span></li>
+      <li><a href="basics.html#stress">Stress and strain</a><span>Stretching, stiffness, and strength</span></li>
+    </ul>
+    <a class="pop-btn" href="basics.html">All the basics →</a>
+  </template>
+
+  <template id="pop-news" data-wide>
+    <h3>📰 Daily news</h3>
+    <ul class="pop-list">
+      <li><a href="https://www.sverigesradio.se/artikel/nya-sjukdomsfall-pa-ssab-trots-stangd-arbetsplats" target="_blank" rel="noopener noreferrer">Four more SSAB workers fall ill at closed Luleå site</a><p>Four NCC workers doing maintenance at SSAB&#x27;s closed steel plant building site in Luleå got sick, even with masks and gas detectors. NCC has stopped all maintenance there, which adds new trouble for one of Sweden&#x27;s biggest green steel projects.</p><span>Sveriges Radio · Sweden · 13 Dec 2026</span></li>
+      <li><a href="https://www.sverigesradio.se/artikel/uppgifter-ssab-stanger-hela-byggarbetsplatsen" target="_blank" rel="noopener noreferrer">SSAB pauses Luleå steel plant build and reviews its timetable</a><p>SSAB stopped work at the main site of its new Luleå steel plant after new cases of illness, and about 50 workers have fallen ill over the past year. The plant was planned to start at the end of 2029, and SSAB will say on 28 January if that changes.</p><span>Sveriges Radio · Sweden · 9 Dec 2026</span></li>
+      <li><a href="https://www.sverigesradio.se/artikel/en-jul-med-ekonomiska-problem-for-stegra" target="_blank" rel="noopener noreferrer">Boden worries as green steelmaker Stegra lacks billions</a><p>Stegra reportedly needs another 20 to 30 billion kronor on top of the 85 billion it had raised to finish its hydrogen steel plant in Boden. People in Boden are worried because the town is betting on Sweden&#x27;s largest steel plant.</p><span>Sveriges Radio · Sweden · 1 Dec 2026</span></li>
+      <li><a href="https://www.svt.se/nyheter/lokalt/norrbotten/kan-bli-statligt-engagemang-i-stegra" target="_blank" rel="noopener noreferrer">Swedish government studies giving more help to Stegra</a><p>Sweden&#x27;s Finance Ministry hired financial advisers to check if the state should get more involved in green steelmaker Stegra. Reports say Stegra needs at least 2 billion dollars more to finish its steel plant.</p><span>SVT · Sweden · 30 Nov 2026</span></li>
+    </ul>
+    <p class="pop-note">Sweden edition, 14 Dec 2026. From CNN, BBC and other trusted outlets, read and retold in a nutshell by Claude. Click a headline for the full story.</p>
+  </template>
+
+
+  <template id="pop-agglo">
+    <h3>⚫ Agglomeration</h3>
+    <p>Iron ore fines are too small to go straight into a blast furnace. They're either sintered on a moving grate with coke breeze and fluxes, or rolled into green pellets in a disc like this one and then fired hard (induration).</p>
+  </template>
+
+  <template id="pop-ladle">
+    <h3>Ladle</h3>
+    <p>A steel vessel lined with refractory brick that carries molten steel from the steelmaking shop to the caster. A slide gate in its bottom controls how fast it pours.</p>
+  </template>
+
+  <template id="pop-tundish">
+    <h3>Tundish</h3>
+    <p>The buffer between ladle and mould. It keeps the flow steady while ladles are swapped, can feed several strands, and gives inclusions time to float up into the slag.</p>
+    <a class="pop-btn" href="process/tundish.html">Full explanation →</a>
+  </template>
+
+  <template id="pop-mould">
+    <h3>Copper mould</h3>
+    <p>Water-cooled copper plates freeze the first thin shell of steel. The mould oscillates up and down, and mould powder lubricates it, so the shell doesn't stick and tear.</p>
+    <a class="pop-btn" href="process/mould.html">Full explanation →</a>
+  </template>
+
+  <template id="pop-caster">
+    <h3>🔥 Continuous casting</h3>
+    <p>The strand leaves the mould with a liquid core. Rollers carry it as it bends and straightens, and water sprays finish freezing it. Almost all of the world's steel is cast this way today.</p>
+    <a class="pop-btn" href="process/strand-cooling.html">Full explanation →</a>
+  </template>
+
+  <template id="pop-cutter">
+    <h3>Torch cutting</h3>
+    <p>Oxy-fuel torches ride along with the moving strand and cut it into slabs, blooms or billets without stopping the cast.</p>
+    <a class="pop-btn" href="process/torch-cutting.html">Full explanation →</a>
+  </template>
+
+  <!-- the 3D plant (plant3d.js): primary metallurgy -->
+  <template id="pop-p3-yard-bf">
+    <h3>⛰️ Raw materials: BF–BOF route</h3>
+    <p>Iron ore (fines and lumps), coke made from coking coal, and fluxes such as limestone and dolomite. For each tonne of hot metal, a blast furnace takes roughly 1.5 to 1.6 t of iron-bearing burden (sinter, pellets, lump ore) and about 0.5 t of carbon as coke and injected coal.</p>
+    <a class="pop-btn" href="process/raw-materials.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-yard-eaf">
+    <h3>⛰️ Raw materials: EAF route</h3>
+    <p>Steel scrap is the main feed. Pellets from high-grade ore are turned into direct reduced iron (DRI), which dilutes the impurities that come with scrap or replaces scrap altogether. Lime builds the slag.</p>
+    <a class="pop-btn" href="process/raw-materials.html#eaf">Full explanation →</a>
+  </template>
+  <template id="pop-p3-crush">
+    <h3>⚙️ Ore conditioning</h3>
+    <p>Crushers break the ore down and vibrating screens sort it by size: lumps can go straight to the furnace, fines go to sintering or pelletizing. Blending beds even out the chemistry, so the furnace gets a steady feed.</p>
+    <a class="pop-btn" href="process/ore-conditioning.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-agglo">
+    <h3>⚫ Agglomeration</h3>
+    <p><strong>Sinter strand:</strong> ore fines, coke breeze, fluxes and recycled fines are ignited under a hood. Air sucked down through the moving bed burns the coke, and the particles fuse at about 1300 °C.</p>
+    <p><strong>Pelletizing disc:</strong> very fine concentrate with a little bentonite rolls into green balls, which are then fired hard at about 1250 to 1350 °C.</p>
+    <a class="pop-btn" href="process/sintering.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-pellet">
+    <h3>⚫ Pelletizing</h3>
+    <p>High-grade concentrate is rolled into green pellets in a rotating disc and then fired hard. Pellets for direct reduction need a lot of iron and very little gangue, because everything that isn't iron ends up as slag in the arc furnace.</p>
+    <a class="pop-btn" href="process/pelletizing.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-bf">
+    <h3>🔥 Blast furnace</h3>
+    <p>Sinter, pellets, lump ore and coke go in at the top in layers. Hot blast at about 1000 to 1250 °C, often with injected coal, comes in through the tuyeres near the bottom. The coke burns to carbon monoxide, which rises and reduces the iron oxides. Liquid hot metal (about 4.5% carbon, around 1500 °C) and slag collect in the hearth and are tapped out.</p>
+    <a class="pop-btn" href="process/blast-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-stoves">
+    <h3>Hot blast stoves</h3>
+    <p>Tall towers full of checker bricks. They are heated by burning blast furnace gas, then cold air is blown through and comes out at about 1000 to 1250 °C. Three or four stoves take turns, so the blast never stops.</p>
+    <a class="pop-btn" href="process/hot-blast-stoves.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-torpedo">
+    <h3>🚃 Torpedo car</h3>
+    <p>A refractory-lined rail car that carries hot metal from the blast furnace to the steel shop. Sulphur is often removed on the way. At the converter the hot metal is poured into a charging ladle.</p>
+    <a class="pop-btn" href="process/torpedo-car.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-bof">
+    <h3>💨 Oxygen converter (BOF)</h3>
+    <p>The converter is charged with scrap (about 15 to 25%) and hot metal. A water-cooled lance blows pure oxygen onto the bath: carbon burns out as CO, and silicon, manganese and phosphorus go into the lime slag. A blow takes about 15 to 20 minutes, then the converter tilts and taps the steel into a ladle.</p>
+    <a class="pop-btn" href="process/oxygen-converter.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-dri">
+    <h3>💧 DRI shaft furnace</h3>
+    <p>Pellets move down the shaft while hot reducing gas (hydrogen, or hydrogen and carbon monoxide from natural gas) flows up at about 900 to 1000 °C. The oxygen leaves as water vapour (and CO₂) and the iron stays solid: direct reduced iron. With green hydrogen, the off-gas is mostly water.</p>
+    <a class="pop-btn" href="process/dri-shaft-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-hbi">
+    <h3>Briquetting (HBI)</h3>
+    <p>Hot DRI, at about 700 °C, is pressed between two rolls into dense briquettes: hot briquetted iron. HBI doesn't re-oxidize or heat up on its own as easily as loose DRI, so it can be stored and shipped.</p>
+    <a class="pop-btn" href="process/hbi-briquetting.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-eaf">
+    <h3>⚡ Electric arc furnace</h3>
+    <p>The roof swings open and a bucket drops scrap in. Three graphite electrodes strike arcs of several thousand degrees that melt it, and DRI or HBI can be fed through the roof. Injected oxygen and carbon make a foamy slag that shields the arcs. At about 1600 to 1650 °C the furnace tilts and taps the steel into a ladle.</p>
+    <a class="pop-btn" href="process/electric-arc-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-lf">
+    <h3>🧪 Ladle furnace: conditioning the steel</h3>
+    <p>Secondary metallurgy. Electrodes reheat the steel, alloys and wire bring the chemistry into spec, argon bubbled through the bottom stirs it, and a synthetic slag picks up sulphur and inclusions. Some grades also go through a vacuum degasser to remove hydrogen and nitrogen.</p>
+    <a class="pop-btn" href="process/ladle-furnace.html">Full explanation →</a>
+  </template>
+  <!-- the 3D plant: what comes out besides iron and steel (slag, gas, dust) -->
+  <template id="pop-p3-slag-bf">
+    <h3>🟠 Blast furnace slag</h3>
+    <p>The ore's gangue, the coke ash and the limestone melt together into slag, about 0.25 to 0.3 t for every tonne of hot metal. It floats on the iron, runs off in its own channel and is hit with water jets, so it freezes into glassy sand. Ground fine, that sand replaces part of the cement in concrete.</p>
+    <a class="pop-btn" href="process/by-products.html#slag-bf">Full explanation →</a>
+  </template>
+  <template id="pop-p3-gas-bf">
+    <h3>💨 Blast furnace gas</h3>
+    <p>The gas leaving the top is still about a fifth to a quarter carbon monoxide. A dust catcher and a wet scrubber clean it, then it heats the hot blast stoves, fires boilers and power plants, and waits in a gas holder. The blue bands show it flowing. A flare burns it only when there is too much.</p>
+    <a class="pop-btn" href="process/by-products.html#gas-bf">Full explanation →</a>
+  </template>
+  <template id="pop-p3-slag-bof">
+    <h3>🟠 Converter slag</h3>
+    <p>Lime picks up the silicon, manganese, phosphorus and some iron that the oxygen burns out of the hot metal. After tapping, the converter turns further and pours this slag into a slag pot. Once cooled and aged, it is used in roads and as aggregate.</p>
+    <a class="pop-btn" href="process/by-products.html#slag-bof">Full explanation →</a>
+  </template>
+  <template id="pop-p3-gas-bof">
+    <h3>💨 Converter gas</h3>
+    <p>During the blow the carbon leaves as carbon monoxide. When the gas is rich enough and low in oxygen it is cooled, cleaned and recovered as fuel (the blue bands). At the start and the end of the blow it is burned off at the flare instead.</p>
+    <a class="pop-btn" href="process/by-products.html#gas-bof">Full explanation →</a>
+  </template>
+  <template id="pop-p3-slag-eaf">
+    <h3>🟠 EAF slag</h3>
+    <p>Carbon and oxygen injected under the slag make it foam and cover the arcs. The extra slag overflows the slag door into a pit, where it cools and is sprayed with water before a loader digs it out. Processed EAF slag is used as aggregate.</p>
+    <a class="pop-btn" href="process/by-products.html#slag-eaf">Full explanation →</a>
+  </template>
+  <template id="pop-p3-dust-eaf">
+    <h3>🟤 Fume and dust</h3>
+    <p>A duct above the furnace pulls the hot fume into a baghouse (the brown bands). Fabric filters catch the dust, about 10 to 20 kg per tonne of steel and rich in zinc from galvanized scrap. Most of it goes to a Waelz kiln that recovers the zinc. Only clean gas leaves the stack.</p>
+    <a class="pop-btn" href="process/by-products.html#dust-eaf">Full explanation →</a>
+  </template>
+  <!-- the 3D plant: casting -->
+  <template id="pop-p3-turret">
+    <h3>Ladle turret</h3>
+    <p>It holds two ladles. While one casts into the tundish, the next full ladle is set on the other arm; then the turret swings round, so casting never has to stop.</p>
+    <a class="pop-btn" href="process/ladle-turret.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-pulpit">
+    <h3>🖥️ Control pulpit and sensors</h3>
+    <p>From here the operators watch the cast and adjust the casting speed and the cooling. What they see comes from sensors:</p>
+    <ul class="pop-list plain">
+      <li><strong>Immersion thermocouples</strong> check the liquid steel temperature in the tundish.</li>
+      <li><strong>Mould level sensors</strong> (eddy-current or radioactive) keep the steel level in the mould steady.</li>
+      <li><strong>Thermocouples in the mould plates</strong> spot a sticking shell before it breaks out.</li>
+      <li><strong>Pyrometers</strong> read the strand's surface temperature from a distance.</li>
+    </ul>
+    <a class="pop-btn" href="process/control-pulpit.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-slabyard">
+    <h3>Slab yard</h3>
+    <p>Cut slabs are stacked here to cool slowly, so they don't crack. Each slab carries its heat number, which ties it to the chemistry measured in the ladle. Slabs with surface defects are scarfed or ground. Then a crane with a lifting magnet loads them for the reheating furnace and the hot strip mill.</p>
+    <a class="pop-btn" href="process/slab-yard.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-soak">
+    <h3>Soaking pits</h3>
+    <p>Once the ingots are solid and stripped from their moulds, a crane with tongs lowers them into these gas-fired pits. They "soak" until they are evenly hot right through, about 1,200–1,300 °C, and are then lifted out and sent to the blooming or slabbing mill.</p>
+    <a class="pop-btn" href="process/soaking-pits.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-ingot">
+    <h3>Ingot casting</h3>
+    <p>The ladle teems steel into cast-iron moulds on a rail car. Each ingot freezes from the outside in and is stripped from its mould once solid. Today ingots are mainly used for very large forgings and special steels; almost all other steel is cast continuously.</p>
+    <a class="pop-btn" href="process/ingot-casting.html">Full explanation →</a>
+  </template>
+
+  <template id="pop-sensors">
+    <h3>📡 Sensors</h3>
+    <ul class="pop-list plain">
+      <li><strong>Immersion thermocouples</strong> check the liquid steel temperature in the tundish.</li>
+      <li><strong>Mould level sensors</strong> (eddy-current or radioactive) keep the steel level in the mould steady.</li>
+      <li><strong>Thermocouples in the mould plates</strong> spot a sticking shell before it breaks out.</li>
+      <li><strong>Pyrometers</strong> read the strand's surface temperature from a distance.</li>
+    </ul>
+    <p class="pop-note">The numbers on screen are a playful simulation.</p>
+  </template>
+
+  <template id="pop-pulpit">
+    <h3>🖥️ Control pulpit</h3>
+    <p>Operators watch casting speed, mould level and temperatures here, and adjust speed and cooling to keep the strand healthy.</p>
+  </template>
+
+  <script src="world-map.js"></script>
+  <script src="world.js"></script>
+  <script src="script.js"></script>
+  <script src="plant3d-loader.js"></script>
+</body>
+</html>

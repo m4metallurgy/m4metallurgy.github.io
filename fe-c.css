@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Fe–C diagram page. Colours, fonts and the theme toggle come from styles.css.
+   ========================================================================== */
+
+:root {
+  --peri: #9c36b5;   /* peritectic */
+  --eut: #e03131;    /* eutectic */
+  --eoid: #1971c2;   /* eutectoid */
+  --hot: #f08c00;    /* highlighted line */
+}
+[data-theme="dark"] {
+  --peri: #da77f2;
+  --eut: #ff6b6b;
+  --eoid: #4dabf7;
+  --hot: #ffc078;
+}
+
+.fc-page { max-width: 1320px; margin: 0 auto; padding: 20px 16px 48px; }
+
+.fc-head { max-width: 780px; margin: 0 0 18px; }
+.fc-back { font: 600 14px var(--sans); color: var(--muted); text-decoration: none; }
+.fc-back:hover { color: var(--accent); }
+.fc-head h1 { margin: 6px 0; font: 700 clamp(26px, 4vw, 38px)/1.15 var(--sans); letter-spacing: -.01em; }
+.fc-lede { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+
+.fc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.fc-left, .fc-right { min-width: 0; } /* lets the diagram and wide tables scroll sideways instead of widening the page */
+.fc-right { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+/* wide screens: the diagram stays in view while you read the right column */
+@media (min-width: 1040px) {
+  .fc-grid { grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); align-items: start; }
+  .fc-left { position: sticky; top: 12px; }
+  #fc-main { max-height: calc(100vh - 110px); }
+}
+
+.fc-plot, .fc-card {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.fc-plot figcaption, .fc-small { font: 12.5px/1.5 var(--sans); color: var(--muted); margin: 6px 0 0; }
+
+.fc-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.fc-read { margin: 0; flex: 1; min-width: 200px; font: 13px/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.fc-seg { display: inline-flex; gap: 4px; }
+
+.fc-seg button, .fc-presets button {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: 600 12.5px var(--sans);
+  cursor: pointer;
+}
+.fc-seg button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.fc-presets button:hover, .fc-seg button:hover { border-color: var(--accent); }
+.fc-seg button:focus-visible, .fc-presets button:focus-visible, .fc-zbtn:focus-visible, .fc-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* small screens: keep the diagram readable and let it scroll sideways */
+.fc-scroll { overflow-x: auto; }
+#fc-main { min-width: 620px; }
+
+/* ---------- the SVG diagrams ---------- */
+.fc-svg { display: block; width: 100%; height: auto; font-family: var(--sans); -webkit-user-select: none; user-select: none; }
+.fc-svg text { fill: var(--text); font-size: 13px; pointer-events: none; }
+.fc-svg .big  { font-size: 18px; font-weight: 700; }
+.fc-svg .rest { font-size: 12px; font-weight: 400; fill: var(--muted); }
+.fc-svg .sm   { font-size: 11.5px; }
+.fc-svg .xs   { font-size: 10.5px; }
+.fc-svg .sub  { font-size: 75%; }
+.fc-svg .mute { fill: var(--muted); }
+.fc-svg .ital { font-size: 11.5px; font-style: italic; }
+.fc-svg .halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.fc-svg .t-peri { fill: var(--peri); font-weight: 700; }
+.fc-svg .t-eut  { fill: var(--eut);  font-weight: 700; }
+.fc-svg .t-eoid { fill: var(--eoid); font-weight: 700; }
+
+.fc-svg .rg { fill-opacity: .24; cursor: crosshair; transition: fill-opacity .15s; }
+.fc-svg .rg:hover { fill-opacity: .45; }
+.r-L  { fill: #ff8a3d; }
+.r-Ld { fill: #f76d6d; }
+.r-d  { fill: #e0567a; }
+.r-dg { fill: #e89a5a; }
+.r-Lg { fill: #ffb547; }
+.r-Lc { fill: #c59a6d; }
+.r-g  { fill: #f5c518; }
+.r-gc { fill: #b8a27a; }
+.r-ag { fill: #6cbf84; }
+.r-a  { fill: #3d8bd9; }
+.r-ac { fill: #7f9bb8; }
+
+.fc-svg .grid  { stroke: var(--line); stroke-width: 1; }
+.fc-svg .plotframe { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.fc-svg .axis  { stroke: var(--text); stroke-width: 1.2; }
+.fc-svg .tick  { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.fc-svg .tick.key { fill: var(--text); font-weight: 700; }
+.fc-svg .axt   { font-size: 13px; font-weight: 600; }
+.fc-svg .band  { stroke: none; }
+.fc-svg .b-steel { fill: #3f6c99; fill-opacity: .16; }
+.fc-svg .b-cast  { fill: #868e96; fill-opacity: .2; }
+.fc-svg .band-t { font-size: 11px; fill: var(--text); }
+
+.fc-svg .ln { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linejoin: round; pointer-events: none; transition: stroke-width .15s, stroke .15s; }
+.fc-svg .inv  { stroke-width: 2.8; }
+.fc-svg .peri { stroke: var(--peri); }
+.fc-svg .eut  { stroke: var(--eut); }
+.fc-svg .eoid { stroke: var(--eoid); }
+.fc-svg .mag  { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.fc-svg .vdash { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.fc-svg .zoombox { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; pointer-events: none; }
+.fc-svg .ln.on:not(.inv) { stroke: var(--hot); stroke-width: 5.5; }
+.fc-svg .ln.inv.on { stroke-width: 7; }
+
+.fc-svg .pt { fill: var(--card); stroke: var(--text); stroke-width: 1.6; }
+.fc-svg .pt-peri { fill: var(--peri); stroke: var(--card); }
+.fc-svg .pt-eut  { fill: var(--eut);  stroke: var(--card); }
+.fc-svg .pt-eoid { fill: var(--eoid); stroke: var(--card); }
+.fc-svg .pt.on { stroke: var(--hot); stroke-width: 5; }
+.fc-svg .ptl.on { font-size: 18px; fill: var(--hot); }
+.fc-svg .pt-small:not(.on) { display: none; }
+/* a hovered table row dims the fields and lights up its part of the diagram */
+.fc-svg.hl .rg { fill-opacity: .08; }
+.fc-svg.hl .rg.on { fill-opacity: .6; }
+.fc-svg .zone { fill: none; stroke: none; pointer-events: none; }
+.fc-svg .zone.on { fill: var(--hot); fill-opacity: .4; stroke: var(--hot); stroke-width: 2; }
+.fc-svg .ptl { font-size: 12px; font-weight: 700; }
+
+.fc-svg[data-mode="phases"] .g-mi,
+.fc-svg[data-mode="micro"] .g-ph { display: none; }
+
+.fc-svg .cool { pointer-events: none; }
+.fc-svg .cool-ln { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 7 4; }
+.fc-svg .cool-pt { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+.fc-svg .cool-n  { fill: var(--accent); font-size: 11.5px; font-weight: 700; }
+
+/* ---------- right column ---------- */
+.fc-card h2 { margin: 0 0 8px; font: 700 20px/1.3 var(--sans); }
+.fc-card .fc-h2b { margin-top: 18px; }
+.fc-card h3 { margin: 0 0 6px; font: 700 16px/1.35 var(--sans); }
+.fc-card p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+
+.fc-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 600 14px var(--sans); }
+.fc-ctl input[type="range"] { flex: 1 1 160px; accent-color: var(--accent); }
+.fc-ctl input[type="number"] {
+  width: 86px; padding: 4px 6px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text);
+  font: inherit; font-variant-numeric: tabular-nums;
+}
+.fc-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+
+.fc-card .fc-kind { margin: 0 0 4px; font: 700 15px var(--sans); color: var(--accent); }
+.fc-steps { margin: 0 0 10px; padding: 0; list-style: none; counter-reset: st; }
+.fc-steps li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 8px 0 8px 34px; border-top: 1px dashed var(--line); font-size: 15px; line-height: 1.55; counter-increment: st; }
+.fc-steps li::before {
+  content: counter(st);
+  position: absolute; left: 0; top: 10px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font: 700 12px/22px var(--sans); text-align: center;
+}
+.fc-t { display: block; font: 700 13px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.fc-card .fc-final { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 15px; }
+
+.fc-rx {
+  --c: var(--accent);
+  margin: 14px 0 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 12px;
+  transition: box-shadow .15s;
+}
+.fc-rx:hover, .fc-rx:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
+.rx-peri { --c: var(--peri); }
+.rx-eut  { --c: var(--eut); }
+.rx-eoid { --c: var(--eoid); }
+.fc-card .fc-eq { padding: 8px 10px; border-radius: 8px; background: var(--bg); color: var(--c); font: 700 15.5px/1.4 var(--sans); }
+
+.fc-tw { overflow-x: auto; margin: 0 0 10px; }
+.fc-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.fc-table th, .fc-table td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.fc-table thead th { border-top: 0; font: 700 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.fc-table tbody th { font: 700 14px var(--sans); }
+.fc-table tr[data-hl]:hover, .fc-table tr[data-hl]:focus-visible { background: var(--accent-soft); }
+.fc-table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.fc-notes ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.fc-notes li { margin-bottom: 8px; }
+
+/* ---------- reaction cards zoom the diagram ---------- */
+.fc-rx { cursor: zoom-in; }
+.fc-zbtn {
+  margin: 0 0 8px; padding: 4px 11px;
+  border: 1px solid var(--c); border-radius: 999px;
+  background: transparent; color: var(--c);
+  font: 600 12.5px var(--sans);
+  cursor: pointer;
+}
+.fc-zbtn:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
+
+/* ---------- microstructure sketches next to each cooling step ---------- */
+.fc-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.fc-micfig { margin: 0; width: 96px; text-align: center; }
+.fc-mic { display: block; width: 96px; height: 96px; }
+.fc-micfig figcaption { margin-top: 3px; font: 11.5px/1.3 var(--sans); color: var(--muted); }
+.fc-mic .mic-mask { fill: var(--card); }
+.fc-mic .mic-ring { fill: none; stroke: var(--text); stroke-width: 3; }
+.fc-mic .mic-mag { font-size: 22px; }
+@media (max-width: 420px) {
+  .fc-micfig, .fc-mic { width: 74px; }
+  .fc-mic { height: 74px; }
+}
+
+.fc-card .fc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 10px; font: 12.5px/1.6 var(--sans); color: var(--muted); }
+.fc-legend span { white-space: nowrap; }
+.sw { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -2px; border: 1px solid #2b2622; border-radius: 3px; }
+.sw-L { background: #ffc58f; }
+.sw-d { background: #f3a0b5; }
+.sw-g { background: #f6d66b; }
+.sw-a { background: #dceaf7; }
+.sw-c { background: #7a8494; }
+.sw-P { background: repeating-linear-gradient(45deg, #dceaf7 0 3px, #7a8494 3px 4.5px); }
+.sw-led { background: radial-gradient(circle, #f6d66b 32%, transparent 36%) 0 0 / 5px 5px, #7a8494; }
+.sw-tled { background: radial-gradient(circle, #b9c8d8 32%, transparent 36%) 0 0 / 5px 5px, #7a8494; }
+
+/* ---------- phase colours shared by the tie line, the amounts chart and its legend (checked for colour-blind separation) ---------- */
+:root { --ph-L: #ff8a3d; --ph-d: #e0567a; --ph-g: #d9a400; --ph-a: #3d8bd9; --ph-c: #5f6b7a; }
+[data-theme="dark"] { --ph-c: #7d8797; }
+.ph-L { --ph: var(--ph-L); } .ph-d { --ph: var(--ph-d); } .ph-g { --ph: var(--ph-g); }
+.ph-a { --ph: var(--ph-a); } .ph-c { --ph: var(--ph-c); }
+.sw[class*="ph-"] { background: var(--ph); border-color: transparent; }
+
+/* ---------- lever rule tie line on the diagram ---------- */
+.fc-svg .tie, .fc-svg .qmark { pointer-events: none; }
+.fc-svg .tie-ln { stroke: var(--text); stroke-width: 7; stroke-linecap: round; }
+.fc-svg .tie-arm { stroke: var(--ph); stroke-width: 4; }
+.fc-svg .tie-end { fill: var(--ph); stroke: var(--text); stroke-width: 1.5; }
+.fc-svg .tie-dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.fc-svg .tie-t { font-size: 12px; font-weight: 700; }
+.fc-svg .q-mark { fill: var(--eoid); stroke: var(--card); stroke-width: 1.5; }
+.fc-svg .q-t { fill: var(--eoid); font-size: 12px; font-weight: 700; }
+
+/* ---------- play the cooling ---------- */
+.fc-playbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 8px; }
+.fc-playbar .fc-small { margin: 0; flex: 1; min-width: 180px; }
+.fc-play, .fc-qbar button, .fc-qopts button {
+  padding: 6px 14px; border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent); color: #fff; font: 700 13px var(--sans); cursor: pointer;
+}
+.fc-play[aria-pressed="true"] { background: transparent; color: var(--accent); }
+.fc-play:focus-visible, .fc-qbar button:focus-visible, .fc-qopts button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fc-live:not([hidden]) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center;
+  margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 14.5px; line-height: 1.5;
+}
+.fc-card .fc-live .fc-livehead { margin: 0 0 2px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.fc-steps li.now { background: var(--accent-soft); border-radius: 8px; }
+
+/* ---------- phase amounts chart ---------- */
+.fc-amtfig { margin: 0 0 10px; }
+.fc-amt { display: block; width: 100%; height: auto; font-family: var(--sans); touch-action: pan-y; cursor: crosshair; }
+.fc-amt text { fill: var(--text); pointer-events: none; }
+.fc-amt .grid { stroke: var(--line); }
+.fc-amt .tick { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.fc-amt .axt { font-size: 11.5px; font-weight: 600; }
+.fc-amt .amt { fill: var(--ph); stroke: var(--card); stroke-width: 1.5; stroke-linejoin: round; }
+.fc-amt .amt-l { font-size: 12px; font-weight: 700; }
+.fc-amt .halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.fc-amt .amt-step { stroke: var(--text); stroke-width: 1; stroke-dasharray: 3 3; opacity: .55; }
+.fc-amt .amt-n { font-size: 10px; font-weight: 700; fill: var(--accent); }
+.fc-amt .amt-now { stroke: var(--text); stroke-width: 1.5; }
+.fc-amt .amt-tip { fill: var(--card); stroke: var(--line); filter: drop-shadow(0 1px 2px rgba(0,0,0,.15)); }
+.fc-amt .amt-tt { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fc-amt .amt-tv { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.fc-amtfig figcaption { margin-top: 4px; font: 12.5px/1.5 var(--sans); color: var(--muted); }
+.fc-amtkey { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 2px; color: var(--text); }
+.fc-amtkey span { white-space: nowrap; }
+
+/* ---------- quench it instead ---------- */
+.fc-quench { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.fc-qv { min-width: 64px; font-variant-numeric: tabular-nums; }
+.fc-card .fc-qres { margin: 8px 0; font-size: 15px; }
+.fc-quench a { color: var(--accent); }
+
+/* ---------- test yourself ---------- */
+.fc-qopts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.fc-qopts:empty { display: none; }
+.fc-qopts button { background: var(--bg); color: var(--text); border-color: var(--line); font-weight: 600; }
+.fc-qopts button:hover:not(:disabled) { border-color: var(--accent); }
+.fc-qopts button:disabled { cursor: default; opacity: .75; }
+.fc-qopts button.ok { background: #2f9e44; border-color: #2f9e44; color: #fff; opacity: 1; }
+.fc-qopts button.no { background: #e03131; border-color: #e03131; color: #fff; opacity: 1; }
+.fc-qfb .ok { color: #2f9e44; }
+.fc-qfb .no { color: #e03131; }
+.fc-qfb:empty { display: none; }
+.fc-qbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fc-qbar .fc-qend { background: transparent; color: var(--accent); }
+.fc-qscore { font: 600 13.5px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.fc-svg .qm { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.fc-svg.quiz .labels, .fc-svg.quiz .ptl { display: none; }
+
+/* ---------- TTT / CCT page (ttt-cct.html) ---------- */
+#tt-main { min-width: 620px; cursor: crosshair; touch-action: pan-y; }
+@media (min-width: 1040px) { #tt-main { max-height: calc(100vh - 110px); } }
+.fc-svg .z { stroke: none; }
+.fc-svg .z-gs { fill: #f5c518; fill-opacity: .22; }
+.fc-svg .z-gu { fill: #f5c518; fill-opacity: .09; }
+.fc-svg .z-tr { fill: #ff8a3d; fill-opacity: .3; }
+.fc-svg .z-p  { fill: #3d8bd9; fill-opacity: .2; }
+.fc-svg .z-b  { fill: #2f9e44; fill-opacity: .18; }
+.fc-svg .z-m  { fill: #e0567a; fill-opacity: .16; }
+.fc-svg .minor { stroke: var(--line); stroke-width: .6; opacity: .7; }
+.fc-svg .tt-s, .fc-svg .tt-f { fill: none; stroke: var(--text); stroke-width: 2.2; }
+.fc-svg .tt-50 { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fc-svg .tt-ghost { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.fc-svg .tt-a1 { stroke: var(--eoid); stroke-width: 1.8; stroke-dasharray: 8 5; }
+.fc-svg .tt-ms { stroke: var(--eut); stroke-width: 2; }
+.fc-svg .tt-m50 { stroke: var(--eut); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.fc-svg .tt-stop { stroke: var(--text); stroke-width: 2.4; stroke-dasharray: 2 4; }
+.fc-svg .tt-ref { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.fc-svg .tt-path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.fc-svg .tt-dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.fc-svg .t-ms { fill: var(--eut); font-weight: 700; }
+.tt-v { min-width: 70px; font-variant-numeric: tabular-nums; }
+.tt-list { margin: 0 0 10px; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.tt-list li { margin-bottom: 6px; }
+.tt-src { margin: 8px 0; padding-left: 22px; font-size: 13.5px; line-height: 1.5; }
+.tt-src a, .fc-card p a, .tt-list a { color: var(--accent); }
+.fc-card .tt-res { margin-top: 10px; }
+
+/* TTT additions: steel picker, result sketch, tempering, quenched bar, play */
+.tt-steel { flex-wrap: wrap; margin: 0 0 12px; }
+.tt-steel small { margin-left: 3px; font-weight: 400; opacity: .75; }
+.tt-out { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; margin-top: 10px; }
+.fc-card .tt-out .tt-res { margin: 0; }
+.tt-hard { font-weight: 700; white-space: nowrap; }
+.tt-temper { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tt-temper[hidden] { display: none; }
+.tt-h3 { margin: 0 0 6px; font: 700 16px var(--sans); }
+.fc-card .tt-tres { margin: 8px 0; font-size: 15px; }
+.tt-ctl2 { margin-top: 8px; }
+.fc-ctl select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: 14px var(--sans); }
+.tt-chk { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
+.tt-btab td:nth-child(2), .tt-btab td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tt-prof .axis { stroke: var(--text); stroke-width: 1.2; }
+.tt-prof .tt-hline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.tt-prof .tt-dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.fc-svg .tt-bar-s, .fc-svg .tt-bar-c { fill: none; stroke: #1c7ed6; stroke-width: 2.2; }
+.fc-svg .tt-bar-c { stroke-dasharray: 7 4; }
+.fc-svg .t-bar { fill: #1c7ed6; font-weight: 700; }
+[data-theme="dark"] .fc-svg .tt-bar-s, [data-theme="dark"] .fc-svg .tt-bar-c { stroke: #74c0fc; }
+[data-theme="dark"] .fc-svg .t-bar { fill: #74c0fc; }
+.fc-svg .tt-play { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 2.5; }
+.tt-defs { position: absolute; width: 0; height: 0; overflow: hidden; }

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The iron–carbon phase diagram · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fe-c.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <main class="fc-page">
+    <header class="fc-head">
+      <a class="fc-back" href="index.html">← m4metallurgy</a>
+      <h1>The iron–carbon phase diagram</h1>
+      <p class="fc-lede">Iron with a little carbon is steel; with more it is cast iron. This one map shows which phases are stable at every temperature and carbon content, and every reaction between them.
+        Hover the diagram to read it, click it to follow an alloy as it cools, click a reaction to zoom in on it, and hover any table row to light it up on the diagram.</p>
+    </header>
+
+    <div class="fc-grid">
+      <!-- ============ the diagram (drawn by fe-c.js) ============ -->
+      <div class="fc-left">
+        <figure class="fc-plot">
+          <div class="fc-bar">
+            <div class="fc-seg" role="group" aria-label="Diagram labels">
+              <button type="button" data-mode="phases" aria-pressed="true">Phases</button>
+              <button type="button" data-mode="micro" aria-pressed="false">Microstructures</button>
+            </div>
+            <div class="fc-seg" role="group" aria-label="Zoom">
+              <button type="button" data-zoom="full" aria-pressed="true">Whole</button>
+              <button type="button" data-zoom="peri" aria-pressed="false">Peritectic</button>
+              <button type="button" data-zoom="eut" aria-pressed="false">Eutectic</button>
+              <button type="button" data-zoom="eoid" aria-pressed="false">Eutectoid</button>
+            </div>
+            <p class="fc-read">Hover to read carbon and temperature · click to cool that alloy</p>
+          </div>
+          <div class="fc-scroll">
+            <svg id="fc-main" class="fc-svg" viewBox="0 0 900 716" data-mode="phases" role="img"
+                 aria-label="Iron–iron carbide phase diagram, 0 to 6.67 percent carbon, 0 to 1600 degrees Celsius, with the peritectic at 1495 °C, the eutectic at 1148 °C and 4.3 % C, and the eutectoid at 727 °C and 0.77 % C."></svg>
+          </div>
+          <figcaption>Metastable Fe–Fe₃C diagram for equilibrium (very slow) cooling. Values from the ASM Handbook.</figcaption>
+        </figure>
+      </div>
+
+      <div class="fc-right">
+        <!-- ============ cooling walk-through ============ -->
+        <section class="fc-card" aria-labelledby="h-cool">
+          <h2 id="h-cool">Cool an alloy, step by step</h2>
+          <p>Pick a carbon content. The orange line on the diagram follows it from liquid down to room temperature, and every reaction it meets is listed here.</p>
+          <div class="fc-ctl">
+            <label for="fc-x">Carbon</label>
+            <input id="fc-x" type="range" min="0" max="6.67" step="0.01" value="0.4">
+            <input id="fc-xn" type="number" min="0" max="6.67" step="0.001" value="0.4" aria-label="Carbon content in weight percent">
+            <span>wt % C</span>
+          </div>
+          <div class="fc-presets" role="group" aria-label="Example alloys">
+            <button type="button" data-x="0">Pure iron</button>
+            <button type="button" data-x="0.12">0.12 % peritectic steel</button>
+            <button type="button" data-x="0.4">0.40 % steel</button>
+            <button type="button" data-x="0.77">0.77 % eutectoid</button>
+            <button type="button" data-x="1.2">1.2 % tool steel</button>
+            <button type="button" data-x="3">3.0 % cast iron</button>
+            <button type="button" data-x="4.3">4.3 % eutectic</button>
+            <button type="button" data-x="5">5.0 % cast iron</button>
+          </div>
+          <p class="fc-legend">Sketches, not to scale:
+            <span><i class="sw sw-L"></i>liquid</span> <span><i class="sw sw-d"></i>δ-ferrite</span> <span><i class="sw sw-g"></i>austenite</span>
+            <span><i class="sw sw-a"></i>ferrite</span> <span><i class="sw sw-c"></i>cementite</span> <span><i class="sw sw-P"></i>pearlite</span>
+            <span><i class="sw sw-led"></i>ledeburite</span> <span><i class="sw sw-tled"></i>transformed ledeburite</span></p>
+          <p class="fc-kind" aria-live="polite"></p>
+          <div class="fc-playbar">
+            <button type="button" class="fc-play" aria-pressed="false">▶ Play the cooling</button>
+            <span class="fc-small">A dot runs down the diagram, with the tie line, the phase amounts and the sketch of each step.</span>
+          </div>
+          <div class="fc-live" hidden></div>
+          <figure class="fc-amtfig">
+            <svg class="fc-amt" viewBox="0 0 420 172" role="img" aria-label="Phase amounts by weight against temperature for the chosen alloy"></svg>
+            <figcaption><span class="fc-amtkey"><span><i class="sw ph-L"></i>liquid</span> <span><i class="sw ph-d"></i>δ-ferrite</span> <span><i class="sw ph-g"></i>austenite γ</span> <span><i class="sw ph-a"></i>ferrite α</span> <span><i class="sw ph-c"></i>cementite</span></span>
+              Phase amounts by weight from the lever rule. Hover the chart to read them and see the tie line on the diagram. Dashed lines are the numbered steps.</figcaption>
+          </figure>
+          <ol class="fc-steps"></ol>
+          <p class="fc-final"></p>
+
+          <div class="fc-quench">
+            <h3>Quench it instead</h3>
+            <p>Hardening skips the slow path: heat into the austenite field, then quench so fast that carbon can't diffuse out. Austenite then shears into <b>martensite</b>.</p>
+            <div class="fc-ctl">
+              <label for="fc-qt">Quench from</label>
+              <input id="fc-qt" type="range" min="728" max="1100" step="1" value="800">
+              <output for="fc-qt" class="fc-qv"></output>
+            </div>
+            <p class="fc-qres" aria-live="polite"></p>
+            <p class="fc-small">Martensite isn't on this equilibrium diagram. See how fast "fast enough" is on the <a href="ttt-cct.html">TTT and CCT diagrams</a>.</p>
+          </div>
+        </section>
+
+        <!-- ============ self-test ============ -->
+        <section class="fc-card fc-quiz" aria-labelledby="h-quiz">
+          <h2 id="h-quiz">Test yourself</h2>
+          <p class="fc-qq">Questions about points, phase fields and the lever rule, answered on the diagram. The point letters are hidden while you play.</p>
+          <div class="fc-qopts" role="group" aria-label="Answers"></div>
+          <p class="fc-qfb" aria-live="polite"></p>
+          <div class="fc-qbar">
+            <button type="button" class="fc-qgo">Start</button>
+            <button type="button" class="fc-qend" hidden>Stop</button>
+            <span class="fc-qscore"></span>
+          </div>
+        </section>
+
+        <!-- ============ the three invariant reactions ============ -->
+        <section class="fc-card" aria-labelledby="h-rx">
+          <h2 id="h-rx">The three invariant reactions</h2>
+          <p>At three temperatures, three phases sit in equilibrium at once. With two components at constant pressure, Gibbs' phase rule gives F = C − P + 1 = 2 − 3 + 1 = 0: nothing is free to change.
+            So each reaction runs at one fixed temperature with fixed compositions, and a cooling curve shows a flat step (a thermal arrest) until it is finished.</p>
+
+          <article class="fc-rx rx-peri" data-hl="peri">
+            <h3>1 · Peritectic, 1495 °C, 0.17 % C (point J)</h3>
+            <button type="button" class="fc-zbtn">Zoom the diagram here</button>
+            <p class="fc-eq">L (0.53 % C) + δ (0.09 % C) → γ (0.17 % C)</p>
+            <p>A liquid and a solid react to form a new solid. Austenite grows as a layer around the δ-ferrite crystals, so the reaction slows down as that layer thickens.</p>
+            <p><b>Why it matters:</b> steels with about 0.09–0.17 % C (the "peritectic grades") shrink as δ turns into γ right inside the mould. The thin shell pulls away from the copper unevenly, which gives surface depressions and longitudinal cracks in continuous casting.</p>
+          </article>
+
+          <article class="fc-rx rx-eut" data-hl="eut">
+            <h3>2 · Eutectic, 1148 °C, 4.30 % C (point C)</h3>
+            <button type="button" class="fc-zbtn">Zoom the diagram here</button>
+            <p class="fc-eq">L (4.30 % C) → γ (2.11 % C) + Fe₃C (6.67 % C)</p>
+            <p>One liquid freezes into two solids at the same time: a fine mixture of austenite and cementite called <b>ledeburite</b> (about 52 % γ and 48 % Fe₃C by weight).</p>
+            <p><b>Why it matters:</b> 4.3 % C is the lowest-melting Fe–C alloy, roughly 350 °C below a low-carbon steel. That's why cast irons are easy to melt and pour into complex moulds. Below 727 °C ledeburite becomes transformed ledeburite, which makes white cast iron hard and brittle.</p>
+          </article>
+
+          <article class="fc-rx rx-eoid" data-hl="eoid">
+            <h3>3 · Eutectoid, 727 °C, 0.77 % C (point S)</h3>
+            <button type="button" class="fc-zbtn">Zoom the diagram here</button>
+            <p class="fc-eq">γ (0.77 % C) → α (0.022 % C) + Fe₃C (6.67 % C)</p>
+            <p>Like a eutectic, but the parent is a solid. Austenite splits into thin alternating plates of ferrite and cementite called <b>pearlite</b> (about 89 % α and 11 % Fe₃C). It is named after its mother-of-pearl shine under the microscope.</p>
+            <p><b>Why it matters:</b> heat treatment of steel is built on this reaction. Slow cooling (annealing, normalising) gives pearlite. Quench fast and the carbon has no time to diffuse, so austenite turns into martensite instead. Martensite is not on this equilibrium diagram; it lives on <a href="ttt-cct.html">TTT and CCT diagrams</a>.</p>
+          </article>
+        </section>
+
+        <!-- ============ pure iron ============ -->
+        <section class="fc-card" aria-labelledby="h-fe">
+          <h2 id="h-fe">Pure iron changes its crystal twice</h2>
+          <p>Iron is <b>allotropic</b>: the same element takes different crystal structures at different temperatures. Along the left edge (0 % C) it goes through four changes on cooling:</p>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Temperature</th><th>Change</th><th>Name</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-hl="pt-A"><td>1538 °C</td><td>L → δ-ferrite (BCC)</td><td>Freezing point (A)</td></tr>
+                <tr tabindex="0" data-hl="a4"><td>1394 °C</td><td>δ (BCC) → γ (FCC)</td><td>A₄ (N)</td></tr>
+                <tr tabindex="0" data-hl="a3"><td>912 °C</td><td>γ (FCC) → α (BCC)</td><td>A₃ (G)</td></tr>
+                <tr tabindex="0" data-hl="a2"><td>770 °C</td><td>α becomes magnetic, same crystal</td><td>A₂, Curie point</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Carbon is a small atom that sits in the gaps between iron atoms. FCC austenite is packed more tightly, yet its largest gaps are bigger than those in BCC ferrite.
+            So austenite dissolves up to 2.11 % C and α-ferrite only 0.022 %, about 100 times less. Almost every reaction below 912 °C comes from that difference.</p>
+        </section>
+
+        <!-- ============ lines and critical temperatures ============ -->
+        <section class="fc-card" aria-labelledby="h-lines">
+          <h2 id="h-lines">Lines and critical temperatures</h2>
+          <p>Not every change is isothermal. Along these lines a phase forms gradually over a range of temperature.</p>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Line</th><th>Name</th><th>What happens on cooling</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-hl="liquidus"><td>ABCD</td><td>Liquidus</td><td>First solid appears: δ along AB, γ along BC, primary cementite Fe₃C(I) along CD.</td></tr>
+                <tr tabindex="0" data-hl="solidus"><td>AHJECF</td><td>Solidus</td><td>Last liquid disappears.</td></tr>
+                <tr tabindex="0" data-hl="a4"><td>NH, NJ</td><td>A₄</td><td>δ-ferrite changes to austenite (below 0.17 % C).</td></tr>
+                <tr tabindex="0" data-hl="a3"><td>GS</td><td>A₃ (upper critical)</td><td>Pro-eutectoid ferrite starts to form from austenite (below 0.77 % C).</td></tr>
+                <tr tabindex="0" data-hl="acm"><td>ES</td><td>A<sub>cm</sub></td><td>Secondary cementite Fe₃C(II) starts to precipitate from austenite (above 0.77 % C).</td></tr>
+                <tr tabindex="0" data-hl="eoid"><td>PSK, 727 °C</td><td>A₁ (lower critical)</td><td>Eutectoid: all remaining austenite turns into pearlite.</td></tr>
+                <tr tabindex="0" data-hl="a2"><td>MO, 770 °C</td><td>A₂</td><td>Ferrite becomes magnetic (Curie point).</td></tr>
+                <tr tabindex="0" data-hl="pq"><td>PQ</td><td>Solvus</td><td>Ferrite rejects a trace of tertiary cementite Fe₃C(III).</td></tr>
+                <tr tabindex="0" data-hl="a0"><td>210 °C</td><td>A₀</td><td>Cementite becomes magnetic (its Curie point).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fc-small">On real furnaces you'll see Ac₁, Ac₃ (on heating, from French <i>chauffage</i>) and Ar₁, Ar₃ (on cooling, <i>refroidissement</i>). Real heating overshoots and real cooling lags, so Ac₁ &gt; A₁ &gt; Ar₁.</p>
+        </section>
+
+        <!-- ============ phases and microconstituents ============ -->
+        <section class="fc-card" aria-labelledby="h-ph">
+          <h2 id="h-ph">Phases</h2>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Phase</th><th>Crystal</th><th>Max. carbon</th><th>Character</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-hl="ph-L"><td>Liquid (L)</td><td>none</td><td>any</td><td>Molten iron with dissolved carbon.</td></tr>
+                <tr tabindex="0" data-hl="ph-d"><td>δ-ferrite</td><td>BCC</td><td>0.09 % at 1495 °C</td><td>Exists only at high temperature. Matters in casting and welding.</td></tr>
+                <tr tabindex="0" data-hl="ph-g"><td>Austenite (γ)</td><td>FCC</td><td>2.11 % at 1148 °C</td><td>Soft, tough, non-magnetic. Every heat treatment starts here.</td></tr>
+                <tr tabindex="0" data-hl="ph-a"><td>Ferrite (α)</td><td>BCC</td><td>0.022 % at 727 °C</td><td>Soft and ductile. Magnetic below 770 °C.</td></tr>
+                <tr tabindex="0" data-hl="ph-c"><td>Cementite (Fe₃C)</td><td>Orthorhombic</td><td>6.67 % (fixed)</td><td>Iron carbide, a compound. Very hard and brittle.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 class="fc-h2b">Microconstituents</h2>
+          <p>Mixtures of phases with their own look under the microscope.</p>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Name</th><th>Made of</th><th>Where it comes from</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-hl="pearlite"><td>Pearlite</td><td>α + Fe₃C plates</td><td>Eutectoid, 727 °C</td></tr>
+                <tr tabindex="0" data-hl="led"><td>Ledeburite</td><td>γ + Fe₃C</td><td>Eutectic, 1148 °C (exists above 727 °C)</td></tr>
+                <tr tabindex="0" data-hl="tled"><td>Transformed ledeburite</td><td>Pearlite + Fe₃C</td><td>Ledeburite cooled below 727 °C</td></tr>
+                <tr tabindex="0" data-hl="proferrite"><td>Pro-eutectoid ferrite</td><td>α</td><td>From austenite along GS, before the eutectoid</td></tr>
+                <tr tabindex="0" data-hl="fe3c1"><td>Primary cementite Fe₃C(I)</td><td>Fe₃C</td><td>From the liquid along CD (above 4.3 % C)</td></tr>
+                <tr tabindex="0" data-hl="fe3c2"><td>Secondary cementite Fe₃C(II)</td><td>Fe₃C</td><td>From austenite along ES (above 0.77 % C)</td></tr>
+                <tr tabindex="0" data-hl="fe3c3"><td>Tertiary cementite Fe₃C(III)</td><td>Fe₃C</td><td>From ferrite along PQ (traces)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ key points (filled by fe-c.js) ============ -->
+        <section class="fc-card" aria-labelledby="h-pts">
+          <h2 id="h-pts">Key points</h2>
+          <p>The standard letters used in most textbooks.</p>
+          <div class="fc-tw">
+            <table class="fc-table fc-pts">
+              <thead><tr><th>Point</th><th>% C</th><th>°C</th><th>Meaning</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="fc-card fc-notes" aria-labelledby="h-notes">
+          <h2 id="h-notes">Good to know</h2>
+          <ul>
+            <li><b>Metastable.</b> Cementite isn't truly stable: given time, or silicon in cast iron, it breaks down into iron and graphite. The stable Fe–graphite diagram has its eutectic at about 1154 °C and its eutectoid at about 738 °C. That's how grey and ductile irons form.</li>
+            <li><b>Equilibrium only.</b> The diagram assumes very slow cooling. Faster cooling shifts the temperatures and can give bainite or martensite, which you read from <a href="ttt-cct.html">TTT and CCT diagrams</a>.</li>
+            <li><b>Numbers vary a little between textbooks</b> (eutectoid 0.76–0.8 % C, point E 2.0–2.14 % C, eutectic 1147–1148 °C). Point D (≈1250 °C) is an estimate.</li>
+            <li><b>Steels vs cast irons.</b> Up to 2.11 % C every alloy can be fully austenitic, so it can be forged and heat treated: steel. Above it, eutectic ledeburite forms: cast iron.</li>
+          </ul>
+        </section>
+
+        <section class="fc-card" aria-labelledby="h-rel">
+          <h2 id="h-rel">Related concepts</h2>
+          <ul class="tt-list">
+            <li><a href="ttt-cct.html"><b>TTT and CCT diagrams →</b></a> What austenite turns into below 727 °C when there's no time for equilibrium: pearlite, bainite or martensite, and how fast "fast enough" is.</li>
+            <li><a href="heat-treatment.html"><b>Heat treatment: quench and temper →</b></a> Using these phase changes to make the same steel soft, hard or tough.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="fe-c.js"></script>
+</body>
+</html>

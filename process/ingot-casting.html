@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ingot casting · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../concept.css">
+  <link rel="stylesheet" href="process.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (process step). Text lives in the build scripts; edit here freely if you like. -->
+  <main class="cx-page pr-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="../index.html#plant">← Back to the 3D plant</a><a class="cx-back" href="index.html">All steps</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Casting · the older route</p>
+<h1><span class="pr-ico" aria-hidden="true">🧱</span>Ingot casting</h1>
+<p class="cx-lede">The ladle teems steel into heavy cast-iron moulds standing on rail cars. Each ingot freezes from the outside in and is stripped from its mould once solid. Today this is used mainly for very large forgings and special steels.</p>
+</header>
+<nav class="pr-routes" aria-label="Where this step sits">
+<div class="pr-route pr-r-ingot"><span class="pr-route-name">Ingot casting</span><ol><li><a href="ingot-casting.html" aria-current="page">Ingot casting</a></li><li><a href="soaking-pits.html">Soaking pits</a></li></ol></div>
+</nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/ingot-casting.webp" width="1200" height="600" alt="Ingot casting in the 3D steel plant behind Jerry"></div><figcaption>From the 3D plant: ingot moulds on a rail car, filled from the ladle.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>≈ 2.6%</b><span>of world steel is not continuously cast (mostly ingots)<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>&gt; 6%</b><span>less macrosegregation with a taller hot top (12 t ingot)<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>−50 to −75%</b><span>carbon segregation with pulsed magneto-oscillation<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+</ul></section>
+<section class="cx-card pr-io-card" aria-labelledby="h-io">
+<h2 id="h-io"><span class="pr-emo" aria-hidden="true">🔁</span>What goes in, what comes out</h2>
+<div class="pr-io">
+<div class="pr-io-side"><p class="pr-io-h">In</p><ul><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Steel</b><span class="pr-note">from the ladle</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Moulds and hot tops</b><span class="pr-note">cast iron, insulated top</span></li></ul></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-core"><span class="pr-io-ico" aria-hidden="true">🧱</span><b>Ingot teeming</b></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-side"><p class="pr-io-h">Out</p><ul><li class="pr-chip k-product"><span class="pr-k"><i aria-hidden="true"></i>product</span><b>Ingots</b><span class="pr-note">to the soaking pits</span></li><li class="pr-chip k-slag"><span class="pr-k"><i aria-hidden="true"></i>slag</span><b>Cropped ends</b><span class="pr-note">pipe and segregation, recycled</span></li></ul></div>
+</div>
+<ul class="pr-key" aria-label="Key"><li class="k-raw"><i aria-hidden="true"></i>raw material</li><li class="k-product"><i aria-hidden="true"></i>product</li><li class="k-slag"><i aria-hidden="true"></i>slag</li></ul>
+</section>
+<section class="cx-card" aria-labelledby="h-phys">
+<h2 id="h-phys"><span class="pr-emo" aria-hidden="true">⚙️</span>What it does, physically</h2>
+<p>An ingot freezes in three zones: a thin <b>chill zone</b> against the mould, long <b>columnar</b> crystals growing inwards, and an <b>equiaxed</b> core<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>. Steel shrinks as it solidifies, which leaves a cavity, the <b>pipe</b>, at the top<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>. An insulated "hot top" keeps the top liquid longest so it can feed the shrinkage; a taller hot top cut macrosegregation by over 6% in a 12 t ingot<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</p>
+<p>Solutes also separate on a large scale: positive segregation at the top, negative at the bottom, and channel-like "A-segregates"<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>. These defects grow with ingot size, because solidification slows with the square root of time<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>.</p>
+</section>
+<figure class="cx-fig pr-xfig"><div class="pr-xfig-scroll"><svg viewBox="27 20 667 299" role="img" aria-label="Cross-section of a solidifying steel ingot: chill zone, columnar zone, equiaxed core, shrinkage pipe under the hot top, and segregation.">
+  <rect x="250" y="60" width="160" height="250" class="pr-mould"/>
+  <rect x="262" y="40" width="136" height="40" class="pr-hottop"/>
+  <rect x="266" y="66" width="128" height="238" class="steel"/>
+  <rect x="282" y="82" width="96" height="206" class="pr-columnar"/>
+  <rect x="300" y="110" width="60" height="160" class="pr-equiax"/>
+  <path class="pr-pipe" d="M318 66 L342 66 L334 120 L326 120 Z"/>
+  <g class="pr-seg"><path d="M300 150 L290 190"/><path d="M360 150 L370 190"/><path d="M302 200 L292 240"/><path d="M358 200 L368 240"/></g>
+  <path class="ink" d="M250 60 L250 310 L410 310 L410 60"/>
+  <path class="pr-lead" d="M266 280 L180 300"/><text x="40" y="304"><tspan class="lbl">Chill zone</tspan> at the mould wall</text>
+  <path class="pr-lead" d="M284 230 L180 250"/><text x="40" y="254"><tspan class="lbl">Columnar</tspan> crystals grow inwards</text>
+  <path class="pr-lead" d="M330 190 L430 190"/><text x="436" y="194"><tspan class="lbl">Equiaxed core</tspan>, freezes last</text>
+  <path class="pr-lead" d="M330 90 L430 90"/><text x="436" y="94"><tspan class="lbl">Pipe</tspan>: shrinkage cavity under the hot top</text>
+  <path class="pr-lead" d="M370 220 L430 240"/><text x="436" y="244"><tspan class="lbl">A-segregates</tspan>: solute-rich channels</text>
+  <text x="436" y="40" class="pr-small">insulated <tspan class="lbl">hot top</tspan> feeds the shrinkage</text>
+</svg></div><figcaption>Not to scale. The top with the pipe and the strongest segregation is cut off and remelted.</figcaption></figure>
+<section class="cx-card" aria-labelledby="h-chem">
+<h2 id="h-chem"><span class="pr-emo" aria-hidden="true">⚗️</span>What it does, chemically</h2>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Reaction</th><th scope="col">ΔH° (kJ)</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">solute partitioning, not a reaction</td><td class="pr-dh"><span class="pr-dhv">—</span></td><td class="pr-what">As in the strand, the last liquid is enriched in C, S, P; in a big ingot it has hours to move.</td></tr>
+</tbody></table></div>
+
+</section>
+<section class="cx-card" aria-labelledby="h-why">
+<h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
+<p>Some products are too big or too special for a caster: rotor forgings, heavy plates, tool steels. Ingots can be as large as hundreds of tonnes.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-out">
+<h2 id="h-out"><span class="pr-emo" aria-hidden="true">♻️</span>What comes out</h2>
+<p>The top (pipe and segregation) and sometimes the bottom are cut off and remelted, so ingot yield is lower than in continuous casting.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-today">
+<h2 id="h-today"><span class="pr-emo" aria-hidden="true">🌍</span>Why it matters today</h2>
+<p>Only about 2.6% of steel is cast as ingots now (97.4% is continuously cast<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>), but it is the high-value end. Research targets the hot top: pulsed magneto-oscillation eliminated the pipe and cut carbon segregation by 50–75% in 18 t ingots<sup class="pr-cite">[<a href="#s-3">3</a>]</sup>.</p>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page agree with each other?</p>
+<p><b>Why big ingots are hard.</b> Solidification thickness grows with the square root of time<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>. Doubling the ingot's half-thickness means four times the solidification time, so segregation has four times as long to develop. That is why defects "intensify with ingot size".</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">worldsteel (2026). World Steel in Figures 2026. <a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/" target="_blank" rel="noopener noreferrer">worldsteel.org ↗</a></li>
+<li id="s-2">Ghodrati et al. (2022). A taller hot top on a 12 t ingot. Metals. <a href="https://consensus.app/papers/details/w:022d73e7-f585-4878-89be-752e0f772a30/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-3">Zhong et al. (2024). Pulsed magneto-oscillation in the hot top of 18 t ingots. Metallurgical and Materials Transactions B. <a href="https://consensus.app/papers/details/w:84bb62b6-86e8-44dd-8ba3-1c4d0ff5fe41/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-4">Fredriksson (1991). Ingot macrostructure and pipe formation. Canadian Metallurgical Quarterly. <a href="https://consensus.app/papers/details/w:a4c8b327-f986-4615-8682-0911254f9abf/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-5">Liu et al. (2024). Macrosegregation in steel ingots. Progress in Natural Science. <a href="https://consensus.app/papers/details/w:ab8f197b-7cc7-4fde-aa80-927caa63ca27/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-6">Li et al. (2022). Defects in large ingots. Journal of Iron and Steel Research International. <a href="https://consensus.app/papers/details/w:3bdb6f89-0dc6-47a4-b0f1-ba89feb2ed1e/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+</ol>
+</section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="slab-yard.html">← Slab yard</a><a href="soaking-pits.html">Soaking pits →</a></nav>
+  </main>
+  <script src="../concept.js"></script>
+</body>
+</html>

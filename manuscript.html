@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer.
+       media-src blob: lets the page play the audio it makes itself. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manuscript summariser · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <link rel="stylesheet" href="manuscript.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <main class="cx-page ms">
+    <a class="cx-back" href="index.html">← Back to my desk</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Tool · Reading</p>
+      <h1>Manuscript summariser</h1>
+      <p class="cx-lede">Drop in a paper, thesis or report. You get a short summary in plain words and an audio walk-through, built only from what the manuscript itself says.</p>
+    </header>
+
+    <label class="ms-drop" for="ms-file">
+      <input id="ms-file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <span class="ms-drop-icon" aria-hidden="true">📄</span>
+      <span><b>Choose a manuscript</b> or drop it here</span>
+      <span class="cx-small">PDF, Word (.docx) or plain text. It is read on this computer only and never uploaded.</span>
+    </label>
+    <p class="ms-status" role="status" aria-live="polite"></p>
+
+    <div class="ms-out" hidden>
+      <section class="cx-card">
+        <p class="cx-kicker">Summary of</p>
+        <h2 class="ms-title"></h2>
+        <p class="cx-small ms-facts"></p>
+        <p class="cx-small ms-noheads" hidden>No section headings were found, so parts were picked by their wording and position only.</p>
+        <div class="ms-actions">
+          <button class="ms-btn" id="ms-dl-report" type="button">Download summary report</button>
+          <button class="ms-btn alt" id="ms-print" type="button">Print / save as PDF</button>
+        </div>
+      </section>
+
+      <section class="cx-card cx-analogy">
+        <h2>In a nutshell</h2>
+        <ul class="ms-list" id="ms-nutshell"></ul>
+      </section>
+
+      <section class="cx-card ms-audio">
+        <h2>🎧 Listen to it</h2>
+        <p class="cx-small ms-audio-status"></p>
+        <audio controls preload="metadata" hidden></audio>
+        <a class="ms-btn alt" id="ms-dl-audio" href="#" hidden>Download audio (.wav)</a>
+        <div class="ms-live" hidden>
+          <p class="cx-small">Or have it read live by a voice installed on this computer. It sounds clearer, but can’t be downloaded.</p>
+          <div class="ms-actions">
+            <select id="ms-voice" aria-label="Voice"></select>
+            <button class="ms-btn alt" id="ms-speak" type="button">▶ Read aloud</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="ms-themes"></div>
+
+      <p class="cx-small ms-how">How this works: every point is a sentence taken from the manuscript (page shown), with citation marks removed and a few words made plainer, such as “utilise” to “use”. Point at a line to see its exact wording in the manuscript. Nothing is added from anywhere else, so where the manuscript doesn’t say something, the summary says so instead of guessing. Abbreviations are listed only where the manuscript itself spells them out. Sentences are picked by their wording and section, not by an AI, so check anything important against the manuscript.</p>
+    </div>
+
+    <nav class="cx-next" aria-label="More"><a href="index.html">← Back to my desk</a><a href="concepts.html">Concepts I explain →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+  <!-- pdf.js (Mozilla, Apache-2.0). The worker file is loaded as a plain script so PDFs open from disk without a server. -->
+  <script src="vendor/pdf.worker.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="manuscript.js"></script>
+</body>
+</html>

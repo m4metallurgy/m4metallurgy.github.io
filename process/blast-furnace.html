@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blast furnace · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../concept.css">
+  <link rel="stylesheet" href="process.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (process step). Text lives in the build scripts; edit here freely if you like. -->
+  <main class="cx-page pr-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="../index.html#plant">← Back to the 3D plant</a><a class="cx-back" href="index.html">All steps</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Step 5 · BF–BOF route</p>
+<h1><span class="pr-ico" aria-hidden="true">🔥</span>Blast furnace</h1>
+<p class="cx-lede">A 30-metre counter-current reactor. Sinter, pellets and coke go in at the top in layers; hot air goes in at the bottom. Rising carbon monoxide pulls the oxygen out of the ore, and liquid iron and slag collect in the hearth, about six to eight hours after the ore went in.</p>
+</header>
+<nav class="pr-routes" aria-label="Where this step sits">
+<div class="pr-route pr-r-bf"><span class="pr-route-name">BF–BOF route</span><ol><li><a href="raw-materials.html">Raw materials</a></li><li><a href="ore-conditioning.html">Ore conditioning</a></li><li><a href="sintering.html">Sintering</a></li><li><a href="pelletizing.html">Pelletizing</a></li><li><a href="hot-blast-stoves.html">Hot blast stoves</a></li><li><a href="blast-furnace.html" aria-current="page">Blast furnace</a></li><li><a href="torpedo-car.html">Torpedo car</a></li><li><a href="oxygen-converter.html">Oxygen converter</a></li><li><a href="ladle-furnace.html">Ladle furnace</a></li></ol></div>
+</nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/blast-furnace.webp" width="1200" height="600" alt="Blast furnace in the 3D steel plant behind Jerry"></div><figcaption>From the 3D plant: the blast furnace with its bustle pipe and tuyeres (glowing), the cast house in front and the skip conveyor on the left.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>6–8 h</b><span>from top to hearth for the burden<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>≈ 2200 °C</b><span>flame temperature in the raceway<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>&gt; 60%</b><span>of the pressure drop is in the cohesive zone<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+<li><b>283 kg</b><span>slag per tonne of hot metal<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>2257 kg</b><span>top gas per tonne of hot metal<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>20–28% CO</b><span>still in the top gas<sup class="pr-cite">[<a href="#s-4">4</a>]</sup></span></li>
+</ul></section>
+<section class="cx-card pr-io-card" aria-labelledby="h-io">
+<h2 id="h-io"><span class="pr-emo" aria-hidden="true">🔁</span>What goes in, what comes out</h2>
+<div class="pr-io">
+<div class="pr-io-side"><p class="pr-io-h">In</p><ul><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Sinter, pellets, lump ore</b><span class="pr-note">≈ 1577 kg/tHM</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Coke</b><span class="pr-note">≈ 342 kg/tHM</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Injected coal</b><span class="pr-note">≈ 180 kg/tHM</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Hot blast</b><span class="pr-note">≈ 1465 Nm³/tHM at about 1300 K</span></li></ul></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-core"><span class="pr-io-ico" aria-hidden="true">🔥</span><b>Blast furnace</b></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-side"><p class="pr-io-h">Out</p><ul><li class="pr-chip k-product"><span class="pr-k"><i aria-hidden="true"></i>product</span><b>Hot metal</b><span class="pr-note">≈ 4.5% C, about 1500 °C</span></li><li class="pr-chip k-slag"><span class="pr-k"><i aria-hidden="true"></i>slag</span><b>Slag</b><span class="pr-note">≈ 283 kg/tHM</span></li><li class="pr-chip k-gas"><span class="pr-k"><i aria-hidden="true"></i>gas</span><b>Top gas</b><span class="pr-note">≈ 2257 kg/tHM, CO-rich</span></li><li class="pr-chip k-dust"><span class="pr-k"><i aria-hidden="true"></i>dust</span><b>Dust and sludge</b><span class="pr-note">from gas cleaning</span></li></ul></div>
+</div>
+<ul class="pr-key" aria-label="Key"><li class="k-raw"><i aria-hidden="true"></i>raw material</li><li class="k-product"><i aria-hidden="true"></i>product</li><li class="k-slag"><i aria-hidden="true"></i>slag</li><li class="k-gas"><i aria-hidden="true"></i>gas</li><li class="k-dust"><i aria-hidden="true"></i>dust</li></ul>
+</section>
+<section class="cx-card" aria-labelledby="h-phys">
+<h2 id="h-phys"><span class="pr-emo" aria-hidden="true">⚙️</span>What it does, physically</h2>
+<p>The furnace is a <b>moving bed</b>: solids sink slowly while gas rises fast through them, with liquids dripping down and powders blown up at the same time<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>. From top to bottom it has five zones<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>:</p>
+<ul class="cx-list-plain">
+<li><b>Lumpy zone.</b> Ore and coke lie in separate layers. Gas passes easily and the ore is reduced step by step.</li>
+<li><b>Cohesive zone.</b> The ore layers soften and melt into sticky rings, and gas can only pass through the coke "windows" between them. More than 60% of the furnace's pressure drop happens here<sup class="pr-cite">[<a href="#s-3">3</a>]</sup>. Ore that is already more reduced makes this zone thinner and lower, which helps the gas flow<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>.</li>
+<li><b>Dripping zone.</b> Iron and slag drip through a bed of hot coke. The iron picks up carbon.</li>
+<li><b>Raceway.</b> In front of each tuyere the blast burns coke in a whirling cavity at about 2200 °C<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</li>
+<li><b>Hearth.</b> Liquid iron collects at the bottom with the lighter slag floating on top. They are tapped through a taphole and separated in the cast house.</li></ul>
+<p>Samples dug out of quenched furnaces show that in the cohesive zone the iron already holds about 2% carbon and the slag basicity is about 1.8<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>.</p>
+</section>
+<figure class="cx-fig pr-xfig"><div class="pr-xfig-scroll"><svg viewBox="58 -5 678 379" role="img" aria-label="Cross-section of a blast furnace with its five zones: lumpy zone with ore and coke layers, cohesive zone, dripping zone, raceway at the tuyeres, and hearth with hot metal and slag.">
+  <defs><clipPath id="bfin"><path d="M250 34 L330 34 L352 150 L366 214 L348 262 L346 340 L234 340 L232 262 L214 214 L228 150 Z"/></clipPath></defs>
+  <g clip-path="url(#bfin)">
+    <rect x="200" y="30" width="180" height="320" class="pr-gas"/>
+    <g class="pr-ore"><rect x="200" y="44" width="180" height="12"/><rect x="200" y="72" width="180" height="12"/><rect x="200" y="100" width="180" height="12"/><rect x="200" y="128" width="180" height="12"/><rect x="200" y="156" width="180" height="10"/></g>
+    <g class="pr-coke"><rect x="200" y="56" width="180" height="16"/><rect x="200" y="84" width="180" height="16"/><rect x="200" y="112" width="180" height="16"/><rect x="200" y="140" width="180" height="16"/></g>
+    <path class="pr-cohesive" d="M232 236 L290 150 L348 236 L332 236 L290 176 L248 236 Z"/>
+    <g class="pr-drip"><circle cx="262" cy="250" r="3"/><circle cx="300" cy="244" r="3"/><circle cx="320" cy="262" r="3"/><circle cx="276" cy="270" r="3"/><circle cx="296" cy="284" r="3"/></g>
+    <rect x="200" y="296" width="180" height="16" class="pr-slagfill"/>
+    <rect x="200" y="312" width="180" height="40" class="molten"/>
+  </g>
+  <path class="ink" d="M250 34 L330 34 L352 150 L366 214 L348 262 L346 340 L234 340 L232 262 L214 214 L228 150 Z"/>
+  <ellipse class="pr-race" cx="236" cy="276" rx="16" ry="9"/><ellipse class="pr-race" cx="344" cy="276" rx="16" ry="9"/>
+  <path class="ink" d="M196 276 L222 276 M384 276 L358 276"/>
+  <path class="pr-arrow-hot" d="M170 276 L216 276" marker-end="url(#ah)"/><path class="pr-arrow-hot" d="M410 276 L364 276" marker-end="url(#ah)"/>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-mk"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-mkg"/></marker></defs>
+  <path class="pr-arrow-gas" d="M290 30 L290 6" marker-end="url(#ag)"/>
+  <text x="300" y="16">Top gas, 100–200 °C</text>
+  <path class="pr-arrow-dn" d="M196 60 L196 200" marker-end="url(#ah)"/>
+  <text x="70" y="120" class="pr-small">burden sinks</text><text x="70" y="136" class="pr-small">in 6–8 h</text>
+  <text x="70" y="290" class="pr-small lbl">Hot blast</text><text x="70" y="306" class="pr-small">≈ 1000–1250 °C</text>
+  <text x="430" y="290" class="pr-small lbl">Raceway</text><text x="430" y="306" class="pr-small">≈ 2200 °C</text>
+  <path class="pr-lead" d="M380 92 L430 92"/><text x="436" y="96"><tspan class="lbl">Lumpy zone</tspan>: ore and coke layers</text>
+  <path class="pr-lead" d="M340 200 L430 200"/><text x="436" y="196"><tspan class="lbl">Cohesive zone</tspan>: ore softens and melts;</text><text x="436" y="212" class="pr-small">gas passes through coke "windows" (&gt;60% of Δp)</text>
+  <path class="pr-lead" d="M330 252 L430 248"/><text x="436" y="252"><tspan class="lbl">Dripping zone</tspan>: liquids trickle through coke</text>
+  <path class="pr-lead" d="M380 304 L430 330"/><text x="436" y="334"><tspan class="lbl">Hearth</tspan>: slag floats on hot metal</text>
+  <path class="ink" d="M346 326 L380 346"/><text x="384" y="362" class="pr-small">taphole → cast house</text>
+</svg></div><figcaption>Not to scale. Ore (red) and coke (dark) go in as layers; the inverted-V cohesive zone is where the ore melts. Numbers from the sources on this page.</figcaption></figure>
+<section class="cx-card" aria-labelledby="h-chem">
+<h2 id="h-chem"><span class="pr-emo" aria-hidden="true">⚗️</span>What it does, chemically</h2>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Reaction</th><th scope="col">ΔH° (kJ)</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">C + O<sub>2</sub> → CO<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ −394</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">At the tuyeres, coke burns in the oxygen of the blast…</td></tr>
+<tr><td class="pr-eq">C + CO<sub>2</sub> → 2CO</td><td class="pr-dh"><span class="pr-dhv">≈ +173</span><span class="pr-dht pr-endo">needs heat</span></td><td class="pr-what">…and the CO₂ immediately reacts with more hot coke to carbon monoxide (the Boudouard or "solution loss" reaction). Net: C + ½O₂ → CO, about −111 kJ.</td></tr>
+<tr><td class="pr-eq">3Fe<sub>2</sub>O<sub>3</sub> + CO → 2Fe<sub>3</sub>O<sub>4</sub> + CO<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ −47</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">High in the shaft: hematite to magnetite.</td></tr>
+<tr><td class="pr-eq">Fe<sub>3</sub>O<sub>4</sub> + CO → 3FeO + CO<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ +19</span><span class="pr-dht pr-endo">needs heat</span></td><td class="pr-what">Magnetite to wüstite.</td></tr>
+<tr><td class="pr-eq">FeO + CO → Fe + CO<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ −11</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">Wüstite to iron ("indirect reduction" by gas).</td></tr>
+<tr><td class="pr-eq">FeO + C → Fe + CO</td><td class="pr-dh"><span class="pr-dhv">≈ +161</span><span class="pr-dht pr-endo">needs heat</span></td><td class="pr-what">Lower down, wüstite reacts with carbon directly ("direct reduction"). It eats heat, so it costs coke.</td></tr>
+<tr><td class="pr-eq">CaCO<sub>3</sub> → CaO + CO<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ +178</span><span class="pr-dht pr-endo">needs heat</span></td><td class="pr-what">Any raw limestone in the burden is burnt to lime, which joins the slag.</td></tr>
+</tbody></table></div>
+<p class="cx-small">ΔH° is the heat of the reaction as written, in kJ, worked out from standard enthalpies of formation at 25 °C<sup class="pr-cite">[<a href="#s-8">8</a>]</sup>. Negative means the reaction gives off heat; at furnace temperatures the values shift somewhat, but the sign and size hold.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-why">
+<h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
+<p>Iron ore is iron bound to oxygen. Something must take the oxygen away, and in the blast furnace that is carbon, as coke and coal. Coke has three jobs at once: fuel, reducing agent, and a strong skeleton that keeps the column open so gas and liquids can pass. No other material does all three, which is why the blast furnace still makes most of the world's iron (pig iron 1,271 Mt in 2025<sup class="pr-cite">[<a href="#s-9">9</a>]</sup>).</p>
+</section>
+<section class="cx-card" aria-labelledby="h-out">
+<h2 id="h-out"><span class="pr-emo" aria-hidden="true">♻️</span>What comes out</h2>
+<p>Besides hot metal the furnace gives <a href="by-products.html#slag-bf">slag</a> (283 kg/tHM in one balance<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>), which is granulated into glassy sand for cement, and <a href="by-products.html#gas-bf">top gas</a> (2257 kg/tHM<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>) with 20–28% CO, 17–25% CO₂ and 1–5% H₂<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>. About 29.5% of the energy put into the furnace leaves as chemical energy in that gas<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>, which is why it is cleaned and burned in the stoves and power plant. The dust catcher and scrubber also collect dust and sludge<sup class="pr-cite">[<a href="#s-10">10</a>, <a href="#s-11">11</a>]</sup>.</p>
+<p class="pr-more">Follow them further: <a href="by-products.html#slag-bf">blast furnace slag →</a> · <a href="by-products.html#gas-bf">blast furnace gas →</a></p>
+</section>
+<section class="cx-card" aria-labelledby="h-today">
+<h2 id="h-today"><span class="pr-emo" aria-hidden="true">🌍</span>Why it matters today</h2>
+<p>The blast furnace route emits about 2.2 t of CO₂ per tonne of steel, against about 1.3 t for DRI–EAF and 0.7 t for scrap–EAF<sup class="pr-cite">[<a href="#s-12">12</a>]</sup>. Furnaces are cutting coke with hydrogen-rich injectants: of coke oven gas, natural gas and hydrogen, only coke oven gas and hydrogen cut CO₂ significantly<sup class="pr-cite">[<a href="#s-13">13</a>]</sup>. In the longer run many blast furnaces are expected to be replaced by DRI plants with electric furnaces.</p>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page agree with each other?</p>
+<p><b>Is the top gas really fuel?</b> Burning 1 m³ of CO releases about 12.6 MJ, and 1 m³ of H₂ about 10.8 MJ. With 20–28% CO and 1–5% H₂<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>: 0.20 × 12.6 + 0.01 × 10.8 ≈ 2.6 MJ/m³ and 0.28 × 12.6 + 0.05 × 10.8 ≈ 4.1 MJ/m³. The paper's own range is 2.7–4.0 MJ/m³<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>, so the composition and the heating value agree.</p>
+<p><b>Where does the slag come from?</b> If the 1577 kg of burden<sup class="pr-cite">[<a href="#s-1">1</a>]</sup> is roughly 60% iron (946 kg) present as Fe₂O₃, it also carries about 405 kg of oxygen, which leaves with the gas. That leaves about 226 kg of gangue and flux. Coke and coal ash (very roughly 10% of 342 kg and of 180 kg) add about 50 kg more. Together that is about 280 kg, close to the 283 kg of slag in the same balance<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">Jiang et al. (2013). Mass and energy balance of a blast furnace. International Journal of Energy Research 37(15). <a href="https://doi.org/10.1002/er.3103" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Bhagat (2026). Blast furnace zones and the raceway. CRC Press book chapter. <a href="https://consensus.app/papers/details/w:bb60d75f-102b-48e0-9de6-e165988e1a3a/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-3">Fan et al. (2021). Pressure loss in the cohesive zone of dissected blast furnaces. ISIJ International. <a href="https://consensus.app/papers/details/w:7f5fffc2-ed5c-46df-9d0e-bf3f11a2f881/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-4">Lanzerstorfer et al. (2019). Blast furnace top gas: composition and cleaning. ISIJ International. <a href="https://scispace.com/papers/emissions-and-removal-of-gaseous-pollutants-from-the-top-gas-3qgmf952me" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-5">Dong et al. (2010). The blast furnace as a moving-bed reactor. Metallurgical and Materials Transactions B. <a href="https://consensus.app/papers/details/w:59e53968-aa7e-4c23-827a-e37e891328eb/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-6">Pan et al. (2018). Pre-reduction and the cohesive zone. Ironmaking &amp; Steelmaking. <a href="https://consensus.app/papers/details/w:a5410ed1-02c8-4093-a151-e86feab44861/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-7">Fan et al. (2018). Inside a water-quenched blast furnace. ISIJ International. <a href="https://consensus.app/papers/details/w:42b3112c-bc27-4e66-920d-5f4e302862a2/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+<li id="s-8">NIST Chemistry WebBook, standard enthalpies of formation (25 °C). Reaction values on these pages are worked out from them. <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer">webbook.nist.gov ↗</a></li>
+<li id="s-9">worldsteel (2026). World Steel in Figures 2026. <a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/" target="_blank" rel="noopener noreferrer">worldsteel.org ↗</a></li>
+<li id="s-10">Xu et al. (2024). Blast furnace dust briquettes. steel research international 95(6). <a href="https://doi.org/10.1002/srin.202300545" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-11">Mansfeldt &amp; Dohrmann (2001). Cyanide in blast furnace sludge. Journal of Environmental Quality 30(6). <a href="https://doi.org/10.2134/jeq2001.1927" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-12">Taferner et al. (2026). CO₂ of steel routes and H₂-DRI. steel research international 97(12). <a href="https://doi.org/10.1002/srin.202501084" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-13">Mauret et al. (2023). Injecting coke oven gas, natural gas or hydrogen at the tuyeres. Metallurgical and Materials Transactions B. <a href="https://consensus.app/papers/details/w:cda8824c-a421-4323-a3f8-b83c699ba883/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
+</ol>
+</section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="hot-blast-stoves.html">← Hot blast stoves</a><a href="torpedo-car.html">Torpedo car →</a></nav>
+  </main>
+  <script src="../concept.js"></script>
+</body>
+</html>

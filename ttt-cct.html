@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TTT and CCT diagrams · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fe-c.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <main class="fc-page">
+    <header class="fc-head">
+      <a class="fc-back" href="index.html">← m4metallurgy</a> · <a class="fc-back" href="concepts.html">All concepts</a>
+      <h1>TTT and CCT diagrams</h1>
+      <p class="fc-lede">The <a href="fe-c.html">iron–carbon phase diagram</a> says what forms with endless time. These two say what forms when there isn't: how fast austenite turns into pearlite, bainite or martensite below 727 °C.
+        Shown for three plain-carbon steels: 0.45 % C (like 1045), eutectoid 0.8 % C (like 1080) and 0.95 % C (like 1095). Click the diagram to hold or cool a sample, see what you get and how hard it is, then temper it or quench a whole bar.</p>
+    </header>
+
+    <div class="fc-grid">
+      <div class="fc-left">
+        <figure class="fc-plot">
+          <div class="fc-bar">
+            <div class="fc-seg" role="group" aria-label="Diagram">
+              <button type="button" data-tt="ttt" aria-pressed="true">TTT: hold at one temperature</button>
+              <button type="button" data-tt="cct" aria-pressed="false">CCT: cool at a steady rate</button>
+            </div>
+            <p class="fc-read">Hover to read time and temperature · click to set the treatment</p>
+          </div>
+          <div class="fc-scroll">
+            <svg id="tt-main" class="fc-svg" viewBox="0 0 900 640" role="img"
+                 aria-label="Time-temperature-transformation diagram for eutectoid steel: temperature from 0 to 800 °C against time from 0.1 seconds to 100,000 seconds on a log scale. The pearlite and bainite C-curve has its nose near 550 °C and 1 second; martensite starts at about 220 °C."></svg>
+          </div>
+          <figcaption class="tt-cap"></figcaption>
+        </figure>
+      </div>
+
+      <div class="fc-right">
+        <!-- ============ try it ============ -->
+        <section class="fc-card" aria-labelledby="h-try">
+          <h2 id="h-try">Try a heat treatment</h2>
+          <div class="fc-seg tt-steel" role="group" aria-label="Steel">
+            <button type="button" data-steel="c45" aria-pressed="false">0.45 % C <small>1045</small></button>
+            <button type="button" data-steel="c80" aria-pressed="true">0.8 % C <small>1080</small></button>
+            <button type="button" data-steel="c95" aria-pressed="false">0.95 % C <small>1095</small></button>
+          </div>
+          <div class="tt-mode tt-ttt">
+            <p>Austenitise at <span class="tt-t0">780</span> °C, quench instantly to a bath, hold, then quench to room temperature.</p>
+            <div class="fc-ctl">
+              <label for="tt-T">Bath</label>
+              <input id="tt-T" type="range" min="20" max="720" step="5" value="600">
+              <output for="tt-T" class="tt-v" id="tt-Tv"></output>
+            </div>
+            <div class="fc-ctl">
+              <label for="tt-t">Hold</label>
+              <input id="tt-t" type="range" min="-1" max="5" step="0.05" value="1">
+              <output for="tt-t" class="tt-v" id="tt-tv"></output>
+            </div>
+            <div class="fc-presets" role="group" aria-label="Isothermal treatments">
+              <button type="button" data-p="anneal">Isothermal anneal</button>
+              <button type="button" data-p="patent">Patenting</button>
+              <button type="button" data-p="austemper">Austempering</button>
+              <button type="button" data-p="martemper">Martempering</button>
+              <button type="button" data-p="quench">Straight quench</button>
+            </div>
+          </div>
+          <div class="tt-mode tt-cct" hidden>
+            <p>Austenitise at <span class="tt-t0">780</span> °C, then cool at a steady rate all the way down.</p>
+            <div class="fc-ctl">
+              <label for="tt-r">Rate</label>
+              <input id="tt-r" type="range" min="-1" max="3" step="0.02" value="1">
+              <output for="tt-r" class="tt-v" id="tt-rv"></output>
+            </div>
+            <div class="fc-presets" role="group" aria-label="Cooling rates in °C per second">
+              <button type="button">0.1 °C/s</button>
+              <button type="button">3 °C/s</button>
+              <button type="button">35 °C/s</button>
+              <button type="button">70 °C/s</button>
+              <button type="button">140 °C/s</button>
+              <button type="button">400 °C/s</button>
+            </div>
+          </div>
+          <div class="tt-out">
+            <p class="fc-final tt-res" aria-live="polite"></p>
+            <div class="tt-pic"></div>
+          </div>
+          <p class="fc-small tt-note"></p>
+          <div class="fc-playbar">
+            <button type="button" class="fc-play tt-play-btn" aria-pressed="false">▶ Play</button>
+            <span class="fc-small">A dot follows the treatment on the diagram, with the structure as it forms.</span>
+          </div>
+          <div class="fc-live tt-live" hidden>
+            <div class="tt-livepic"></div>
+            <p class="fc-livehead tt-livehead"></p>
+          </div>
+
+          <div class="tt-temper">
+            <h3 class="tt-h3">Then temper it</h3>
+            <p>Martensite straight from the quench is hard but brittle. Reheating it below A₁ lets carbon come out as fine carbides: hardness drops, toughness comes back.</p>
+            <div class="fc-ctl">
+              <label for="tt-tq">Temper at</label>
+              <input id="tt-tq" type="range" min="100" max="700" step="10" value="400">
+              <output for="tt-tq" class="tt-v" id="tt-tqv"></output>
+              <label for="tt-th">for</label>
+              <select id="tt-th">
+                <option value="0.5">30 min</option>
+                <option value="1" selected>1 h</option>
+                <option value="2">2 h</option>
+                <option value="10">10 h</option>
+              </select>
+            </div>
+            <p class="tt-tres" aria-live="polite"></p>
+            <p class="fc-small">Time and temperature trade off through the Hollomon–Jaffe parameter T × (20 + log t), T in kelvin and t in hours: a little hotter does what a lot longer does. The hardness here is a rough straight-line guide, not measured data.</p>
+          </div>
+        </section>
+
+        <!-- ============ a real bar ============ -->
+        <section class="fc-card" aria-labelledby="h-bar">
+          <h2 id="h-bar">Quench a round bar</h2>
+          <p>A part doesn't cool at one rate. Its surface touches the quenchant; its centre has to lose heat through the steel around it, so it cools later and slower. Thick bars of plain-carbon steel therefore harden only at the surface.</p>
+          <div class="fc-ctl">
+            <label for="tt-d">Diameter</label>
+            <input id="tt-d" type="range" min="5" max="100" step="1" value="25">
+            <output for="tt-d" class="tt-v" id="tt-dv"></output>
+          </div>
+          <div class="fc-ctl tt-ctl2">
+            <label for="tt-qm">Quenched in</label>
+            <select id="tt-qm">
+              <option value="0.02">still air (H 0.02)</option>
+              <option value="0.05">moving air (H 0.05)</option>
+              <option value="0.3">still oil (H 0.3)</option>
+              <option value="0.5">agitated oil (H 0.5)</option>
+              <option value="1" selected>still water (H 1.0)</option>
+              <option value="2">agitated water (H 2.0)</option>
+              <option value="5">brine, violently agitated (H 5)</option>
+            </select>
+            <label class="tt-chk"><input id="tt-bshow" type="checkbox" checked> show on the CCT diagram</label>
+          </div>
+          <div class="fc-tw">
+            <table class="fc-table tt-btab">
+              <thead><tr><th>Where</th><th>Cooling at 700&nbsp;°C</th><th>Structure</th><th>Hardness</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <figure class="fc-amtfig">
+            <svg class="fc-amt tt-prof" viewBox="0 0 420 168" role="img" aria-label="Hardness across the bar, from surface to centre to surface"></svg>
+            <figcaption>Hardness across the bar. Hover to read each depth.</figcaption>
+          </figure>
+          <p class="fc-final tt-bnote" aria-live="polite"></p>
+          <p class="fc-small">H is the Grossmann quench severity: higher is a harsher quench. The bar's heat flow is worked out across its radius with the hot-austenite diffusivity, about 5 mm²/s; latent heat and the bar's ends are left out.
+            Each depth's cooling curve is then read on the CCT diagram of the chosen steel, so the same caveats apply.
+            H is an average for the whole quench. In real water or brine the surface cools much faster at first, while the vapour blanket breaks up into boiling, so real surfaces harden more readily than shown here; the centre is closer. The 0.7–0.9 % manganese of commercial steels also helps them harden.</p>
+        </section>
+
+        <!-- ============ reading a TTT diagram ============ -->
+        <section class="fc-card" aria-labelledby="h-ttt">
+          <h2 id="h-ttt">Reading the TTT diagram</h2>
+          <p>TTT stands for time–temperature–transformation. It's measured by quenching thin samples from austenite into a hot bath, holding each for a different time, quenching again and looking at the structure.
+            The <b>start</b> line is 1 % transformed, the <b>finish</b> line 99 %.</p>
+          <ul class="tt-list">
+            <li><b>Above A₁ (727 °C)</b> austenite is stable and nothing happens.</li>
+            <li><b>Just below A₁</b> there is little driving force, so transformation is slow and gives <b>coarse pearlite</b>.</li>
+            <li><b>The nose</b>, near 550 °C and about 1 second, is where it's fastest. There's plenty of driving force and carbon still diffuses quickly. Very fine pearlite and upper bainite form together here.</li>
+            <li><b>Below the nose</b> diffusion slows, so it takes longer again. <b>Upper bainite</b> forms roughly from 550 down to 400 °C, <b>lower bainite</b> from about 400 °C down to Ms. Sources put the boundary between 350 and 400 °C.</li>
+            <li><b>Below Ms (about 220 °C)</b> austenite shears into <b>martensite</b>. How much forms depends on temperature, not time: half of it by M₅₀, about 157 °C here. For 0.8 % C, Mf is below room temperature, so about 6–10 % austenite is retained.</li>
+          </ul>
+          <p>That's why the curve is a "C": fast in the middle, slow at both ends.</p>
+        </section>
+
+        <!-- ============ TTT vs CCT ============ -->
+        <section class="fc-card" aria-labelledby="h-cct">
+          <h2 id="h-cct">From TTT to CCT</h2>
+          <p>Real parts aren't plunged into a bath; they cool continuously. A CCT (continuous-cooling-transformation) diagram is read along cooling curves instead of horizontal lines. Compared with TTT:</p>
+          <ul class="tt-list">
+            <li>The curves move <b>down and to the right</b>: there's less time at each temperature, so transformation starts later and colder.</li>
+            <li>So the real critical cooling rate is <b>lower</b> than the TTT nose suggests, and steel hardens a bit more easily than TTT predicts.</li>
+            <li>In plain eutectoid steel, <b>bainite disappears</b> on continuous cooling. It is hidden under the pearlite curve. Austenite that misses pearlite stays austenite until Ms.</li>
+            <li><b>Ms doesn't depend on the cooling rate.</b></li>
+          </ul>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Cooling</th><th>Like</th><th>Result (eutectoid steel)</th></tr></thead>
+              <tbody>
+                <tr><td>Very slow</td><td>furnace cooling, full anneal</td><td>Coarse pearlite</td></tr>
+                <tr><td>Slow</td><td>air cooling, normalising</td><td>Finer pearlite</td></tr>
+                <tr><td>Up to ≈ 35 °C/s</td><td></td><td>All fine pearlite</td></tr>
+                <tr><td>35–140 °C/s</td><td>oil quench</td><td>Fine pearlite + martensite</td></tr>
+                <tr><td>Above ≈ 140 °C/s</td><td>water quench</td><td>Martensite (+ some retained austenite)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fc-small">Which cooling rate a part actually gets depends on its size and the quenchant: the centre of a thick bar cools far slower than its surface.</p>
+        </section>
+
+        <!-- ============ martensite ============ -->
+        <section class="fc-card" aria-labelledby="h-m">
+          <h2 id="h-m">Martensite and carbon</h2>
+          <p>Martensite is austenite that turned into a strained body-centred lattice without letting its carbon out. It forms by shear, at close to the speed of sound, so time doesn't matter, only how far below Ms you go.
+            The more carbon, the harder it gets, but also:</p>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Carbon</th><th>Ms</th><th>Martensite type</th><th>Retained austenite</th></tr></thead>
+              <tbody>
+                <tr><td>0.2 %</td><td>≈ 450 °C</td><td>lath</td><td>none</td></tr>
+                <tr><td>0.4 %</td><td>≈ 370 °C</td><td>lath</td><td>none to little</td></tr>
+                <tr><td>0.8 %</td><td>≈ 210–230 °C</td><td>lath + plate</td><td>≈ 6–10 %</td></tr>
+                <tr><td>0.95 %</td><td>≈ 200 °C (estimate)</td><td>lath + plate</td><td>≈ 13 %</td></tr>
+                <tr><td>1.4 %</td><td>lower still</td><td>plate</td><td>≈ 30–47 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fc-small">Ms for 0.2 % and 0.4 % C is from Andrews' formula Ms = 539 − 423·C (°C, plain carbon; Mn, Cr, Ni and Mo lower it further).
+            The fraction formed below Ms follows the Koistinen–Marburger relation f = 1 − exp(−0.011·(Ms − T)). Lath martensite forms below about 0.6 % C, plate above about 1 %, and a mix in between.</p>
+        </section>
+
+        <!-- ============ heat treatments ============ -->
+        <section class="fc-card" aria-labelledby="h-ht">
+          <h2 id="h-ht">Heat treatments on these diagrams</h2>
+          <ul class="tt-list">
+            <li><b>Full annealing:</b> furnace cool. Coarse pearlite, soft.</li>
+            <li><b>Normalising:</b> air cool. Finer pearlite, stronger.</li>
+            <li><b>Hardening:</b> quench faster than the critical rate to get martensite, then <b>temper</b> to win back toughness.</li>
+            <li><b>Isothermal annealing:</b> hold just below A₁ until transformation finishes. Even, coarse pearlite in a predictable time.</li>
+            <li><b>Patenting:</b> wire runs through a bath at the nose temperature (about 550 °C), giving very fine pearlite and upper bainite. Used for strong rope and spring wire of 0.45–1.0 % C.</li>
+            <li><b>Austempering:</b> quench to a bath in the lower-bainite range, above Ms, and hold until bainite finishes. Strength close to quenched-and-tempered martensite with better toughness and little distortion. Used for 0.5–1.2 % C steels; no tempering needed.</li>
+            <li><b>Martempering (marquenching):</b> quench to just above Ms, hold until the surface and centre are equal in temperature (but not long enough for bainite), then cool slowly through Ms. Martensite forms everywhere at once, so there's less distortion and cracking. Tempered afterwards.</li>
+          </ul>
+          <p class="fc-small">The presets in "Try a heat treatment" put these on the TTT diagram of the chosen steel.</p>
+        </section>
+
+        <!-- ============ other steels ============ -->
+        <section class="fc-card" aria-labelledby="h-other">
+          <h2 id="h-other">Other steels shift the curves</h2>
+          <ul class="tt-list">
+            <li><b>Carbon.</b> <a href="fe-c.html">Hypo-eutectoid</a> steels get an extra curve above the pearlite one, where pro-eutectoid ferrite starts. Hyper-eutectoid steels get one for pro-eutectoid cementite. Pick 0.45 or 0.95 % C above to see them.
+              The C-curves move right as carbon rises to 0.77 %, then left again, so the critical cooling rate is lowest near the eutectoid. (One source has them moving right with carbon on both sides; this page follows the Cambridge notes.)
+              The colder the transformation, the less pro-eutectoid phase forms: near the nose even a 0.45 % C steel can be almost all fine pearlite.</li>
+            <li><b>Alloying.</b> Most alloying elements slow the diffusional reactions and push the curves to the right, so the steel hardens at slower cooling rates (higher hardenability). Ni and Mn also lower them; Cr, Mo, V and Ti raise them. The source notes list Co, Al and Si as exceptions that shift them left. Alloys also split the pearlite and bainite C-curves apart.</li>
+            <li><b>Grain size.</b> Finer austenite grains offer more places to nucleate, so the curves move left. Very fine grains also lower Ms a little.</li>
+          </ul>
+        </section>
+
+        <!-- ============ self-test ============ -->
+        <section class="fc-card fc-quiz" aria-labelledby="h-quiz">
+          <h2 id="h-quiz">Test yourself</h2>
+          <p class="fc-qq">Questions on the diagram of the chosen steel: what forms, how long it takes, how fast to cool. The labels are hidden while a question is open.</p>
+          <div class="fc-qopts" role="group" aria-label="Answers"></div>
+          <p class="fc-qfb" aria-live="polite"></p>
+          <div class="fc-qbar">
+            <button type="button" class="fc-qgo">Start</button>
+            <button type="button" class="fc-qend" hidden>Stop</button>
+            <span class="fc-qscore"></span>
+          </div>
+        </section>
+
+        <!-- ============ sanity check ============ -->
+        <section class="fc-card" aria-labelledby="h-src">
+          <h2 id="h-src">Where the numbers come from</h2>
+          <p>A TTT or CCT diagram is measured for one steel, after one austenitising treatment. These are drawn from published key values, and the curves between them are schematic.
+            Treat times away from the nose as illustrative, not as data for a particular steel.</p>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Value</th><th>Used here</th><th>What the sources say</th></tr></thead>
+              <tbody>
+                <tr><td>Ms, 0.8 % C</td><td>220 °C</td><td>230 °C [1, 7], about 210 °C [2], 213 °C from Andrews' formula for plain Fe–C [4]: within ±10 °C. Andrews with the 0.75 % Mn of a real 1080 gives about 178 °C [7], so the formula runs low at this carbon level.</td></tr>
+                <tr><td>M₅₀</td><td>157 °C</td><td>Calculated: Ms − ln 2 ÷ 0.011 (Koistinen–Marburger [5]).</td></tr>
+                <tr><td>Retained austenite at room temperature</td><td>6–10 %</td><td>About 6 % [1]; 6–10 % [6]. Koistinen–Marburger from Ms 220 °C gives 11 %, a little high, so the measured range is quoted.</td></tr>
+                <tr><td>TTT nose</td><td>550 °C, 1 s</td><td>Patenting bath "at the nose", 550 °C [1]; about 550 °C and about 1 s [7] (its table also says 540–600 °C for the nose region).</td></tr>
+                <tr><td>Critical cooling rates</td><td>35 and 140 °C/s</td><td>All pearlite below 35 °C/s, all martensite above 140 °C/s [2]. The CCT curves here are drawn to match; the page recomputes both from the drawing.</td></tr>
+                <tr><td>Bainite ranges</td><td>upper 550–400 °C, lower 400 °C–Ms</td><td>Upper 400–550 °C, lower 250–400 °C [6]; classic upper/lower change near 350 °C [3].</td></tr>
+                <tr><td>Lath / plate martensite</td><td>below 0.6 % / above 1.0 % C</td><td>Same limits in [1] and [6].</td></tr>
+                <tr><td>CCT vs TTT</td><td>down and right; no bainite in plain eutectoid</td><td>[1].</td></tr>
+                <tr><td>Times away from the nose</td><td>schematic</td><td>Not taken from a measured diagram.</td></tr>
+                <tr><td>0.45 % C: Ms, A₃, austenitising</td><td>350 °C, 804 °C, 840 °C</td><td>Ms from Andrews' formula, 539 − 423 × 0.45 [4]. A₃ from the Fe–C diagram on this site. Austenitise 30–40 °C above A₃ [8]; 1045 is hardened from 830–855 °C [12].</td></tr>
+                <tr><td>0.95 % C: Ms, A<sub>cm</sub>, austenitising</td><td>200 °C, 784 °C, 820 °C</td><td>Andrews gives 137 °C, but that would leave about 28 % retained austenite against the 13 % measured [6]; 200 °C matches 13 %. A<sub>cm</sub> from the Fe–C diagram; 1095 is hardened from 815–845 °C [12].</td></tr>
+                <tr><td>Curves for 0.45 and 0.95 % C</td><td>eutectoid curves moved left 0.25 and 0.1 decades, plus a pro-eutectoid start curve</td><td>Direction from [1]; the size of the shift is chosen so 0.45 % C needs over 200 °C/s for all martensite, as quoted for 1045 [9], and "can exceed 100 °C/s" for 1040 [7]. The 0.95 % C shift is not checked against a measured value.</td></tr>
+                <tr><td>Retained austenite (0.45 / 0.8 / 0.95 % C)</td><td>Koistinen–Marburger: 3 %, 11 %, 14 %</td><td>Measured: little or none, 6–10 %, 13 % [1, 6]. The text quotes the measured values.</td></tr>
+                <tr><td>Hardness of martensite</td><td>60 HRC (0.45 % C), 65 HRC (0.8 and 0.95 %)</td><td>Maximum about 66 HRC at 0.8–1.0 % C [10]; 64 HRC from 0.6 % C [8]; Maynier's martensite formula gives about 60 HRC at 0.45 % C [11]. It gives 69 HRC at 0.8 % C, too high because it ignores retained austenite, so the measured maximum is used there.</td></tr>
+                <tr><td>Hardness of pearlite</td><td>174 HB at 700 °C, 293 HB at 650 °C, 400 HB at 550 °C, interpolated</td><td>Annealed and normalised 1080 (174 and 293 HB, via a search summary of Engineers Edge, not re-checked); pearlitic steel tops out near 400 HB [6].</td></tr>
+                <tr><td>Hardness of bainite</td><td>≈ 38 HRC (upper, 550 °C) to 55 HRC (lower, near Ms)</td><td>Rough: lower bainite about 50 HRC [8]; 50 HRC at 280 °C and 44 HRC at 330 °C for 4340 [10]; 35–55 HRC [9]. Plain-carbon values will differ.</td></tr>
+                <tr><td>Ferrite in 0.45 % C</td><td>≈ 90 HB</td><td>Estimate. With the lever rule this gives about 140 HB annealed and 210 HB normalised, in line with 170–210 HB quoted for normalised 1045 [13].</td></tr>
+                <tr><td>Mixtures</td><td>weighted by amount</td><td>A simple rule of mixtures in Vickers, converted to HRC with the ASTM E140 fit used in [11].</td></tr>
+                <tr><td>Tempering</td><td>straight line in the Hollomon–Jaffe parameter, from as-quenched at 100 °C/1 h to about 200 HV at 700 °C/1 h</td><td>The parameter, the stages and their temperatures, and the embrittlement ranges are from [10]. The hardness line is a rough guide: no measured curve for these steels could be read. A forum figure of about 39 HRC for 1095 after 538 °C, seen only in a search summary, agrees roughly.</td></tr>
+                <tr><td>Quench severity H</td><td>air 0.02–0.05, oil 0.3–0.5, water 1–2, brine 5</td><td>[7, 9].</td></tr>
+                <tr><td>Heat flow in the bar</td><td>diffusivity 5 mm²/s</td><td>Measured 5.4 mm²/s at 860 °C and 4.3 at 480 °C for austenite [14]. The model passes its own check against the textbook result for a thin bar in still air.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="tt-src">
+            <li>R. Manna, <i>Time Temperature Transformation (TTT) Diagrams</i> and <i>Continuous Cooling Transformation (CCT) Diagrams</i>, lecture notes hosted by the University of Cambridge phase-transformations group: <a href="https://www.phase-trans.msm.cam.ac.uk/2012/Manna/Part2.pdf" rel="noreferrer">Part 2</a>, <a href="https://www.phase-trans.msm.cam.ac.uk/2012/Manna/Part3.pdf" rel="noreferrer">Part 3</a>.</li>
+            <li>Princeton University, "Heat treatment of steel" teaching pages: <a href="https://www.princeton.edu/~maelabs/hpt/materials/mater_50.htm" rel="noreferrer">continuous cooling</a>.</li>
+            <li>H. K. D. H. Bhadeshia, <a href="https://www.phase-trans.msm.cam.ac.uk/2007/POSCO_Bainite_Notes.pdf" rel="noreferrer">bainite notes</a>, University of Cambridge.</li>
+            <li>K. W. Andrews, J. Iron Steel Inst. 203 (1965) 721–727, via the <a href="https://www.phase-trans.msm.cam.ac.uk/map/steel/programs/ms-empirical.html" rel="noreferrer">Materials Algorithms Project</a>.</li>
+            <li>D. P. Koistinen and R. E. Marburger, Acta Metallurgica 7 (1959) 59–60, via the <a href="https://www.phase-trans.msm.cam.ac.uk/map/steel/subs/mart2-b.html" rel="noreferrer">Materials Algorithms Project</a>.</li>
+            <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Martensite" rel="noreferrer">Martensite</a>, <a href="https://en.wikipedia.org/wiki/Bainite" rel="noreferrer">Bainite</a>.</li>
+            <li><a href="https://metallurgyzone.com/ttt-diagram-steel-explained/" rel="noreferrer">MetallurgyZone, TTT diagram explained</a>, and its <a href="https://metallurgyzone.com/cooling-rate-calculator-2/" rel="noreferrer">cooling-rate calculator</a> (Grossmann H values).</li>
+            <li>NPTEL, IIT Kharagpur, <i>Phase transformation and heat treatment</i>: lectures <a href="https://archive.nptel.ac.in/content/storage2/courses/113105023/Lecture32.pdf" rel="noreferrer">32</a> (hardening) and <a href="https://archive.nptel.ac.in/content/storage2/courses/113105023/Lecture35.pdf" rel="noreferrer">35</a> (special heat treatments, tempering).</li>
+            <li><a href="https://www.bloorengineering.com/app/quenching/" rel="noreferrer">Bloor Engineering, quenching</a>: H values, critical cooling rates (1045 above 200 °C/s), Jominy equivalents.</li>
+            <li>ASM International, <i>Phase Diagrams: Understanding the Basics</i>, <a href="https://sistemas.eel.usp.br/docentes/arquivos/3577649/PPGEMDF/PhaseDiagrams_UnderstandingtheBasics_ch15.pdf" rel="noreferrer">chapter 15</a> (stages, tempering parameter, embrittlement, hardness of martensite).</li>
+            <li>P. Maynier, B. Jungmann, J. Dollet, <i>Hardenability Concepts with Applications to Steels</i>, TMS-AIME 1978, pp. 518–545, as given in the <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.metproc/metproc_ug_theory.4.09.html" rel="noreferrer">COMSOL metal processing documentation</a>.</li>
+            <li>SECO/WARWICK, <a href="https://www.secowarwick.com/wp-content/uploads/2017/03/HeatTreatingDataEBook.2011.pdf" rel="noreferrer"><i>Heat Treating Data</i> ebook</a> (2011): hardening temperatures for 1045, 1080 and 1095.</li>
+            <li>voestalpine, <a href="https://www.voestalpine.com/highperformancemetals/australia/app/uploads/sites/265/2024/08/Datasheet-1045-2026-v1.pdf" rel="noreferrer">1045 data sheet</a> (normalised hardness).</li>
+            <li>Matteis et al., International Journal of Thermal Sciences (2008): <a href="https://iris.polito.it/retrieve/handle/11583/2312443/52420/2312443.pdf" rel="noreferrer">thermal diffusivity of austenite</a>.</li>
+          </ol>
+          <p class="fc-small">For design work, use a measured TTT/CCT diagram for your exact steel and austenitising conditions, from a steel atlas, your supplier, or software such as Thermo-Calc or JMatPro.</p>
+        </section>
+
+        <section class="fc-card" aria-labelledby="h-rel">
+          <h2 id="h-rel">Related concepts</h2>
+          <ul class="tt-list">
+            <li><a href="fe-c.html"><b>← The iron–carbon phase diagram</b></a> Where A₁ (727 °C) and the eutectoid 0.77 % C come from, and what forms when steel cools slowly enough for equilibrium.</li>
+            <li><a href="heat-treatment.html"><b>Heat treatment: quench and temper →</b></a> Turning the martensite you get here into a tough, usable part.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="ttt-cct.js"></script>
+</body>
+</html>

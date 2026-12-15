@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concepts I explain · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- The list of concept pages. To add one, copy a <li> below and point it at the new page. -->
+  <main class="cx-page">
+    <a class="cx-back" href="index.html">← Back to my desk</a>
+    <header class="cx-head">
+      <a class="cx-shelf" href="index.html" title="Back to my desk"><img src="img/books.webp" alt="" width="274" height="184"></a>
+      <p class="cx-kicker">The books on my desk</p>
+      <h1>Concepts I explain</h1>
+      <p class="cx-lede">One page per concept, each with an everyday analogy. Pick one.</p>
+      <p class="cx-small cx-pre">New to the physics and chemistry underneath? Start with <a href="basics.html">the basics</a> (the glass flask on my desk).</p>
+    </header>
+    <ul class="cx-list">
+      <li><a href="fe-c.html"><span class="ico" aria-hidden="true">📈</span><b>The iron–carbon phase diagram</b><span>Phases, reactions, and cooling an alloy step by step.</span></a></li>
+      <li><a href="ttt-cct.html"><span class="ico" aria-hidden="true">⏱️</span><b>TTT and CCT diagrams</b><span>When steel cools too fast for the Fe–C diagram: pearlite, bainite or martensite.</span></a></li>
+      <li><a href="ellingham.html"><span class="ico" aria-hidden="true">🔻</span><b>The Ellingham diagram</b><span>Which oxides are stable, and what can reduce them at what temperature.</span></a></li>
+      <li><a href="continuous-casting.html"><span class="ico" aria-hidden="true">🔥</span><b>Continuous casting</b><span>Liquid steel in, solid slab out, without stopping.</span></a></li>
+      <li><a href="agglomeration.html"><span class="ico" aria-hidden="true">⚫</span><b>Agglomeration: sinter and pellets</b><span>Why iron ore fines get baked into lumps.</span></a></li>
+      <li><a href="heat-treatment.html"><span class="ico" aria-hidden="true">🌡️</span><b>Heat treatment: quench and temper</b><span>Same steel, very different properties.</span></a></li>
+      <li><a href="furnaces.html"><span class="ico" aria-hidden="true">🏭</span><b>Types of furnaces</b><span>Fuel, resistance, induction, arc, beam and sun: from a lab bench furnace to a blast furnace.</span></a></li>
+      <li><a href="software.html"><span class="ico" aria-hidden="true">💻</span><b>Software for metallurgy</b><span>Which tool for which job, what each does best, and where it falls short.</span></a></li>
+    </ul>
+    <p class="cx-add cx-small">Adding a concept: copy <code>concept-template.html</code>, rename it, edit it, and add a card for it here.</p>
+  </main>
+  <script src="concept.js"></script>
+</body>
+</html>

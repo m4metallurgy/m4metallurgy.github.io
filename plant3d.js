@@ -1,0 +1,1774 @@
+// m4metallurgy: the steel plant in 3D, shown when Jerry suits up.
+//   Left of Jerry:  primary metallurgy. BF–BOF route (raw materials, crushing and screening, sinter strand and
+//                   pellet disc, blast furnace with stoves, torpedo car, oxygen converter) or EAF route (scrap and
+//                   pellets, DRI shaft furnace, HBI briquetting, electric arc furnace). Both end in the ladle furnace.
+//   Right of Jerry: casting. Continuous casting (ladle turret, tundish, mould, curved strand, sprays, torch cutting)
+//                   or ingot casting.
+// Drawn with three.js (vendor/three.min.js, MIT licence) from simple shapes. Nothing is loaded from the internet.
+// plant3d-loader.js loads this file the first time the plant opens.
+(function () {
+  'use strict';
+  var THREE = window.THREE;
+  var sceneEl = document.querySelector('.scene');
+  var box = sceneEl && sceneEl.querySelector('.plant3d');
+  if (!THREE || !box) return;
+  var stage = box.querySelector('.p3-stage');
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fail() { window.dispatchEvent(new Event('m4-plant3d-failed')); }
+
+  /* ======================================================================
+     renderer, camera, light
+     ====================================================================== */
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { fail(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  stage.appendChild(renderer.domElement);
+
+  var world = new THREE.Scene();
+  var pmrem = new THREE.PMREMGenerator(renderer);
+  world.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+
+  var camera = new THREE.PerspectiveCamera(18, 3, 2, 700);
+  var CAM = new THREE.Vector3(0, 30, 120), LOOK = new THREE.Vector3(0, 8.6, 0);
+  var HALF_W = 49;                      // world units visible left and right of the middle (at z = 0)
+
+  var hemi = new THREE.HemisphereLight(0xe2ebf3, 0x5c544c, 0.9);
+  world.add(hemi);
+  var sun = new THREE.DirectionalLight(0xfff0dc, 2.2);
+  sun.position.set(-34, 70, 46);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  var sc = sun.shadow.camera;
+  sc.left = -64; sc.right = 64; sc.top = 44; sc.bottom = -44; sc.near = 10; sc.far = 220;
+  sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  world.add(sun); world.add(sun.target);
+
+  /* ======================================================================
+     helpers
+     ====================================================================== */
+  var seed = 20261214;
+  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  function rr(a, b) { return a + (b - a) * rnd(); }
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ss(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+  function seg(t, a, b) { return ss((t - a) / (b - a)); }
+  function frac(x) { return x - Math.floor(x); }
+  function lerp(a, b, f) { return a + (b - a) * f; }
+  function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+  var UP = V(0, 1, 0), XAX = V(1, 0, 0), ZAX = V(0, 0, 1);
+  var tmpV = V(0, 0, 0), tmpV2 = V(0, 0, 0), tmpQ = new THREE.Quaternion(), tmpM = new THREE.Matrix4(), ONE = V(1, 1, 1);
+  // flicker: a smooth pseudo-random wobble between 0 and 1
+  function flick(t, k) { return 0.5 + 0.22 * Math.sin(t * 13.1 + k) + 0.17 * Math.sin(t * 29.3 + 2 * k) + 0.11 * Math.sin(t * 57.7 + 3 * k); }
+  // keyframes [[t, x, y, z], ...]: eased between keys, held before the first and after the last
+  function track(keys, t, out) {
+    if (t <= keys[0][0]) return out.set(keys[0][1], keys[0][2], keys[0][3]);
+    for (var i = 0; i < keys.length - 1; i++) {
+      if (t < keys[i + 1][0]) {
+        var a = keys[i], b = keys[i + 1], f = ss((t - a[0]) / (b[0] - a[0]));
+        return out.set(lerp(a[1], b[1], f), lerp(a[2], b[2], f), lerp(a[3], b[3], f));
+      }
+    }
+    var k = keys[keys.length - 1];
+    return out.set(k[1], k[2], k[3]);
+  }
+  function track1(keys, t) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (var i = 0; i < keys.length - 1; i++) {
+      if (t < keys[i + 1][0]) return lerp(keys[i][1], keys[i + 1][1], ss((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0])));
+    }
+    return keys[keys.length - 1][1];
+  }
+
+  function makeCanvas(w, h, draw) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    return c;
+  }
+  function tex(canvas, rx, ry, linear) {
+    var t = new THREE.CanvasTexture(canvas);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(rx || 1, ry || 1);
+    if (!linear) t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = 4;
+    return t;
+  }
+  function noisy(g, w, h, base, amount) {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    var img = g.getImageData(0, 0, w, h), d = img.data;
+    for (var i = 0; i < d.length; i += 4) { var n = rr(-amount, amount); d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+    g.putImageData(img, 0, 0);
+  }
+
+  // textures, all drawn here
+  var GLOW = tex(makeCanvas(128, 128, function (g) {
+    var r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, 'rgba(255,255,255,.75)');
+    r.addColorStop(0.5, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  }));
+  var SMOKE = tex(makeCanvas(128, 128, function (g) {
+    for (var i = 0; i < 28; i++) {
+      var x = 64 + rr(-24, 24), y = 64 + rr(-24, 24), r = rr(14, 36);
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    }
+  }));
+  var PUFF = tex(makeCanvas(128, 128, function (g) {        // denser clouds: steam and dust
+    for (var i = 0; i < 22; i++) {
+      var x = 64 + rr(-22, 22), y = 64 + rr(-22, 22), r = rr(16, 34);
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.42)'); gr.addColorStop(0.6, 'rgba(255,255,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    }
+  }));
+  var CONCRETE = tex(makeCanvas(256, 256, function (g, w, h) {
+    noisy(g, w, h, '#9a978f', 12);
+    for (var k = 0; k < 46; k++) { g.fillStyle = 'rgba(60,55,48,' + rr(0.03, 0.08) + ')'; g.beginPath(); g.arc(rr(0, w), rr(0, h), rr(6, 34), 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(70,68,62,.35)'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
+  }), 22, 9);
+  var BELT_C = makeCanvas(64, 16, function (g, w, h) {
+    g.fillStyle = '#2a2c2f'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#45484c'; for (var x = 0; x < w; x += 16) g.fillRect(x, 0, 4, h);
+  });
+  var CLAD = tex(makeCanvas(64, 64, function (g, w, h) {
+    g.fillStyle = '#c3c8cc'; g.fillRect(0, 0, w, h);
+    for (var x = 0; x < w; x += 8) { g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x + 3, 0, 1, h); }
+  }), 4, 2);
+  var PANELS = tex(makeCanvas(128, 64, function (g, w, h) {   // water-cooled panels of the arc furnace
+    g.fillStyle = '#2f6f86'; g.fillRect(0, 0, w, h);
+    for (var x = 0; x < w; x += 6) { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + 4, 0, 1, h); }
+  }), 6, 1);
+  var CRUST = tex(makeCanvas(128, 128, function (g, w, h) {   // liquid metal with floating slag
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 70; i++) {
+      g.fillStyle = 'rgba(30,14,6,' + rr(0.25, 0.7) + ')';
+      g.beginPath(); g.ellipse(rr(0, w), rr(0, h), rr(3, 15), rr(2, 9), rr(0, 3), 0, 7); g.fill();
+    }
+  }));
+  var RAWMIX = tex(makeCanvas(128, 32, function (g, w, h) { noisy(g, w, h, '#4a4340', 26); }), 8, 1);
+  var STRAND = tex(makeCanvas(256, 4, function (g, w, h) {   // the strand cools from the mould to the runout
+    var gr = g.createLinearGradient(0, 0, w, 0);
+    gr.addColorStop(0, '#fff3c4'); gr.addColorStop(0.18, '#ffc35a'); gr.addColorStop(0.55, '#ff7a22'); gr.addColorStop(1, '#d9440f');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }));
+  STRAND.wrapS = THREE.ClampToEdgeWrapping;
+  var FLAMEFRONT = tex(makeCanvas(256, 32, function (g, w, h) {  // side of the sinter strand: the burning zone moves down
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    for (var x = 0; x < w; x++) {
+      var f = x / w, y = Math.min(h, f * h * 1.15), b = Math.max(0, 1 - Math.abs(f - 0.9) * 1.6);
+      var gr = g.createLinearGradient(0, y - 7, 0, y + 7);
+      gr.addColorStop(0, 'rgba(255,120,30,0)'); gr.addColorStop(0.5, 'rgba(255,150,50,' + (0.75 + 0.25 * b) + ')'); gr.addColorStop(1, 'rgba(255,90,20,0)');
+      g.fillStyle = gr; g.fillRect(x, y - 7, 1, 14);
+      if (f < 0.07) { g.fillStyle = 'rgba(255,170,60,.9)'; g.fillRect(x, 0, 1, 4); }
+    }
+  }));
+  var IGNITE = tex(makeCanvas(256, 16, function (g, w, h) {    // the hot top of the sinter bed near the hood
+    var gr = g.createLinearGradient(0, 0, w, 0);
+    gr.addColorStop(0, 'rgba(255,160,60,0)'); gr.addColorStop(0.08, 'rgba(255,170,70,1)'); gr.addColorStop(0.2, 'rgba(255,110,30,.65)');
+    gr.addColorStop(0.5, 'rgba(160,50,10,.18)'); gr.addColorStop(1, 'rgba(120,30,5,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }));
+
+  // materials
+  var allMats = [];
+  function std(color, rough, metal, extra) {
+    var m = new THREE.MeshStandardMaterial({ color: color, roughness: rough, metalness: metal });
+    if (extra) Object.keys(extra).forEach(function (k) { m[k] = extra[k]; });
+    allMats.push(m);
+    return m;
+  }
+  function hot(intensity, color, map) {
+    var m = new THREE.MeshStandardMaterial({ color: 0x1a0700, emissive: color || 0xff7a1a, emissiveIntensity: intensity, roughness: 0.6, metalness: 0 });
+    if (map) m.emissiveMap = map;
+    return m;
+  }
+  function glowMat(r, g, b, opacity) {
+    var m = new THREE.MeshBasicMaterial({ transparent: true, opacity: opacity == null ? 1 : opacity, depthWrite: false, blending: THREE.AdditiveBlending });
+    m.color.setRGB(r, g, b);
+    return m;
+  }
+  var M = {
+    steel: std(0x9aa1a8, 0.36, 0.8),
+    dark: std(0x40464d, 0.5, 0.6),
+    shell: std(0x50565d, 0.55, 0.6),
+    teal: std(0x2b7d90, 0.48, 0.35),
+    blue: std(0x2f5d8a, 0.5, 0.35),
+    yellow: std(0xf0b400, 0.5, 0.15),
+    grey: std(0xb3b8bd, 0.55, 0.45),
+    light: std(0xd9dcde, 0.5, 0.35),
+    white: std(0xeae8e3, 0.6, 0.05),
+    brick: std(0x8b4a36, 0.85, 0.05),
+    concrete: std(0xa5a29b, 0.92, 0),
+    copper: std(0xc8784a, 0.32, 0.9),
+    graphite: std(0x2b2c2f, 0.55, 0.35),
+    rust: std(0x6e4634, 0.8, 0.3),
+    ladle: std(0x4a5057, 0.5, 0.6),
+    ceramic: std(0xd2cbbd, 0.85, 0),
+    clad: std(0xffffff, 0.7, 0.25, { map: CLAD }),
+    iron: std(0x3b3a38, 0.8, 0.4),
+    pellet: std(0x5a3426, 0.85, 0.05),
+    hbi: std(0x55595d, 0.7, 0.5),
+    ore: std(0x6e3a26, 0.95, 0.02),
+    coke: std(0x262626, 0.9, 0.05),
+    lime: std(0xd8d3c8, 0.95, 0),
+    sinter: std(0x4b4642, 0.9, 0.1),
+    floor: std(0xc4c1ba, 0.95, 0, { map: CONCRETE }),
+    panels: std(0xffffff, 0.45, 0.35, { map: PANELS }),
+    chequer: std(0x6d737a, 0.6, 0.6),
+    frame: std(0x4f5a66, 0.55, 0.55)
+  };
+  M.ladle.side = THREE.DoubleSide; M.shell.side = THREE.DoubleSide; M.iron.side = THREE.DoubleSide; M.teal.side = THREE.DoubleSide;
+  var MOLTEN = hot(2.3, 0xff8a2a, CRUST);            // a liquid steel surface with slag on it
+  var BATH = hot(3.0, 0xff9a3a);                     // bright liquid, no slag
+  var STREAM = new THREE.MeshBasicMaterial(); STREAM.color.setRGB(3.2, 1.55, 0.45);
+  var TUYERE = new THREE.MeshBasicMaterial(); TUYERE.color.setRGB(3.4, 1.9, 0.7);
+
+  function mesh(geo, mat, noShadow) {
+    var m = new THREE.Mesh(geo, mat);
+    if (!noShadow) { m.castShadow = true; m.receiveShadow = true; }
+    return m;
+  }
+  function put(parent, obj, x, y, z) { obj.position.set(x, y, z); parent.add(obj); return obj; }
+  function boxM(w, h, d, mat) { return mesh(new THREE.BoxGeometry(w, h, d), mat); }
+  function cylM(rt, rb, h, mat, segs, open) { return mesh(new THREE.CylinderGeometry(rt, rb, h, segs || 24, 1, !!open), mat); }
+  // stretch an object of height 1 (along y) from a to b
+  function between(obj, a, b) {
+    var d = tmpV.subVectors(b, a), len = d.length() || 0.0001;
+    obj.position.copy(a).addScaledVector(d, 0.5);
+    obj.quaternion.setFromUnitVectors(UP, d.multiplyScalar(1 / len));
+    obj.scale.set(1, len, 1);
+    return obj;
+  }
+  var UNIT_BOX = new THREE.BoxGeometry(1, 1, 1), UNIT_CYL = new THREE.CylinderGeometry(1, 1, 1, 16);
+  function beam(parent, a, b, size, mat) { var m = mesh(UNIT_BOX, mat); between(m, a, b); m.scale.x = m.scale.z = size; parent.add(m); return m; }
+  function pipe(parent, a, b, r, mat) { var m = mesh(UNIT_CYL, mat); between(m, a, b); m.scale.x = m.scale.z = r; parent.add(m); return m; }
+  function railing(parent, a, b, h) {
+    var n = Math.max(1, Math.round(a.distanceTo(b) / 1.2));
+    for (var i = 0; i <= n; i++) { var p = a.clone().lerp(b, i / n); beam(parent, p, V(p.x, p.y + (h || 0.9), p.z), 0.06, M.yellow); }
+    beam(parent, V(a.x, a.y + (h || 0.9), a.z), V(b.x, b.y + (h || 0.9), b.z), 0.07, M.yellow);
+    beam(parent, V(a.x, a.y + (h || 0.9) / 2, a.z), V(b.x, b.y + (h || 0.9) / 2, b.z), 0.05, M.yellow);
+  }
+  function sprite(color, size, opacity, additive) {
+    var m = new THREE.SpriteMaterial({ map: GLOW, transparent: true, opacity: opacity, depthWrite: false, blending: additive === false ? THREE.NormalBlending : THREE.AdditiveBlending });
+    m.color.set(color);
+    var s = new THREE.Sprite(m); s.scale.set(size, size, 1); s.userData.size = size; s.userData.opacity = opacity;
+    return s;
+  }
+  function setGlow(s, level) { s.material.opacity = s.userData.opacity * level * glowBoost; s.visible = level > 0.001; }
+  function lathe(points, mat, segs) { return mesh(new THREE.LatheGeometry(points.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), segs || 36), mat); }
+
+  // a molten stream between two points (a thin glowing cylinder + a glow where it lands)
+  var streams = [];
+  function makeStream(parent, r, mat, glowColor) {
+    var m = new THREE.Mesh(UNIT_CYL, mat || STREAM); m.visible = false; parent.add(m);
+    var g = sprite(glowColor || '#ffb066', glowColor ? 2.8 : 1.6, 0.9); g.visible = false; parent.add(g);
+    var s = { mesh: m, glow: g, r: r || 0.12 };
+    streams.push(s);
+    return s;
+  }
+  function setStream(s, a, b, on) {
+    s.mesh.visible = on; s.glow.visible = on;
+    if (!on) return;
+    between(s.mesh, a, b);
+    var w = s.r * (0.85 + 0.3 * flick(simTime * 1.7, s.r * 10));
+    s.mesh.scale.x = s.mesh.scale.z = w;
+    s.glow.position.copy(b);
+    s.glow.material.opacity = 0.85 * glowBoost;
+  }
+
+  // smoke and steam: sprites rising from a point, worked out from the time alone
+  var smokes = [];
+  function smoke(parent, origin, o) {
+    var list = [];
+    for (var i = 0; i < o.n; i++) {
+      var mat = new THREE.SpriteMaterial({ map: o.map || SMOKE, transparent: true, opacity: 0, depthWrite: false });
+      mat.color.set(o.color || '#d9dde0');
+      var s = new THREE.Sprite(mat); parent.add(s);
+      list.push({ s: s, seed: i / o.n + rr(0, 0.6 / o.n), dx: rr(-1, 1), dz: rr(-1, 1), rot: rr(0, 6) });
+    }
+    var e = { list: list, origin: origin, o: o, level: 1 };
+    smokes.push(e);
+    return e;
+  }
+  function updateSmoke(e, t) {
+    var o = e.o, lv = e.level;
+    for (var i = 0; i < e.list.length; i++) {
+      var p = e.list[i], f = frac(t / o.life + p.seed);
+      p.s.visible = lv > 0.01;
+      if (!p.s.visible) continue;
+      p.s.position.set(e.origin.x + p.dx * o.spread * f + (o.windX || 0.6) * f * o.rise * 0.35,
+                       e.origin.y + o.rise * f,
+                       e.origin.z + p.dz * o.spread * f);
+      var sc = o.size * (0.45 + 1.4 * f);
+      p.s.scale.set(sc, sc, 1);
+      p.s.material.rotation = p.rot + f * 1.4;
+      p.s.material.opacity = o.opacity * Math.sin(Math.PI * f) * lv * smokeBoost;
+    }
+  }
+
+  // sparks: glowing points thrown from a point, also worked out from the time alone
+  var sparkSets = [];
+  function sparks(parent, n, o) {
+    var geo = new THREE.BufferGeometry();
+    var pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    var mat = new THREE.PointsMaterial({ size: o.size || 0.35, map: GLOW, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    var pts = new THREE.Points(geo, mat); pts.frustumCulled = false; parent.add(pts);
+    var list = [];
+    for (var i = 0; i < n; i++) {
+      var a = rr(0, Math.PI * 2), sp = rr(0, o.spread);
+      var d = V(o.dir.x, o.dir.y, o.dir.z).normalize();
+      // a random direction in a cone around d
+      var side = V(Math.cos(a), 0, Math.sin(a)); side.addScaledVector(d, -side.dot(d)).normalize();
+      d.addScaledVector(side, Math.tan(sp)).normalize();
+      list.push({ d: d, v: rr(o.speed * 0.5, o.speed), life: rr(o.life * 0.5, o.life), seed: rnd() });
+    }
+    var e = { pts: pts, pos: pos, col: col, list: list, origin: o.origin.clone(), g: o.gravity == null ? 9 : o.gravity, level: 0, color: o.color || [1, 0.62, 0.22] };
+    sparkSets.push(e);
+    return e;
+  }
+  function updateSparks(e, t) {
+    var lv = e.level;
+    e.pts.visible = lv > 0.01;
+    if (!e.pts.visible) return;
+    for (var i = 0; i < e.list.length; i++) {
+      var p = e.list[i], f = frac(t / p.life + p.seed), age = f * p.life, k = i * 3;
+      e.pos[k] = e.origin.x + p.d.x * p.v * age;
+      e.pos[k + 1] = e.origin.y + p.d.y * p.v * age - 0.5 * e.g * age * age;
+      e.pos[k + 2] = e.origin.z + p.d.z * p.v * age;
+      var c = (1 - f) * lv * (0.6 + 0.4 * flick(t, i));
+      e.col[k] = e.color[0] * c; e.col[k + 1] = e.color[1] * c; e.col[k + 2] = e.color[2] * c;
+    }
+    e.pts.geometry.attributes.position.needsUpdate = true;
+    e.pts.geometry.attributes.color.needsUpdate = true;
+  }
+
+  // conveyors: a moving belt with lumps on it
+  var conveyors = [];
+  var LUMP = new THREE.DodecahedronGeometry(0.17, 0);
+  function conveyor(parent, a, b, width, lumpMat, o) {
+    o = o || {};
+    var d = new THREE.Vector3().subVectors(b, a), len = d.length(), dir = d.clone().normalize();
+    var side = new THREE.Vector3().crossVectors(dir, UP).normalize();
+    var t = tex(BELT_C, len / 1.2, 1);
+    var belt = mesh(new THREE.BoxGeometry(len, 0.12, width), std(0xffffff, 0.85, 0, { map: t }));
+    belt.quaternion.setFromUnitVectors(XAX, dir);
+    belt.position.copy(a).addScaledVector(d, 0.5);
+    parent.add(belt);
+    // side stringers and legs
+    var sOff = side.clone().multiplyScalar(width / 2 + 0.06);
+    beam(parent, a.clone().add(sOff).addScaledVector(UP, -0.05), b.clone().add(sOff).addScaledVector(UP, -0.05), 0.1, M.dark);
+    beam(parent, a.clone().sub(sOff).addScaledVector(UP, -0.05), b.clone().sub(sOff).addScaledVector(UP, -0.05), 0.1, M.dark);
+    var n = Math.max(1, Math.round(len / 3));
+    for (var i = 0; i <= n; i++) {
+      var p = a.clone().addScaledVector(d, i / n);
+      if (p.y < 0.5 || o.noLegs) continue;
+      beam(parent, V(p.x, 0, p.z).add(sOff), V(p.x, p.y - 0.1, p.z).add(sOff), 0.09, M.dark);
+      beam(parent, V(p.x, 0, p.z).sub(sOff), V(p.x, p.y - 0.1, p.z).sub(sOff), 0.09, M.dark);
+    }
+    var count = Math.max(4, Math.round(len / (o.gap || 0.5)));
+    var lumps = new THREE.InstancedMesh(o.geo || LUMP, lumpMat, count);
+    lumps.castShadow = true;
+    parent.add(lumps);
+    var info = [];
+    for (var j = 0; j < count; j++) info.push({ s: rr(-0.25, 0.25) * width, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rr(0, 6), rr(0, 6), rr(0, 6))), k: rr(0.7, 1.3) });
+    var c = { tex: t, len: len, a: a.clone(), dir: dir, side: side, lumps: lumps, info: info, count: count, speed: o.speed || 1.3, active: o.active };
+    conveyors.push(c);
+    return c;
+  }
+  function updateConveyor(c, t) {
+    c.tex.offset.x = -frac(t * c.speed / 1.2);
+    var on = !c.active || c.active();
+    c.lumps.visible = on;
+    if (!on) return;
+    for (var j = 0; j < c.count; j++) {
+      var s = frac(j / c.count + t * c.speed / c.len), inf = c.info[j];
+      tmpV.copy(c.a).addScaledVector(c.dir, s * c.len).addScaledVector(UP, 0.2).addScaledVector(c.side, inf.s);
+      tmpV2.set(inf.k, inf.k, inf.k);
+      tmpM.compose(tmpV, inf.q, tmpV2);
+      c.lumps.setMatrixAt(j, tmpM);
+    }
+    c.lumps.instanceMatrix.needsUpdate = true;
+  }
+
+  /* ======================================================================
+     the plant
+     ====================================================================== */
+  var G = { both: new THREE.Group(), bf: new THREE.Group(), eaf: new THREE.Group(), cc: new THREE.Group(), ingot: new THREE.Group(), far: new THREE.Group() };
+  Object.keys(G).forEach(function (k) { world.add(G[k]); });
+  var CYCLE = 40;                         // one heat, in seconds
+  var simTime = 21;
+  var route = 'bof', cast = 'cc';
+  try { route = localStorage.getItem('m4-plant-route') === 'eaf' ? 'eaf' : 'bof'; cast = localStorage.getItem('m4-plant-cast') === 'ingot' ? 'ingot' : 'cc'; } catch (e) { /* ignore */ }
+
+  // ---------- ground, rails, distant plant ----------
+  var floor = mesh(new THREE.PlaneGeometry(240, 110), M.floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -18); floor.castShadow = false;
+  world.add(floor);
+  [11.5, 13.2].forEach(function (z) { var l = mesh(new THREE.PlaneGeometry(130, 0.18), std(0xe7b416, 0.7, 0), true); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.015, z); l.receiveShadow = true; world.add(l); });
+  function rails(parent, a, b) {
+    var d = new THREE.Vector3().subVectors(b, a), len = d.length(), dir = d.clone().normalize(), side = new THREE.Vector3().crossVectors(dir, UP).normalize();
+    [-0.55, 0.55].forEach(function (o) { beam(parent, a.clone().addScaledVector(side, o).setY(0.07), b.clone().addScaledVector(side, o).setY(0.07), 0.12, M.steel); });
+    var n = Math.round(len / 0.7), sl = new THREE.InstancedMesh(UNIT_BOX, M.rust, n + 1);
+    for (var i = 0; i <= n; i++) {
+      tmpV.copy(a).addScaledVector(d, i / n).setY(0.03);
+      tmpQ.setFromUnitVectors(XAX, side);
+      tmpM.compose(tmpV, tmpQ, tmpV2.set(1.6, 0.06, 0.22));
+      sl.setMatrixAt(i, tmpM);
+    }
+    sl.receiveShadow = true; parent.add(sl);
+  }
+  // far away: halls and chimneys in the haze
+  (function () {
+    var hallMat = std(0xb4b9be, 0.8, 0.2, { map: CLAD });
+    [[-36, -32, 30, 11, 10], [-6, -40, 26, 15, 12], [30, -30, 34, 12, 10], [52, -44, 20, 9, 10]].forEach(function (h) {
+      var m = boxM(h[2], h[3], h[4], hallMat); put(G.far, m, h[0], h[3] / 2, h[1]);
+      var roof = mesh(new THREE.CylinderGeometry(0.01, h[4] * 0.62, 2.2, 4, 1), M.grey); roof.rotation.y = Math.PI / 4; roof.scale.set(h[2] / h[4] * 1.0, 1, 1);
+      put(G.far, roof, h[0], h[3] + 1.1, h[1]);
+    });
+    [[-44, -36, 28], [8, -48, 30], [44, -40, 24]].forEach(function (c) {
+      put(G.far, cylM(0.75, 1.0, c[2], M.light, 20), c[0], c[2] / 2, c[1]);
+      put(G.far, cylM(0.77, 0.8, 1.6, std(0xc8392b, 0.6, 0.1), 20), c[0], c[2] - 1.5, c[1]);
+      put(G.far, cylM(0.81, 0.84, 1.6, std(0xc8392b, 0.6, 0.1), 20), c[0], c[2] - 5.5, c[1]);
+      smoke(G.far, V(c[0], c[2] + 0.4, c[1]), { n: 8, life: 9, rise: 9, spread: 2.2, size: 4.5, opacity: 0.35, windX: 1.2, color: '#d5d9dc' });
+    });
+  })();
+
+  /* ---------------- primary metallurgy ---------------- */
+
+  // raw materials yard
+  function pile(parent, x, z, r, h, mat, sx) {
+    var geo = new THREE.ConeGeometry(r, h, 48, 8, true), pos = geo.attributes.position, v = new THREE.Vector3();
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      var up = (v.y + h / 2) / h;
+      if (up > 0.001 && up < 0.999) {
+        var k = 1 + 0.08 * Math.sin(v.x * 3.1 + v.z * 1.7 + x) + 0.06 * Math.sin(v.x * 7.3 - v.z * 5.1);
+        v.x *= k; v.z *= k; v.y += 0.1 * Math.sin(v.x * 5 + v.z * 3) * up;
+      }
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    var m = mesh(geo, mat); m.position.set(x, h / 2 - 0.02, z); m.scale.x = sx || 1.4; m.rotation.y = rr(-0.3, 0.3);
+    parent.add(m); return m;
+  }
+  pile(G.bf, -45.6, -10.4, 3.2, 2.7, M.ore, 1.5);
+  pile(G.bf, -40.6, -12.6, 2.7, 2.3, M.coke, 1.4);
+  pile(G.bf, -42.4, -5.6, 2.2, 1.7, M.lime, 1.5);
+  pile(G.eaf, -40.6, -12.6, 2.7, 2.3, M.pellet, 1.4);
+  pile(G.eaf, -42.4, -5.6, 2.2, 1.7, M.lime, 1.5);
+  (function scrapHeap() {
+    var n = 260, heap = new THREE.InstancedMesh(UNIT_BOX, std(0xffffff, 0.75, 0.5), n), c = new THREE.Color();
+    for (var i = 0; i < n; i++) {
+      var a = rr(0, Math.PI * 2), d = Math.sqrt(rnd()), x = -45.8 + Math.cos(a) * d * 4.6, z = -9.6 + Math.sin(a) * d * 3.0;
+      var y = 2.6 * Math.pow(1 - d, 1.2) * rnd() + 0.1;
+      tmpQ.setFromEuler(new THREE.Euler(rr(0, 3), rr(0, 3), rr(0, 3)));
+      tmpM.compose(tmpV.set(x, y, z), tmpQ, tmpV2.set(rr(0.25, 1.1), rr(0.06, 0.25), rr(0.15, 0.6)));
+      heap.setMatrixAt(i, tmpM);
+      heap.setColorAt(i, c.setHSL(rr(0.03, 0.08), rr(0.25, 0.55), rr(0.18, 0.42)));
+    }
+    heap.castShadow = heap.receiveShadow = true;
+    G.eaf.add(heap);
+  })();
+  conveyor(G.both, V(-41.8, 0.6, -3.6), V(-39.2, 3.5, -1.4), 0.8, M.ore, { speed: 1.1 });
+
+  // ore conditioning: jaw crusher and vibrating screen
+  var crusher = new THREE.Group(); put(G.both, crusher, -38.6, 0, -1.2);
+  put(crusher, boxM(2.6, 1.4, 2.4, M.concrete), 0, 0.7, 0);
+  put(crusher, boxM(1.8, 1.7, 1.7, M.teal), 0, 2.25, 0);
+  var hopper = mesh(new THREE.CylinderGeometry(1.35, 0.55, 1.1, 4, 1, true), M.teal); hopper.rotation.y = Math.PI / 4; put(crusher, hopper, 0, 3.65, 0);
+  var flywheels = [];
+  [-1, 1].forEach(function (s) {
+    var w = new THREE.Group(); put(crusher, w, 0.1, 2.3, s * 1.02);
+    var disc = cylM(0.82, 0.82, 0.16, M.dark, 28); disc.rotation.x = Math.PI / 2; w.add(disc);
+    var spoke = boxM(1.5, 0.2, 0.2, M.yellow); spoke.position.z = s * 0.06; w.add(spoke);
+    flywheels.push(w);
+  });
+  var screenDeck = new THREE.Group(); put(G.both, screenDeck, -36.2, 1.55, -1.0);
+  var deck = boxM(2.8, 0.16, 1.5, M.steel); deck.rotation.z = -0.22; screenDeck.add(deck);
+  var deckSide = boxM(2.8, 0.4, 0.08, M.teal); deckSide.rotation.z = -0.22; deckSide.position.z = 0.78; screenDeck.add(deckSide);
+  var deckSide2 = deckSide.clone(); deckSide2.position.z = -0.78; screenDeck.add(deckSide2);
+  put(G.both, boxM(2.6, 1.0, 1.4, M.dark), -36.2, 0.5, -1.0);
+  conveyor(G.both, V(-34.6, 0.9, -0.8), V(-36.6, 3.0, 4.2), 0.8, M.ore, { speed: 1.1 });
+
+  // sinter strand (BF route)
+  var sinter = new THREE.Group(); G.bf.add(sinter);
+  var SX0 = -37.4, SX1 = -29.4, SZ = 5.4, SY = 1.95, SL = SX1 - SX0, SXc = (SX0 + SX1) / 2;
+  put(sinter, boxM(SL + 0.4, 1.0, 2.2, M.dark), SXc, 0.5, SZ);
+  for (var wb = 0; wb < 8; wb++) { var w = mesh(new THREE.CylinderGeometry(0.62, 0.14, 0.7, 4), M.shell); w.rotation.y = Math.PI / 4; put(sinter, w, SX0 + 0.6 + wb * 0.98, 1.25, SZ); }
+  var bedTop = mesh(new THREE.BoxGeometry(SL, 0.36, 1.9), std(0xffffff, 0.95, 0.05, { map: RAWMIX })); put(sinter, bedTop, SXc, SY, SZ);
+  var ignite = new THREE.Mesh(new THREE.PlaneGeometry(SL, 1.9), new THREE.MeshBasicMaterial({ map: IGNITE, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  ignite.material.color.setRGB(1.8, 1.4, 1.1); ignite.rotation.x = -Math.PI / 2; put(sinter, ignite, SXc, SY + 0.19, SZ);
+  var flameSide = new THREE.Mesh(new THREE.PlaneGeometry(SL, 0.36), new THREE.MeshStandardMaterial({ color: 0x2a2420, emissive: 0xff7a26, emissiveMap: FLAMEFRONT, emissiveIntensity: 1.6, roughness: 0.9 }));
+  put(sinter, flameSide, SXc, SY, SZ + 0.955);
+  var seams = new THREE.InstancedMesh(UNIT_BOX, M.dark, 16); sinter.add(seams);
+  put(sinter, boxM(1.5, 0.9, 2.3, M.brick), SX0 + 1.3, SY + 0.75, SZ);   // ignition hood
+  var hoodGlow = sprite('#ff9a40', 3.2, 0.8); put(sinter, hoodGlow, SX0 + 1.3, SY + 0.3, SZ + 1.2);
+  var feedHop = mesh(new THREE.CylinderGeometry(0.9, 0.35, 0.9, 4, 1, true), M.teal); feedHop.rotation.y = Math.PI / 4; put(sinter, feedHop, SX0 + 0.3, SY + 0.9, SZ);
+  var chunks = new THREE.InstancedMesh(LUMP, hot(1.6, 0xff6a20), 6); chunks.castShadow = true; sinter.add(chunks);
+  put(sinter, boxM(1.2, 1.2, 1.6, M.dark), SX1 + 0.8, 0.6, SZ);
+  conveyor(sinter, V(SX1 + 1.2, 0.9, SZ - 0.8), V(-30.4, 3.6, -0.6), 0.8, M.sinter, { speed: 1.2 });
+  put(sinter, cylM(0.7, 0.95, 20, M.light, 20), -40.4, 10, -16.5);   // sinter plant stack
+  var sinterSmoke = smoke(sinter, V(-40.4, 20.5, -16.5), { n: 10, life: 8, rise: 8, spread: 1.8, size: 4, opacity: 0.45, windX: 1.0 });
+
+  // pelletizing disc (both routes)
+  var discRig = new THREE.Group(); put(G.both, discRig, -33.4, 0, -7.4);
+  put(discRig, boxM(2.8, 0.6, 2.2, M.concrete), 0, 0.3, 0);
+  beam(discRig, V(-1.0, 0.6, -0.6), V(-0.3, 2.3, -0.2), 0.22, M.teal);
+  beam(discRig, V(1.0, 0.6, -0.6), V(0.3, 2.3, -0.2), 0.22, M.teal);
+  var disc = new THREE.Group(); put(discRig, disc, 0, 2.5, 0.2); disc.rotation.x = Math.PI / 4;
+  var pan = new THREE.Group(); disc.add(pan);
+  var panWall = mesh(new THREE.CylinderGeometry(1.65, 1.65, 0.55, 40, 1, true), M.teal); pan.add(panWall);
+  var panBottom = mesh(new THREE.CircleGeometry(1.65, 40), M.shell); panBottom.rotation.x = -Math.PI / 2; panBottom.position.y = -0.27; pan.add(panBottom);
+  put(pan, boxM(0.12, 0.1, 1.5, M.yellow), 0.6, -0.2, 0);
+  var PELLET = new THREE.SphereGeometry(0.13, 8, 6);
+  var pellets = new THREE.InstancedMesh(PELLET, M.pellet, 44); pellets.castShadow = true; disc.add(pellets);
+  var pelletInfo = []; for (var pi = 0; pi < 44; pi++) pelletInfo.push({ s: rnd(), r: rr(0.35, 1.45), y: rr(-0.2, -0.05) });
+  conveyor(G.both, V(-32.2, 0.8, -5.6), V(-30.6, 3.5, -3.6), 0.7, M.pellet, { speed: 1.0, geo: PELLET, gap: 0.35 });
+
+  // stockhouse and skip hoist (feeds the top of the blast furnace or of the DRI shaft)
+  put(G.both, boxM(3.4, 4.4, 4.4, M.clad), -29.8, 2.2, -2.6);
+  put(G.both, boxM(3.6, 0.3, 4.6, M.grey), -29.8, 4.5, -2.6);
+  var SKIP_A = V(-28.2, 0.8, -1.9), SKIP_B = V(-23.4, 19.4, -1.3);
+  beam(G.both, SKIP_A.clone().setZ(-2.45), SKIP_B.clone().setZ(-1.85), 0.18, M.teal);
+  beam(G.both, SKIP_A.clone().setZ(-1.35), SKIP_B.clone().setZ(-0.75), 0.18, M.teal);
+  for (var k = 1; k < 9; k++) {
+    var p = SKIP_A.clone().lerp(SKIP_B, k / 9);
+    beam(G.both, V(p.x, p.y, p.z - 0.55), V(p.x, p.y, p.z + 0.55), 0.1, M.teal);
+    if (k % 3 === 0) beam(G.both, V(p.x, 0, p.z), V(p.x, p.y - 0.1, p.z), 0.16, M.dark);
+  }
+  var skips = [0, 1].map(function (i) { var s = boxM(0.9, 0.62, 0.5, M.dark); s.userData.z = i ? 0.28 : -0.28; G.both.add(s); return s; });
+
+  // blast furnace (BF route)
+  var bf = new THREE.Group(); put(G.bf, bf, -22, 0, -1);
+  put(bf, cylM(3.4, 3.6, 2.6, M.concrete, 32), 0, 1.3, 0);
+  var bfProfile = [[0, 2.6], [2.35, 2.6], [2.35, 5.6], [3.0, 7.6], [3.0, 8.6], [2.25, 15.6], [2.25, 16.3], [1.0, 17.3], [0, 17.3]];
+  bf.add(lathe(bfProfile, M.shell, 40));
+  [9.8, 11.6, 13.4, 15.0].forEach(function (y) {
+    var r = 3.0 - (y - 8.6) * (0.75 / 7.0) + 0.05;
+    var band = mesh(new THREE.TorusGeometry(r, 0.07, 6, 48), M.dark); band.rotation.x = Math.PI / 2; put(bf, band, 0, y, 0);
+  });
+  var bustle = mesh(new THREE.TorusGeometry(3.6, 0.34, 10, 48), M.brick); bustle.rotation.x = Math.PI / 2; put(bf, bustle, 0, 6.4, 0);
+  var tuyereGlows = [];
+  for (var tu = 0; tu < 12; tu++) {
+    var ang = tu / 12 * Math.PI * 2, cx = Math.cos(ang), cz = Math.sin(ang);
+    pipe(bf, V(cx * 3.55, 6.15, cz * 3.55), V(cx * 2.45, 5.1, cz * 2.45), 0.11, M.dark);
+    var eye = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), TUYERE); put(bf, eye, cx * 2.4, 5.05, cz * 2.4);
+    if (cz > -0.2) { var tg = sprite('#ff9a40', 1.1, 0.7); put(bf, tg, cx * 2.6, 5.05, cz * 2.6); tuyereGlows.push(tg); }
+  }
+  for (var col = 0; col < 4; col++) {
+    var ca = Math.PI / 4 + col * Math.PI / 2;
+    beam(bf, V(Math.cos(ca) * 4.4, 2.6, Math.sin(ca) * 4.4), V(Math.cos(ca) * 4.4, 19.6, Math.sin(ca) * 4.4), 0.36, M.frame);
+  }
+  [8.6, 16.3].forEach(function (y) {
+    var deckR = mesh(new THREE.RingGeometry(y < 10 ? 3.1 : 2.35, 4.7, 40), M.chequer); deckR.rotation.x = -Math.PI / 2; put(bf, deckR, 0, y, 0);
+    deckR.material = M.chequer; deckR.material.side = THREE.DoubleSide;
+    var hr = mesh(new THREE.TorusGeometry(4.65, 0.05, 6, 56), M.yellow); hr.rotation.x = Math.PI / 2; put(bf, hr, 0, y + 0.9, 0);
+  });
+  put(bf, cylM(0.95, 0.95, 1.7, M.teal, 20), 0, 18.15, 0);
+  put(bf, mesh(new THREE.ConeGeometry(1.0, 0.8, 20), M.teal), 0, 19.4, 0);
+  pipe(bf, V(-1.3, 16.8, 0.6), V(-1.0, 21.8, 0.4), 0.42, M.light);
+  pipe(bf, V(1.3, 16.8, 0.6), V(1.0, 21.8, 0.4), 0.42, M.light);
+  pipe(bf, V(-1.4, 21.8, 0.4), V(1.4, 21.8, 0.4), 0.48, M.light);
+  pipe(bf, V(0, 21.8, 0.4), V(-4.8, 12.6, -7.6), 0.55, M.light);
+  put(bf, cylM(1.45, 1.45, 4.4, M.light, 24), -5.2, 9.6, -8.4);
+  put(bf, mesh(new THREE.ConeGeometry(1.45, 2.0, 24), M.light), -5.2, 6.4, -8.4).rotation.x = Math.PI;
+  for (var dl = 0; dl < 4; dl++) { var da = dl * Math.PI / 2 + 0.6; beam(bf, V(-5.2 + Math.cos(da) * 1.6, 0, -8.4 + Math.sin(da) * 1.6), V(-5.2 + Math.cos(da) * 1.2, 8.0, -8.4 + Math.sin(da) * 1.2), 0.2, M.dark); }
+  var bfSteam = smoke(bf, V(0, 22.4, 0.4), { n: 9, life: 7, rise: 6, spread: 1.4, size: 3.2, opacity: 0.4, windX: 1.1 });
+  // cast house: floor, runner and spout over the torpedo track
+  put(bf, boxM(7.2, 0.5, 5.6, M.concrete), -0.2, 2.95, 3.0);
+  [-3.4, -0.2, 3.0].forEach(function (x) { put(bf, boxM(0.45, 2.7, 0.45, M.concrete), x, 1.35, 5.4); });
+  railing(bf, V(-3.7, 3.2, 5.75), V(-0.9, 3.2, 5.75)); railing(bf, V(0.9, 3.2, 5.75), V(3.3, 3.2, 5.75));
+  put(bf, boxM(0.7, 0.35, 5.4, M.brick), 0, 3.35, 3.2);
+  var runner = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 5.3), MOLTEN); runner.rotation.x = -Math.PI / 2; put(bf, runner, 0, 3.53, 3.2);
+  var runnerGlow = sprite('#ff9a40', 3.4, 0.7); put(bf, runnerGlow, 0, 3.9, 4.6);
+  var tapStream = makeStream(G.bf, 0.16);
+
+  // hot blast stoves (BF route), behind the converter
+  var stoves = new THREE.Group(); G.bf.add(stoves);
+  [-18.6, -16.2, -13.8].forEach(function (x) {
+    put(stoves, cylM(1.1, 1.15, 11, M.grey, 28), x, 5.5, -11.2);
+    put(stoves, mesh(new THREE.SphereGeometry(1.1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.grey), x, 11, -11.2);
+    put(stoves, cylM(1.18, 1.18, 0.2, M.dark, 28), x, 9.2, -11.2);
+    pipe(stoves, V(x, 8.2, -10.1), V(x, 8.2, -9.6), 0.3, M.grey);
+  });
+  pipe(stoves, V(-13.2, 8.2, -9.6), V(-22.4, 8.2, -9.6), 0.4, M.grey);
+  pipe(stoves, V(-22, 8.2, -9.6), V(-22, 8.2, -4.9), 0.4, M.grey);
+  pipe(stoves, V(-22, 8.3, -4.9), V(-22, 6.5, -4.7), 0.4, M.grey);
+
+  // torpedo car (BF route)
+  rails(G.bf, V(-27, 0, 6.9), V(-14.6, 0, 6.9));
+  var torpedo = new THREE.Group(); G.bf.add(torpedo);
+  var torBody = new THREE.Group(); put(torpedo, torBody, 0, 1.55, 0);
+  var cap = mesh(new THREE.CapsuleGeometry(0.88, 5.0, 8, 24), std(0x4d4642, 0.6, 0.55)); cap.rotation.z = Math.PI / 2; torBody.add(cap);
+  put(torBody, cylM(0.36, 0.42, 0.42, M.dark, 18), 0, 0.98, 0);
+  var torMouth = new THREE.Mesh(new THREE.CircleGeometry(0.3, 18), MOLTEN); torMouth.rotation.x = -Math.PI / 2; put(torBody, torMouth, 0, 1.2, 0);
+  [-2.2, 2.2].forEach(function (x) {
+    put(torpedo, boxM(1.6, 0.42, 1.3, M.dark), x, 0.62, 0);
+    [-0.5, 0.5].forEach(function (dx) { [-0.62, 0.62].forEach(function (z) { var wh = cylM(0.3, 0.3, 0.14, M.steel, 14); wh.rotation.x = Math.PI / 2; put(torpedo, wh, x + dx, 0.32, z); }); });
+  });
+  var torStream = makeStream(G.bf, 0.13);
+
+  // crane runways: one steel frame for the charging crane and the ladle crane. The back row is solid steel;
+  // the front row is drawn see-through (a cutaway), so it never hides the machines.
+  var GHOST = new THREE.MeshStandardMaterial({ color: 0x55606b, roughness: 0.6, metalness: 0.3, transparent: true, opacity: 0.16, depthWrite: false });
+  var RUN_ZB = -6.6, RUN_ZF = 9.6, RUN_COLS = [-18.2, -8.6, 3.2, 15.2];
+  function ghostBeam(parent, a, b, size) { var m = beam(parent, a, b, size, GHOST); m.castShadow = false; m.receiveShadow = false; return m; }
+  (function () {
+    RUN_COLS.forEach(function (x) {
+      beam(G.both, V(x, 0, RUN_ZB), V(x, 16.15, RUN_ZB), 0.42, M.frame);
+      put(G.both, boxM(0.9, 0.12, 0.9, M.dark), x, 0.06, RUN_ZB);
+      ghostBeam(G.both, V(x, 0, RUN_ZF), V(x, 16.15, RUN_ZF), 0.42);
+    });
+    // charging crane runway (lower), ladle crane runway (upper, the whole bay)
+    beam(G.both, V(-18.4, 14.6, RUN_ZB), V(-8.4, 14.6, RUN_ZB), 0.5, M.frame);
+    ghostBeam(G.both, V(-18.4, 14.6, RUN_ZF), V(-8.4, 14.6, RUN_ZF), 0.5);
+    beam(G.both, V(-18.4, 16.4, RUN_ZB), V(15.4, 16.4, RUN_ZB), 0.5, M.frame);
+    ghostBeam(G.both, V(-18.4, 16.4, RUN_ZF), V(15.4, 16.4, RUN_ZF), 0.5);
+    for (var x = -18.2; x < 15.2; x += 2.4) beam(G.both, V(x, 15.55, RUN_ZB), V(x + 2.4, 16.15, RUN_ZB), 0.12, M.frame);   // a light truss under the long girder
+  })();
+  // a crane: bridge across the bay (along z), trolley, ropes and a hook beam with two hooks
+  function makeCrane(parent, y) {
+    var bridge = boxM(0.7, 0.7, RUN_ZF - RUN_ZB + 0.8, M.yellow); bridge.position.set(0, y + 0.55, (RUN_ZB + RUN_ZF) / 2); parent.add(bridge);
+    var trolley = boxM(1.5, 0.6, 1.5, M.yellow); parent.add(trolley);
+    var ropes = [mesh(UNIT_CYL, M.dark), mesh(UNIT_CYL, M.dark)]; ropes.forEach(function (r) { parent.add(r); });
+    var lifter = new THREE.Group(); parent.add(lifter);
+    put(lifter, boxM(0.35, 0.4, 3.3, M.dark), 0, 0, 0);
+    var hookL = boxM(0.2, 1.3, 0.2, M.dark), hookR = boxM(0.2, 1.3, 0.2, M.dark); lifter.add(hookL); lifter.add(hookR);
+    return { bridge: bridge, trolley: trolley, ropes: ropes, lifter: lifter, hooks: [hookL, hookR], y: y };
+  }
+  // hookY: height of the trunnions (or bucket bail); span: half distance between the hooks
+  function setCrane(c, x, z, hookY, span) {
+    c.bridge.position.x = x;
+    c.trolley.position.set(x, c.y + 1.1, z);
+    var ly = hookY + 1.35;
+    c.lifter.position.set(x, ly, z);
+    c.hooks[0].position.set(0, -0.65, -span); c.hooks[1].position.set(0, -0.65, span);
+    c.lifter.children[0].scale.z = (span * 2 + 0.4) / 3.3;
+    between(c.ropes[0], V(x - 0.3, c.y + 0.85, z), V(x - 0.3, ly + 0.15, z)); c.ropes[0].scale.x = c.ropes[0].scale.z = 0.05;
+    between(c.ropes[1], V(x + 0.3, c.y + 0.85, z), V(x + 0.3, ly + 0.15, z)); c.ropes[1].scale.x = c.ropes[1].scale.z = 0.05;
+  }
+  var chargeCrane = makeCrane(G.both, 14.6);
+
+  // ladles: steel ladles (two), the hot metal ladle in the BF route
+  function makeLadle(scale, lip) {
+    var g = new THREE.Group(), s = scale || 1;
+    var pts = [[0, 0], [0.98, 0], [1.06, 0.1], [1.2, 2.08], [1.3, 2.18], [1.3, 2.32], [1.14, 2.32], [1.08, 2.2], [0.94, 0.26], [0, 0.26]];
+    var body = lathe(pts.map(function (p) { return [p[0] * s, p[1] * s]; }), M.ladle, 32); g.add(body);
+    [0.6, 1.55].forEach(function (y) { var b = mesh(new THREE.TorusGeometry((1.035 + y * 0.072) * s + 0.03, 0.06 * s, 6, 36), M.dark); b.rotation.x = Math.PI / 2; put(g, b, 0, y * s, 0); });
+    [-1, 1].forEach(function (k) { var tr = cylM(0.17 * s, 0.17 * s, 0.4 * s, M.steel, 12); tr.rotation.x = Math.PI / 2; put(g, tr, 0, 1.75 * s, k * 1.32 * s); });
+    if (lip) put(g, boxM(0.5 * s, 0.14 * s, 0.6 * s, M.ladle), 1.32 * s, 2.24 * s, 0);
+    put(g, cylM(0.2 * s, 0.2 * s, 0.25 * s, M.dark, 12), 0.35 * s, -0.12 * s, 0);
+    var surf = new THREE.Mesh(new THREE.CircleGeometry(1.1 * s, 32), MOLTEN); surf.rotation.x = -Math.PI / 2; g.add(surf);
+    var glow = sprite('#ffa050', 2.6 * s, 0.55); g.add(glow);
+    var L = { g: g, s: s, surf: surf, glow: glow, fill: 0 };
+    return L;
+  }
+  function setFill(L, f) {
+    L.fill = f;
+    var on = f > 0.02, y = (0.3 + f * 1.82) * L.s;
+    L.surf.visible = on; L.surf.position.y = y;
+    var r = (0.96 + f * 0.22) * L.s; L.surf.scale.set(r / (1.1 * L.s), r / (1.1 * L.s), 1);
+    L.glow.position.y = y + 0.4 * L.s; setGlow(L.glow, on ? 0.4 + 0.6 * f : 0);
+  }
+  var hml = makeLadle(0.9, true); G.bf.add(hml.g);
+  put(G.bf, boxM(3.0, 0.04, 3.0, std(0x2a2a2a, 0.95, 0)), -17.0, 0.02, 4.4);
+  var hmlPour = makeStream(G.bf, 0.12);
+
+  // basic oxygen furnace (BF route)
+  var BOF_X = -12.9, TRUN_Y = 5.6;
+  var bof = new THREE.Group(); G.bf.add(bof);
+  [-2.95, 2.95].forEach(function (z) { put(bof, boxM(1.0, TRUN_Y, 1.1, M.frame), BOF_X, TRUN_Y / 2, z); put(bof, cylM(0.5, 0.5, 0.5, M.dark, 16), BOF_X, TRUN_Y, z).rotation.x = Math.PI / 2; });
+  put(bof, boxM(1.3, 1.2, 0.9, M.blue), BOF_X - 0.4, TRUN_Y - 0.8, -3.8);
+  var vessel = new THREE.Group(); put(bof, vessel, BOF_X, TRUN_Y, 0);
+  vessel.add(lathe([[0, -2.55], [1.0, -2.5], [1.65, -2.2], [1.95, -1.6], [1.98, 0.9], [1.45, 2.05], [0.94, 2.62], [0.94, 2.92], [0.76, 2.92], [0.76, 2.62], [1.2, 2.0], [1.7, 0.9], [1.7, -1.4], [0, -1.6]], M.shell, 40));
+  var lipRing = mesh(new THREE.TorusGeometry(0.86, 0.12, 8, 30), std(0x8f8a82, 0.9, 0.2)); lipRing.rotation.x = Math.PI / 2; put(vessel, lipRing, 0, 2.94, 0);
+  var tring = mesh(new THREE.TorusGeometry(2.15, 0.2, 10, 48), M.blue); tring.rotation.x = Math.PI / 2; put(vessel, tring, 0, 0.2, 0);
+  [-1, 1].forEach(function (k) { var pin = cylM(0.3, 0.3, 0.8, M.steel, 14); pin.rotation.x = Math.PI / 2; put(vessel, pin, 0, 0, k * 2.5); });
+  var taphole = cylM(0.13, 0.13, 0.6, M.dark, 10); taphole.rotation.z = -0.8; put(vessel, taphole, 1.5, 1.95, 0);
+  var bofBath = new THREE.Mesh(new THREE.CircleGeometry(1.5, 30), MOLTEN); bofBath.rotation.x = -Math.PI / 2; put(vessel, bofBath, 0, -0.6, 0);
+  var bofMouthGlow = sprite('#ffb060', 3.4, 0.8); put(vessel, bofMouthGlow, 0, 3.2, 0);
+  var lance = mesh(UNIT_CYL, M.steel); bof.add(lance);
+  var lanceTop = boxM(0.7, 0.6, 0.7, M.yellow); bof.add(lanceTop);
+  var bofHood = mesh(new THREE.CylinderGeometry(0.95, 1.75, 1.3, 28, 1, true), M.teal); put(bof, bofHood, BOF_X, 11.25, 0);
+  pipe(bof, V(BOF_X, 11.85, 0), V(BOF_X, 13.6, -3.6), 0.85, M.teal);
+  pipe(bof, V(BOF_X, 13.6, -3.6), V(BOF_X, 13.6, -8.0), 0.85, M.teal);
+  var flame = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2.8, 20, 1, true), glowMat(2.6, 1.3, 0.45, 0.6)); flame.rotation.x = Math.PI; bof.add(flame);
+  var flameGlow = sprite('#ffc070', 6.0, 0.9); bof.add(flameGlow);
+  var bofSparks = sparks(bof, 140, { origin: V(BOF_X, 8.6, 0), dir: V(0, 1, 0.15), spread: 0.9, speed: 9, life: 1.4, size: 0.32 });
+  var bofTapStream = makeStream(G.both, 0.14);
+  var bofFume = smoke(bof, V(BOF_X, 23.4, -8.0), { n: 8, life: 6, rise: 6, spread: 1.4, size: 3.4, opacity: 0.3, color: '#b9a99a' });
+
+  // EAF route: DRI shaft furnace, H2 storage, briquetting press, electric arc furnace
+  var dri = new THREE.Group(); put(G.eaf, dri, -22, 0, -2);
+  for (var dc = 0; dc < 4; dc++) { var dca = Math.PI / 4 + dc * Math.PI / 2; beam(dri, V(Math.cos(dca) * 2.3, 0, Math.sin(dca) * 2.3), V(Math.cos(dca) * 2.3, 3.4, Math.sin(dca) * 2.3), 0.35, M.blue); }
+  put(dri, cylM(1.8, 1.8, 13.8, M.light, 32), 0, 10.3, 0);
+  put(dri, mesh(new THREE.CylinderGeometry(0.7, 1.8, 1.0, 32), M.light), 0, 17.7, 0);
+  put(dri, cylM(0.72, 0.72, 1.0, M.teal, 20), 0, 18.7, 0);
+  put(dri, mesh(new THREE.CylinderGeometry(1.8, 0.45, 1.2, 32), M.light), 0, 2.8, 0);
+  [6.0, 9.0, 12.0, 15.0].forEach(function (y) { var b = mesh(new THREE.TorusGeometry(1.84, 0.07, 6, 40), M.dark); b.rotation.x = Math.PI / 2; put(dri, b, 0, y, 0); });
+  var gasRing = mesh(new THREE.TorusGeometry(2.1, 0.3, 10, 40), hot(0.9, 0xff7030)); gasRing.rotation.x = Math.PI / 2; put(dri, gasRing, 0, 7.4, 0);
+  var deckD = mesh(new THREE.RingGeometry(1.85, 3.2, 36), M.chequer); deckD.rotation.x = -Math.PI / 2; put(dri, deckD, 0, 16.2, 0);
+  var hrD = mesh(new THREE.TorusGeometry(3.15, 0.05, 6, 48), M.yellow); hrD.rotation.x = Math.PI / 2; put(dri, hrD, 0, 17.1, 0);
+  pipe(dri, V(0.6, 18.9, 0.3), V(0.9, 21.2, 0.3), 0.32, M.grey);
+  pipe(dri, V(0.9, 21.2, 0.3), V(-4.2, 21.2, -6.0), 0.32, M.grey);
+  pipe(dri, V(-4.4, 7.4, -5.2), V(-1.5, 7.4, -1.5), 0.32, M.grey);
+  var driSteam = smoke(dri, V(0.9, 21.6, 0.3), { n: 7, life: 6, rise: 5, spread: 1.2, size: 2.6, opacity: 0.35, windX: 1.0, color: '#eef2f5' });
+  [-8.8, -11.0].forEach(function (z) {
+    var tank = mesh(new THREE.CapsuleGeometry(0.85, 2.8, 8, 20), M.white); tank.rotation.z = Math.PI / 2; put(G.eaf, tank, -26.8, 1.25, z);
+    put(G.eaf, boxM(0.4, 0.5, 1.3, M.dark), -27.9, 0.25, z); put(G.eaf, boxM(0.4, 0.5, 1.3, M.dark), -25.7, 0.25, z);
+  });
+  // briquetting press: two rolls squeeze hot DRI into HBI
+  var press = new THREE.Group(); put(G.eaf, press, -19.4, 0, 1.6);
+  put(press, boxM(2.0, 0.9, 1.8, M.concrete), 0, 0.45, 0);
+  put(press, boxM(1.9, 2.0, 1.5, M.teal), 0, 1.9, -0.2);
+  var rolls = [];
+  [-1, 1].forEach(function (k) {
+    var r = new THREE.Group(); put(press, r, k * 0.5, 2.25, 0.65);
+    var c = cylM(0.5, 0.5, 0.5, M.steel, 24); c.rotation.x = Math.PI / 2; r.add(c);
+    put(r, boxM(0.85, 0.12, 0.52, M.dark), 0, 0, 0);
+    rolls.push(r);
+  });
+  var nipGlow = sprite('#ff9a50', 1.8, 0.8); put(press, nipGlow, 0, 2.5, 0.95);
+  pipe(press, V(0, 3.0, 0.4), V(-1.6, 3.6, -1.9), 0.3, M.grey);
+  var HBI = new THREE.SphereGeometry(0.2, 8, 6); HBI.scale(1.4, 0.7, 1.0);
+  var hbiBelt = conveyor(G.eaf, V(-18.4, 0.9, 2.4), V(-14.4, 7.9, 1.4), 0.75, M.hbi, { speed: 1.0, geo: HBI, gap: 0.45 });
+  // the electric arc furnace
+  var EAF_X = -13.3, EAF_Y = 3.6;
+  var eafBase = new THREE.Group(); G.eaf.add(eafBase);
+  put(eafBase, boxM(5.0, 0.45, 6.2, M.chequer), EAF_X - 1.3, EAF_Y - 0.45, 0);
+  [[-3.6, -2.8], [-3.6, 2.8], [0.9, -2.8], [0.9, 2.8]].forEach(function (c) { put(eafBase, boxM(0.45, EAF_Y - 0.65, 0.45, M.concrete), EAF_X + c[0], (EAF_Y - 0.65) / 2, c[1]); });
+  railing(eafBase, V(EAF_X - 3.7, EAF_Y - 0.2, 3.0), V(EAF_X - 0.7, EAF_Y - 0.2, 3.0));
+  var eafTilt = new THREE.Group(); put(G.eaf, eafTilt, EAF_X, EAF_Y, 0);
+  put(eafTilt, cylM(2.3, 2.1, 1.3, M.brick, 36), 0, 0.65, 0);
+  put(eafTilt, cylM(2.35, 2.35, 1.5, M.panels, 36), 0, 2.05, 0);
+  put(eafTilt, boxM(1.0, 1.1, 1.4, M.brick), 2.3, 0.55, 0);
+  var slagDoor = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.65), hot(2.6, 0xffb060)); put(eafTilt, slagDoor, 0, 0.75, 2.33);
+  var gantry = new THREE.Group(); put(eafTilt, gantry, -3.0, 0, -2.3);           // swings about the mast
+  put(gantry, boxM(0.6, 9.6, 0.6, M.blue), 0, 4.8, 0);
+  var roof = new THREE.Group(); put(gantry, roof, 3.0, 2.8, 2.3);
+  var dome = mesh(new THREE.SphereGeometry(2.4, 36, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.teal); dome.scale.y = 0.38; roof.add(dome);
+  var roofRing = mesh(new THREE.TorusGeometry(2.36, 0.13, 8, 48), M.blue); roofRing.rotation.x = Math.PI / 2; roof.add(roofRing);
+  put(roof, cylM(0.85, 0.95, 0.35, M.ceramic, 24), 0, 0.85, 0);
+  pipe(roof, V(-0.9, 0.7, -1.1), V(-1.0, 2.6, -1.6), 0.45, M.teal);
+  var eafFume = smoke(G.eaf, V(EAF_X - 1.0, EAF_Y + 5.9, -1.7), { n: 6, life: 4, rise: 3, spread: 0.8, size: 2.0, opacity: 0.22, color: '#c5b6a6' });
+  var electrodes = new THREE.Group(); gantry.add(electrodes);
+  var holeGlows = [];
+  [0, 1, 2].forEach(function (i) {
+    var a = Math.PI / 2 + i * Math.PI * 2 / 3, ex = 3.0 + Math.cos(a) * 0.75, ez = 2.3 + Math.sin(a) * 0.75;
+    put(electrodes, cylM(0.24, 0.24, 6.4, M.graphite, 16), ex, 5.6, ez);
+    beam(electrodes, V(0.3, 8.4 + i * 0.35, 0), V(ex, 8.4 + i * 0.35, ez), 0.32, M.teal);
+    pipe(electrodes, V(0.3, 8.65 + i * 0.35, 0), V(ex, 8.65 + i * 0.35, ez), 0.07, M.copper);
+    var hg = sprite('#e4eeff', 2.3, 1.0); put(roof, hg, ex - 3.0, 1.15, ez - 2.3); holeGlows.push(hg);
+  });
+  var arcFlash = sprite('#fff0d0', 6.5, 0.55); put(roof, arcFlash, 0, 0.9, 0); holeGlows.push(arcFlash);
+  var eafSparks = sparks(G.eaf, 90, { origin: V(EAF_X, EAF_Y + 0.8, 2.5), dir: V(0, 0.5, 1), spread: 0.7, speed: 5.5, life: 1.0, size: 0.28 });
+  var dropLumps = new THREE.InstancedMesh(HBI, M.hbi, 4); G.eaf.add(dropLumps);
+  // scrap bucket on the charging crane
+  var bucket = new THREE.Group(); G.eaf.add(bucket);
+  put(bucket, cylM(1.2, 1.1, 1.6, M.ladle, 28, true), 0, 0.8, 0);
+  var bRim = mesh(new THREE.TorusGeometry(1.2, 0.08, 6, 30), M.dark); bRim.rotation.x = Math.PI / 2; put(bucket, bRim, 0, 1.6, 0);
+  [-1, 1].forEach(function (k) { var tr = cylM(0.15, 0.15, 0.4, M.steel, 10); tr.rotation.x = Math.PI / 2; put(bucket, tr, 0, 1.3, k * 1.3); });
+  var shells = [-1, 1].map(function (k) {
+    var h = new THREE.Group(); put(bucket, h, 0, 0, k * 1.05);
+    var half = mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.12, 20, 1, false, k > 0 ? Math.PI : 0, Math.PI), M.dark); half.position.z = -k * 1.05; h.add(half);
+    h.userData.k = k; return h;
+  });
+  var scrapN = 46, scrapIn = new THREE.InstancedMesh(UNIT_BOX, std(0xffffff, 0.75, 0.5), scrapN), scrapInfo = [];
+  (function () { var c = new THREE.Color(); for (var i = 0; i < scrapN; i++) { var a = rr(0, 6.3), d = Math.sqrt(rnd()) * 0.9; scrapInfo.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, y: rr(0.25, 1.75), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rr(0, 3), rr(0, 3), rr(0, 3))), s: V(rr(0.3, 0.8), rr(0.06, 0.2), rr(0.15, 0.4)), delay: rr(0, 0.6) }); scrapIn.setColorAt(i, c.setHSL(rr(0.03, 0.08), rr(0.25, 0.5), rr(0.2, 0.42))); } })();
+  bucket.add(scrapIn);
+
+  // ladle car between the converter and the ladle furnace (both routes)
+  // it runs on a slant, so that the ladle furnace doesn't stand right in front of the tapping ladle
+  var TAP_X = -10.6, LF_X = -7.8, LF_Z = 5.2, LF_MX = -9.9, LF_MZ = 6.3, PICK_X = -6.4, PICK_Z = 7.8;
+  rails(G.both, V(-11.2, 0, -1.15), V(-5.78, 0, 8.95));
+  var car = new THREE.Group(); G.both.add(car);
+  car.rotation.y = Math.atan2(LF_X - TAP_X, LF_Z);
+  put(car, boxM(2.6, 0.42, 2.6, M.yellow), 0, 0.42, 0);
+  [-0.9, 0.9].forEach(function (z) { [-0.62, 0.62].forEach(function (x) { var wh = cylM(0.24, 0.24, 0.14, M.steel, 12); wh.rotation.z = Math.PI / 2; put(car, wh, x, 0.24, z); }); });
+
+  // ladle furnace (both routes): roof and three electrodes over the ladle
+  var lf = new THREE.Group(); G.both.add(lf);
+  put(lf, boxM(0.55, 8.6, 0.55, M.blue), LF_MX, 4.3, LF_MZ);
+  var lfSwing = new THREE.Group(); put(lf, lfSwing, LF_MX, 0, LF_MZ);
+  var lfHead = new THREE.Group(); lfSwing.add(lfHead);
+  var LRX = LF_X - LF_MX, LRZ = LF_Z - LF_MZ;
+  put(lfHead, cylM(1.45, 1.55, 0.32, M.teal, 30), LRX, 0, LRZ);
+  var lfEl = [];
+  [0, 1, 2].forEach(function (i) {
+    var a = Math.PI / 2 + i * Math.PI * 2 / 3, ex = LRX + Math.cos(a) * 0.45, ez = LRZ + Math.sin(a) * 0.45;
+    var e = cylM(0.16, 0.16, 4.0, M.graphite, 12); put(lfHead, e, ex, 1.5, ez); lfEl.push(e);
+    beam(lfHead, V(0, 3.3 + i * 0.25, 0), V(ex, 3.3 + i * 0.25, ez), 0.22, M.teal);
+  });
+  var lfGlow = sprite('#d8e6ff', 2.6, 0.9); put(lfHead, lfGlow, LRX, -0.25, LRZ);
+  put(lf, boxM(1.0, 0.9, 0.9, M.grey), LF_MX - 0.9, 0.45, LF_MZ + 0.4);
+
+  // the big ladle crane, spanning the ladle furnace and the caster (both routes)
+  var ladleCrane = makeCrane(G.both, 16.4);
+  var ladles = [makeLadle(1.0), makeLadle(1.0)];
+  ladles.forEach(function (L) { G.both.add(L.g); });
+  var ladleStream = makeStream(G.both, 0.12);
+
+  /* ---------------- casting ---------------- */
+  var TUR = V(12.2, 0, -0.5), ARM = 4.1, ARM_Y = 9.45;
+  var LOAD = V(TUR.x - ARM, ARM_Y, TUR.z), CASTP = V(TUR.x + ARM, ARM_Y, TUR.z);
+  // continuous caster
+  put(G.cc, cylM(1.0, 1.25, 9.0, M.teal, 24), TUR.x, 4.5, TUR.z);
+  put(G.cc, cylM(1.7, 1.9, 0.5, M.dark, 24), TUR.x, 0.25, TUR.z);
+  var turHead = new THREE.Group(); put(G.cc, turHead, TUR.x, 9.0, TUR.z);
+  put(turHead, cylM(1.3, 1.3, 0.8, M.blue, 24), 0, 0, 0);
+  put(turHead, boxM(ARM * 2 + 1.2, 0.45, 1.3, M.blue), 0, 0.22, 0);
+  [-1, 1].forEach(function (k) { put(turHead, boxM(0.5, 0.5, 2.9, M.blue), k * ARM, 0.22, 0); });
+  // casting floor
+  put(G.cc, boxM(13.6, 0.5, 7.0, M.chequer), 16.4, 6.75, -0.6);
+  [[10.0, -3.8], [10.0, 2.6], [22.8, -3.8], [22.8, 2.6]].forEach(function (c) { put(G.cc, boxM(0.45, 6.5, 0.45, M.blue), c[0], 3.25, c[1]); });
+  railing(G.cc, V(9.8, 7.0, 2.85), V(23.0, 7.0, 2.85));
+  // tundish on its car
+  var MOULD_X = 18.2, MEN_Y = 6.15, R = 4.4;
+  var tundish = new THREE.Group(); put(G.cc, tundish, 16.9, 7.0, -0.5);
+  var tShell = mesh(new THREE.CylinderGeometry(1.0, 0.78, 1.25, 4, 1, true), M.teal); tShell.rotation.y = Math.PI / 4; tShell.scale.set(3.6, 1, 1.05); put(tundish, tShell, 0, 0.95, 0);
+  var tLevel = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.2), MOLTEN); tLevel.rotation.x = -Math.PI / 2; put(tundish, tLevel, 0, 1.42, 0);
+  [-1, 1].forEach(function (k) { put(tundish, boxM(5.6, 0.3, 0.25, M.dark), 0, 0.3, k * 0.95); });
+  var tGlow = sprite('#ffa050', 4.5, 0.5); put(tundish, tGlow, 0, 2.0, 0);
+  var shroud = cylM(0.14, 0.14, 1.6, M.ceramic, 12); put(G.cc, shroud, CASTP.x, 8.6, TUR.z);
+  put(G.cc, cylM(0.15, 0.15, 1.0, M.ceramic, 12), MOULD_X, 6.45, 0);
+  // mould (oscillates)
+  var mould = new THREE.Group(); put(G.cc, mould, MOULD_X, 0, 0);
+  put(mould, boxM(1.7, 1.3, 3.2, M.teal), 0, 5.65, 0);
+  put(mould, boxM(0.9, 0.1, 2.6, M.copper), 0, 6.27, 0);
+  var men = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 2.2), hot(1.2, 0xff8a30, CRUST)); men.rotation.x = -Math.PI / 2; put(mould, men, 0, 6.33, 0);
+  var mouldGlow = sprite('#ffb060', 2.4, 0.6); put(mould, mouldGlow, 0, 6.6, 0);
+  // the curved strand: a slab swept along a quarter circle
+  var ARC_C = V(MOULD_X + R, 5.0, 0), SLAB_T = 0.21, SLAB_W = 1.1, ARC_N = 40;
+  (function () {
+    var pos = [], uv = [], idx = [];
+    for (var i = 0; i <= ARC_N; i++) {
+      var f = i / ARC_N, a = Math.PI + f * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+      [[R - SLAB_T, SLAB_W], [R + SLAB_T, SLAB_W], [R + SLAB_T, -SLAB_W], [R - SLAB_T, -SLAB_W]].forEach(function (q) {
+        pos.push(ARC_C.x + q[0] * c, ARC_C.y + q[0] * s, q[1]); uv.push(f, 0.5);
+      });
+      if (i < ARC_N) for (var k = 0; k < 4; k++) { var a0 = i * 4 + k, a1 = i * 4 + (k + 1) % 4, b0 = a0 + 4, b1 = a1 + 4; idx.push(a0, b0, a1, a1, b0, b1); }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x140500, emissive: 0xffffff, emissiveMap: STRAND, emissiveIntensity: 1.5, roughness: 0.7, side: THREE.DoubleSide }));
+    m.castShadow = true; G.cc.add(m);
+  })();
+  var RUN_Y = ARC_C.y - R;              // centre line height of the horizontal strand
+  var ARC_END = ARC_C.x;
+  // rolls: along the arc (inside and outside) and under the runout
+  var ROLL_R = 0.17, rollGeo = new THREE.CylinderGeometry(ROLL_R, ROLL_R, 2.5, 14); rollGeo.rotateX(Math.PI / 2);
+  var rollPos = [];
+  for (var ri = 0; ri < 16; ri++) {
+    var ra = Math.PI + (ri + 0.5) / 16 * Math.PI / 2;
+    [R - SLAB_T - ROLL_R, R + SLAB_T + ROLL_R].forEach(function (rad) { rollPos.push(V(ARC_C.x + rad * Math.cos(ra), ARC_C.y + rad * Math.sin(ra), 0)); });
+  }
+  for (var rx = ARC_END + 0.5; rx < 58; rx += 0.95) rollPos.push(V(rx, RUN_Y - SLAB_T - ROLL_R, 0));
+  var rollsI = new THREE.InstancedMesh(rollGeo, M.steel, rollPos.length); rollsI.castShadow = rollsI.receiveShadow = true; G.cc.add(rollsI);
+  // segment frames: plates behind, thin bars in front
+  for (var sg = 0; sg < 4; sg++) {
+    var sa = Math.PI + (sg + 0.5) / 4 * Math.PI / 2;
+    var plate = boxM(1.8, 1.25, 0.2, M.teal); plate.position.set(ARC_C.x + R * Math.cos(sa), ARC_C.y + R * Math.sin(sa), -1.45); plate.rotation.z = sa + Math.PI / 2; G.cc.add(plate);
+    [R - 0.55, R + 0.55].forEach(function (rad) { var bar = boxM(1.7, 0.12, 0.12, M.teal); bar.position.set(ARC_C.x + rad * Math.cos(sa), ARC_C.y + rad * Math.sin(sa), 1.42); bar.rotation.z = sa + Math.PI / 2; G.cc.add(bar); });
+  }
+  [-1.42, 1.42].forEach(function (z) { beam(G.cc, V(ARC_END, 0.12, z), V(58, 0.12, z), 0.22, M.teal); });
+  var sprayGlow = [], spraySteam = [];
+  for (var sp = 0; sp < 5; sp++) {
+    var spa = Math.PI + (sp + 0.6) / 5 * Math.PI / 2;
+    spraySteam.push(smoke(G.cc, V(ARC_C.x + (R + 0.8) * Math.cos(spa), ARC_C.y + (R + 0.8) * Math.sin(spa), 0.6), { n: 6, life: 3.2, rise: 2.6, spread: 0.7, size: 1.5, opacity: 0.5, windX: 0.4, color: '#f2f4f6' }));
+  }
+  var strandGlow = sprite('#ff8a40', 7, 0.35); put(G.cc, strandGlow, ARC_C.x - 2.4, ARC_C.y - 2.2, 1.2);
+  // runout: the strand and the cut slabs
+  var SPEED = 0.9, SLAB_L = 5.4, CUT_T = SLAB_L / SPEED, CUT_X0 = 28.6, CUT_DUR = 3.4;
+  var slabGeo = new THREE.BoxGeometry(1, SLAB_T * 2, SLAB_W * 2);
+  var slabs = [];
+  for (var si = 0; si < 9; si++) {
+    var sm = new THREE.Mesh(slabGeo, new THREE.MeshStandardMaterial({ color: 0x1c0800, emissive: 0xd9440f, emissiveIntensity: 1.4, roughness: 0.75 }));
+    sm.castShadow = sm.receiveShadow = true; G.cc.add(sm); slabs.push(sm);
+  }
+  // torch cutting machine
+  var cutter = new THREE.Group(); G.cc.add(cutter);
+  [-1.75, 1.75].forEach(function (z) { put(cutter, boxM(0.35, 2.4, 0.35, M.yellow), 0, 1.2, z); });
+  put(cutter, boxM(0.5, 0.4, 3.9, M.yellow), 0, 2.45, 0);
+  var torch = new THREE.Group(); cutter.add(torch);
+  put(torch, boxM(0.32, 0.5, 0.32, M.dark), 0, 2.0, 0);
+  put(torch, cylM(0.06, 0.06, 0.9, M.copper, 8), 0, 1.35, 0);
+  var cutGlow = sprite('#ffd080', 1.6, 1.0); cutter.add(cutGlow);
+  var cutSparks = sparks(G.cc, 90, { origin: V(CUT_X0, RUN_Y - 0.3, 0), dir: V(0.25, -1, 0), spread: 0.6, speed: 3.6, life: 0.8, size: 0.22, gravity: 6 });
+  [-1.75, 1.75].forEach(function (z) { beam(G.cc, V(25.5, 0.08, z), V(36, 0.08, z), 0.16, M.steel); });
+  // after the torch the slab runs off on a faster roller table, so a gap opens behind it
+  var V_FAST = 1.9, FAST_X = CUT_X0 + SPEED * CUT_DUR;
+  function extra(tau) { var A = 1.2; return (V_FAST - SPEED) * (tau < A ? tau * tau / (2 * A) : tau - A / 2); }
+  // the caster's control pulpit on the casting floor
+  (function () {
+    var p = new THREE.Group(); put(G.cc, p, 21.4, 7.0, -3.0);
+    put(p, boxM(2.6, 1.9, 1.5, M.white), 0, 0.95, 0);
+    var win = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.7), new THREE.MeshStandardMaterial({ color: 0x223344, emissive: 0x6fb6ff, emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.4 }));
+    put(p, win, 0, 1.25, 0.76);
+    put(p, boxM(2.8, 0.14, 1.7, M.dark), 0, 1.97, 0);
+  })();
+  // slab yard: cut slabs are stacked to cool; a gantry crane with a lifting magnet moves one between two stacks
+  var YARD = { A: V(39.0, 0, -5.4), B: V(45.4, 0, -8.6), C: V(39.0, 0, -8.6), D: V(45.4, 0, -5.4) };
+  var COLD = std(0x4a4440, 0.82, 0.4), WARM = new THREE.MeshStandardMaterial({ color: 0x2a1a12, emissive: 0x7a1c06, emissiveIntensity: 0.9, roughness: 0.8 });
+  var SL_T = SLAB_T * 2, SL_LEN = SLAB_L - 0.3;
+  var yardGeo = new THREE.BoxGeometry(SL_LEN, SL_T, SLAB_W * 2);
+  var piles = {};
+  [['A', 6], ['B', 4], ['C', 4], ['D', 5]].forEach(function (pd) {
+    var at = YARD[pd[0]], list = [];
+    [-1.6, 0, 1.6].forEach(function (dx) { put(G.cc, boxM(0.3, 0.16, SLAB_W * 2 + 0.3, M.rust), at.x + dx, 0.08, at.z); });
+    for (var i = 0; i < pd[1]; i++) {
+      var sm = mesh(yardGeo, pd[0] === 'A' && i >= pd[1] - 2 ? WARM : COLD);
+      sm.position.set(at.x + rr(-0.12, 0.12), 0.16 + SL_T / 2 + i * SL_T, at.z + rr(-0.06, 0.06)); sm.rotation.y = rr(-0.02, 0.02);
+      G.cc.add(sm); list.push(sm);
+    }
+    piles[pd[0]] = list;
+  });
+  function pileTop(n) { return 0.16 + n * SL_T; }
+  var YARD_Z0 = -10.8, YARD_Z1 = -2.6, YARD_H = 6.4;
+  [YARD_Z0, YARD_Z1].forEach(function (z) { rails(G.cc, V(34.4, 0, z), V(50.5, 0, z)); });
+  var yGantry = new THREE.Group(); G.cc.add(yGantry);
+  [YARD_Z0, YARD_Z1].forEach(function (z) {
+    beam(yGantry, V(-1.1, 0.5, z), V(-0.25, YARD_H, z), 0.3, M.yellow);
+    beam(yGantry, V(1.1, 0.5, z), V(0.25, YARD_H, z), 0.3, M.yellow);
+    put(yGantry, boxM(2.8, 0.5, 0.6, M.yellow), 0, 0.42, z);
+    [-0.9, 0.9].forEach(function (dx) { var wh = cylM(0.22, 0.22, 0.4, M.dark, 12); wh.rotation.x = Math.PI / 2; put(yGantry, wh, dx, 0.22, z); });
+  });
+  [-0.45, 0.45].forEach(function (dx) { put(yGantry, boxM(0.32, 0.6, YARD_Z1 - YARD_Z0 + 1.4, M.yellow), dx, YARD_H + 0.3, (YARD_Z0 + YARD_Z1) / 2); });
+  var yTrolley = boxM(1.5, 0.5, 1.3, M.dark); yGantry.add(yTrolley);
+  var yRope = mesh(UNIT_CYL, M.dark); yGantry.add(yRope);
+  var magnet = new THREE.Group(); yGantry.add(magnet);
+  put(magnet, boxM(4.4, 0.22, 0.4, M.yellow), 0, 0.62, 0);
+  [-1.5, 1.5].forEach(function (dx) { put(magnet, cylM(0.55, 0.55, 0.36, M.dark, 20), dx, 0.18, 0); });
+  var carried = mesh(yardGeo, COLD); G.cc.add(carried);
+  var MAG_H = 0.36;
+
+  // ingot casting (the other choice)
+  var TEEM_X = 14.0, INGOT_Z = 1.2;
+  rails(G.ingot, V(-2, 0, INGOT_Z), V(60, 0, INGOT_Z));
+  var icar = new THREE.Group(); G.ingot.add(icar);
+  put(icar, boxM(6.6, 0.45, 2.0, M.dark), 0, 0.6, 0);
+  [-2.6, -0.9, 0.9, 2.6].forEach(function (x) { [-0.72, 0.72].forEach(function (z) { var wh = cylM(0.3, 0.3, 0.14, M.steel, 12); wh.rotation.x = Math.PI / 2; put(icar, wh, x, 0.32, z); }); });
+  var ingots = [2.25, 0.75, -0.75, -2.25].map(function (x) {
+    var g = new THREE.Group(); put(icar, g, x, 0.82, 0);
+    var body = mesh(new THREE.CylinderGeometry(0.55, 0.66, 2.6, 4, 1, true), M.iron); body.rotation.y = Math.PI / 4; put(g, body, 0, 1.3, 0);
+    var topM = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72), hot(2.2, 0xff8a30, CRUST)); topM.rotation.x = -Math.PI / 2; g.add(topM);
+    var gl = sprite('#ffa050', 1.6, 0.7); g.add(gl);
+    return { g: g, top: topM, glow: gl, ox: x };
+  });
+  var teemStream = makeStream(G.ingot, 0.1);
+  // teeming platform beside the mould car
+  put(G.ingot, boxM(10.5, 0.2, 1.3, M.chequer), 14.0, 3.3, -0.55);
+  [9.2, 14.0, 18.8].forEach(function (x) { put(G.ingot, boxM(0.3, 3.2, 0.3, M.frame), x, 1.6, -1.05); });
+  railing(G.ingot, V(8.9, 3.4, -1.15), V(19.1, 3.4, -1.15));
+  // soaking pits: hot ingots soak to an even rolling heat; a tong crane lifts one out onto a buggy for the mill
+  var HOT_INGOT = new THREE.MeshStandardMaterial({ color: 0x2a0f05, emissive: 0xff5a14, emissiveIntensity: 1.25, roughness: 0.8 });
+  var ingotGeo = new THREE.CylinderGeometry(0.5, 0.6, 2.4, 4); ingotGeo.rotateY(Math.PI / 4);
+  var PIT_Z = -7.4, PITS = [37.6, 41.4, 45.2], PIT_H = 1.3, pitLids = [], pitIngots = [];
+  PITS.forEach(function (x, pi) {
+    [[0, -1.5, 3.2, 0.2], [0, 1.5, 3.2, 0.2], [-1.5, 0, 0.2, 3.2], [1.5, 0, 0.2, 3.2]].forEach(function (w) { put(G.ingot, boxM(w[2], PIT_H, w[3], M.brick), x + w[0], PIT_H / 2, PIT_Z + w[1]); });
+    var hole = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), hot(0.9, 0xff5a14)); hole.rotation.x = -Math.PI / 2; put(G.ingot, hole, x, 0.05, PIT_Z);
+    var lid = new THREE.Group(); put(G.ingot, lid, x, PIT_H, PIT_Z);
+    put(lid, boxM(3.3, 0.35, 3.3, M.rust), 0, 0.18, 0);
+    put(lid, boxM(3.0, 0.12, 0.3, M.dark), 0, 0.4, -0.9); put(lid, boxM(3.0, 0.12, 0.3, M.dark), 0, 0.4, 0.9);
+    pitLids.push(lid);
+    if (pi === 0) [[-0.7, -0.6], [0.7, -0.6], [0, 0.7]].forEach(function (o) { var ig = mesh(ingotGeo, HOT_INGOT); put(G.ingot, ig, x + o[0], -0.1, PIT_Z + o[1]); pitIngots.push(ig); });
+  });
+  var pitGlow = sprite('#ff8a3a', 4.2, 0.7); put(G.ingot, pitGlow, PITS[0], 2.2, PIT_Z);
+  // the tong crane (yellow gantry) and the ingot buggy
+  var PG_Z0 = -10.4, PG_Z1 = -1.0, PG_H = 6.8, BUG_Z = -3.4;
+  [PG_Z0, PG_Z1].forEach(function (z) { rails(G.ingot, V(34.0, 0, z), V(50.5, 0, z)); });
+  rails(G.ingot, V(34.0, 0, BUG_Z), V(62, 0, BUG_Z));
+  var pg = new THREE.Group(); G.ingot.add(pg);
+  [PG_Z0, PG_Z1].forEach(function (z) {
+    beam(pg, V(-1.1, 0.5, z), V(-0.25, PG_H, z), 0.3, M.yellow);
+    beam(pg, V(1.1, 0.5, z), V(0.25, PG_H, z), 0.3, M.yellow);
+    put(pg, boxM(2.8, 0.5, 0.6, M.yellow), 0, 0.42, z);
+  });
+  [-0.45, 0.45].forEach(function (dx) { put(pg, boxM(0.32, 0.6, PG_Z1 - PG_Z0 + 1.4, M.yellow), dx, PG_H + 0.3, (PG_Z0 + PG_Z1) / 2); });
+  var pgTrolley = boxM(1.5, 0.5, 1.3, M.dark); pg.add(pgTrolley);
+  var pgRope = mesh(UNIT_CYL, M.dark); pg.add(pgRope);
+  var tongs = new THREE.Group(); pg.add(tongs);
+  put(tongs, boxM(0.5, 0.35, 0.5, M.dark), 0, 0.2, 0);
+  var tongL = boxM(0.12, 1.1, 0.12, M.dark), tongR = boxM(0.12, 1.1, 0.12, M.dark); tongs.add(tongL); tongs.add(tongR);
+  var heldIngot = mesh(ingotGeo, HOT_INGOT); G.ingot.add(heldIngot);
+  var buggy = new THREE.Group(); G.ingot.add(buggy);
+  put(buggy, boxM(2.4, 0.4, 1.5, M.dark), 0, 0.55, 0);
+  [-0.8, 0.8].forEach(function (x) { [-0.62, 0.62].forEach(function (z) { var wh = cylM(0.26, 0.26, 0.12, M.steel, 12); wh.rotation.x = Math.PI / 2; put(buggy, wh, x, 0.28, z); }); });
+  var buggyIngot = mesh(ingotGeo, HOT_INGOT); put(buggy, buggyIngot, 0, 0.75 + 1.2, 0);
+
+  /* ======================================================================
+     by-products: slag, gas and dust (every route makes them)
+     ====================================================================== */
+  var SLAGTEX = tex(makeCanvas(128, 128, function (g, w, h) {   // molten slag: a dark crust with glowing cracks
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 120; i++) {
+      g.fillStyle = 'rgba(46,18,6,' + rr(0.45, 0.85) + ')';
+      g.beginPath(); g.ellipse(rr(0, w), rr(0, h), rr(4, 17), rr(3, 10), rr(0, 3), 0, 7); g.fill();
+    }
+  }));
+  function slagMat(i) { return new THREE.MeshStandardMaterial({ color: 0x1c0c05, emissive: 0xff6418, emissiveMap: SLAGTEX, emissiveIntensity: i, roughness: 0.85, metalness: 0 }); }
+  var SLAG_STREAM = new THREE.MeshBasicMaterial(); SLAG_STREAM.color.setRGB(2.4, 0.5, 0.08);
+  var SAND = std(0xcbc2ab, 0.95, 0), WATER = std(0x2b3b42, 0.18, 0.2), DUST = std(0x5b4a40, 0.95, 0);
+  // gas pipes: coloured bands slide along the pipe the way the gas goes (gas itself can't be seen)
+  var gasFlows = [];
+  function gasPipe(parent, a, b, r, base, band, group) {
+    var c = makeCanvas(16, 64, function (g, w, h) {
+      g.fillStyle = base; g.fillRect(0, 0, w, h);
+      var gr = g.createLinearGradient(0, 18, 0, 46); gr.addColorStop(0, base); gr.addColorStop(0.85, band); gr.addColorStop(1, band);
+      g.fillStyle = gr; g.fillRect(0, 18, w, 28);
+    });
+    var tx = tex(c, 1, Math.max(1, a.distanceTo(b) / 1.5));
+    var m = pipe(parent, a, b, r, new THREE.MeshStandardMaterial({ map: tx, roughness: 0.55, metalness: 0.15 }));
+    gasFlows.push({ t: tx, g: group || 'on' });
+    return m;
+  }
+
+  // a slag pot on its carrier (runs along z)
+  function makeSlagPot(parent) {
+    var g = new THREE.Group(); parent.add(g);
+    put(g, boxM(1.8, 0.34, 2.5, M.yellow), 0, 0.5, 0);
+    [-0.66, 0.66].forEach(function (x) { [-0.85, 0.85].forEach(function (z) { var wh = cylM(0.26, 0.26, 0.14, M.steel, 12); wh.rotation.z = Math.PI / 2; put(g, wh, x, 0.28, z); }); });
+    put(g, lathe([[0, 0], [0.62, 0], [0.7, 0.08], [1.0, 1.26], [1.08, 1.34], [1.08, 1.42], [0.96, 1.42], [0.9, 1.26], [0.6, 0.12], [0, 0.12]], M.iron, 30), 0, 0.67, 0);
+    var ring = mesh(new THREE.TorusGeometry(0.99, 0.06, 6, 30), M.dark); ring.rotation.x = Math.PI / 2; put(g, ring, 0, 1.67, 0);
+    var mat = slagMat(1.6);
+    var surf = new THREE.Mesh(new THREE.CircleGeometry(1.0, 28), mat); surf.rotation.x = -Math.PI / 2; g.add(surf);
+    var glow = sprite('#ff8a3a', 2.6, 0.6); g.add(glow);
+    return { g: g, surf: surf, mat: mat, glow: glow };
+  }
+  function setPot(p, fill, heat) {
+    var on = fill > 0.02, y = 0.79 + fill * 1.14, r = 0.6 + 0.3 * fill;
+    p.surf.visible = on; p.surf.position.y = y; p.surf.scale.set(r, r, 1);
+    p.mat.emissiveIntensity = 0.12 + 1.8 * heat;
+    p.glow.position.y = y + 0.5; setGlow(p.glow, on ? heat * 0.85 : 0);
+  }
+  // a little flare: flame cone and glow on top of a stack
+  function makeFlare(parent, x, y, z, size) {
+    var fm = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }); fm.color.setRGB(1.0, 0.45, 0.08);
+    var f = new THREE.Mesh(new THREE.ConeGeometry(0.34 * size, 1.6 * size, 14, 1, true), fm); put(parent, f, x, y + 0.8 * size, z);
+    var im = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }); im.color.setRGB(1.0, 0.86, 0.35);
+    var inner = new THREE.Mesh(new THREE.ConeGeometry(0.17 * size, 0.9 * size, 10, 1, true), im); put(parent, inner, x, y + 0.45 * size, z);
+    var g = sprite('#ffb060', 3.2 * size, 0.85); put(parent, g, x, y + 0.6 * size, z);
+    return { f: f, inner: inner, g: g, size: size };
+  }
+  function setFlare(fl, lv, k) {
+    fl.f.visible = fl.inner.visible = lv > 0.02; fl.f.material.opacity = 0.9 * Math.min(1, lv * 1.4); fl.inner.material.opacity = 0.95 * Math.min(1, lv * 1.4);
+    var s = 0.6 + 0.4 * lv;
+    fl.f.scale.set(s * (0.85 + 0.3 * flick(simTime * 1.3, k)), s * (0.8 + 0.4 * flick(simTime * 1.7, k + 1)), s * (0.85 + 0.3 * flick(simTime * 1.1, k + 2)));
+    fl.inner.scale.copy(fl.f.scale);
+    setGlow(fl.g, lv * (0.75 + 0.25 * flick(simTime * 1.5, k)));
+  }
+  function stackBands(parent, x, z, top, r) {
+    [1.5, 5.5].forEach(function (d) { put(parent, cylM(r + 0.02, r + 0.02, 1.4, std(0xc8392b, 0.6, 0.1), 20), x, top - d, z); });
+  }
+
+  // ---- blast furnace slag: skimmed off the iron in the cast house, quenched with water jets to glassy sand ----
+  put(G.bf, boxM(3.7, 0.3, 0.6, M.brick), -24.2, 3.3, 1.4);                        // slag runner
+  var bfSlagRun = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 0.34), slagMat(1.9)); bfSlagRun.rotation.x = -Math.PI / 2; put(G.bf, bfSlagRun, -24.2, 3.47, 1.4);
+  var bfSlagStream = makeStream(G.bf, 0.26, SLAG_STREAM, '#ff7a2a');
+  put(G.bf, boxM(1.8, 1.7, 2.0, M.concrete), -27.2, 0.85, 1.4);                     // granulation tank
+  var gWater = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.7), WATER); gWater.rotation.x = -Math.PI / 2; put(G.bf, gWater, -27.2, 1.72, 1.4);
+  pipe(G.bf, V(-26.2, 2.1, 0.5), V(-26.2, 2.1, 2.3), 0.12, M.steel);                // the water jets' header
+  pipe(G.bf, V(-26.2, 2.1, 0.5), V(-26.2, 0, 0.5), 0.12, M.steel);
+  var granGlow = sprite('#ff9a50', 1.8, 0.7); put(G.bf, granGlow, -26.8, 2.0, 1.4);
+  var granSteam = smoke(G.bf, V(-27.2, 2.0, 1.4), { n: 16, life: 4.6, rise: 12, spread: 1.4, size: 4.4, opacity: 0.95, windX: 0.5, color: '#c9d1d8', map: PUFF });
+  conveyor(G.bf, V(-27.6, 0.9, 2.5), V(-27.6, 2.0, 3.1), 0.5, SAND, { speed: 0.6 });
+  pile(G.bf, -27.4, 3.6, 0.95, 1.2, SAND, 1.1);
+
+  // ---- blast furnace gas: dust catcher → wet scrubber → clean gas main (stoves, power plant, gas holder); a bleeder flare ----
+  gasPipe(G.bf, V(-27.2, 11.7, -9.4), V(-27.2, 12.7, -9.4), 0.45, '#d9dcde', '#3f7fe0');
+  gasPipe(G.bf, V(-27.2, 12.7, -9.4), V(-31.6, 10.2, -11.8), 0.45, '#d9dcde', '#3f7fe0');
+  put(G.bf, cylM(1.05, 1.05, 7.0, M.light, 24), -31.6, 5.6, -11.8);              // venturi scrubber and separator
+  put(G.bf, mesh(new THREE.ConeGeometry(1.05, 1.1, 24), M.light), -31.6, 9.65, -11.8);
+  put(G.bf, mesh(new THREE.ConeGeometry(1.05, 1.2, 24), M.light), -31.6, 1.5, -11.8).rotation.x = Math.PI;
+  for (var sl2 = 0; sl2 < 4; sl2++) { var sa2 = sl2 * Math.PI / 2 + 0.78; beam(G.bf, V(-31.6 + Math.cos(sa2) * 1.25, 0, -11.8 + Math.sin(sa2) * 1.25), V(-31.6 + Math.cos(sa2) * 1.0, 2.6, -11.8 + Math.sin(sa2) * 1.0), 0.16, M.dark); }
+  gasPipe(G.bf, V(-31.6, 3.2, -11.8), V(-31.6, 3.2, -13.4), 0.34, '#d9dcde', '#3f7fe0');
+  pipe(G.bf, V(-34.2, 3.2, -13.4), V(-31.6, 3.2, -13.4), 0.34, M.light);
+  gasPipe(G.bf, V(-31.6, 3.2, -13.4), V(-3.0, 3.2, -13.4), 0.34, '#d9dcde', '#3f7fe0');          // clean gas main
+  [-18.6, -16.2, -13.8].forEach(function (x) { gasPipe(G.bf, V(x, 3.2, -13.4), V(x, 3.2, -12.0), 0.2, '#d9dcde', '#3f7fe0'); });
+  [-28, -22, -16, -10, -5].forEach(function (x) { beam(G.bf, V(x, 0, -13.4), V(x, 2.9, -13.4), 0.14, M.dark); });
+  gasPipe(G.bf, V(-3.0, 3.2, -13.4), V(-3.0, 3.2, -14.6), 0.34, '#d9dcde', '#3f7fe0');
+  put(G.bf, cylM(3.6, 3.6, 12.0, M.grey, 40), -3.0, 6.0, -18.2);                 // gas holder
+  put(G.bf, mesh(new THREE.SphereGeometry(3.6, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.grey), -3.0, 12.0, -18.2).scale.y = 0.25;
+  [3.0, 6.0, 9.0].forEach(function (y) { var b = mesh(new THREE.TorusGeometry(3.63, 0.06, 6, 48), M.dark); b.rotation.x = Math.PI / 2; put(G.bf, b, -3.0, y, -18.2); });
+  put(G.bf, cylM(0.32, 0.4, 18, M.light, 14), -34.2, 9.0, -13.4);               // bleeder flare stack
+  stackBands(G.bf, -34.2, -13.4, 18, 0.33);
+  var bfFlare = makeFlare(G.bf, -34.2, 18.0, -13.4, 1.5);
+  var bfFlareSmoke = smoke(G.bf, V(-34.2, 19.8, -13.4), { n: 6, life: 6, rise: 6, spread: 1.2, size: 2.8, opacity: 0.4, windX: 1.0, color: '#8f8780' });
+  // dust from the dust catcher goes back to the sinter plant
+  pipe(G.bf, V(-27.2, 5.4, -9.4), V(-27.2, 1.9, -9.4), 0.18, M.dark);
+  var bfDustBin = new THREE.Group(); put(G.bf, bfDustBin, -27.2, 0, -9.4);
+  put(bfDustBin, boxM(1.5, 0.95, 1.15, M.yellow), 0, 0.62, 0);
+  put(bfDustBin, boxM(1.3, 0.2, 0.95, DUST), 0, 1.15, 0);
+  var bfDust = smoke(G.bf, V(-27.2, 1.4, -9.4), { n: 8, life: 2.2, rise: 2.8, spread: 1.4, size: 2.6, opacity: 0.9, windX: 0.4, color: '#6b5444', map: PUFF });
+  // the hot blast stoves burn cleaned blast furnace gas; their flue gas leaves by this chimney
+  pipe(G.bf, V(-12.7, 1.0, -11.2), V(-11.0, 1.0, -11.5), 0.38, M.grey);
+  put(G.bf, cylM(0.5, 0.66, 16, M.light, 20), -11.0, 8.0, -11.5);
+  stackBands(G.bf, -11.0, -11.5, 16, 0.51);
+  var stoveSmoke = smoke(G.bf, V(-11.0, 16.4, -11.5), { n: 6, life: 7, rise: 7, spread: 1.3, size: 3.0, opacity: 0.38, windX: 1.1, color: '#bfc5ca' });
+
+  // ---- converter gas: up the hood into its own stack; flared at the start and end of the blow, recovered in between ----
+  put(bof, cylM(0.6, 0.72, 9.0, M.light, 20), BOF_X, 17.5, -8.0);                // stack, y 13 to 22
+  stackBands(bof, BOF_X, -8.0, 22.0, 0.61);
+  pipe(bof, V(BOF_X, 13.6, -8.0), V(BOF_X, 13.6, -8.9), 0.7, M.teal);
+  gasPipe(bof, V(BOF_X, 13.2, -8.6), V(BOF_X, 13.2, -13.0), 0.42, '#d9dcde', '#3f7fe0', 'bofrec');   // recovery line to the gas main and holder
+  gasPipe(bof, V(BOF_X, 13.2, -13.0), V(BOF_X, 3.4, -13.0), 0.42, '#d9dcde', '#3f7fe0', 'bofrec');
+  var bofFlare = makeFlare(bof, BOF_X, 22.0, -8.0, 1.8);
+  // converter slag: the vessel turns further and tips its slag into a slag pot, which then goes to the slag yard
+  rails(G.bf, V(-10.6, 0, -6.9), V(-10.6, 0, 0.9));
+  var bofPot = makeSlagPot(G.bf);
+  var bofSlagStream = makeStream(G.bf, 0.32, SLAG_STREAM, '#ff7a2a');
+
+  // ---- EAF slag: foamy slag overflows the slag door, runs down a chute into the slag pit, then is cooled with water ----
+  var chuteA = V(EAF_X, 3.92, 2.4), chuteB = V(EAF_X, 3.1, 3.9);
+  beam(G.eaf, chuteA, chuteB, 0.72, M.brick);
+  var chuteSlag = mesh(UNIT_BOX, slagMat(2.0), true); between(chuteSlag, V(EAF_X, 4.2, 2.4), V(EAF_X, 3.38, 3.9)); chuteSlag.scale.x = 0.46; chuteSlag.scale.z = 0.05; G.eaf.add(chuteSlag);
+  var eafSlagStream = makeStream(G.eaf, 0.28, SLAG_STREAM, '#ff7a2a');
+  [[-1.9, 0, 0.3, 2.6], [1.9, 0, 0.3, 2.6], [0, 1.25, 4.1, 0.3]].forEach(function (w) { put(G.eaf, boxM(w[2], 0.7, w[3], M.concrete), EAF_X + w[0], 0.35, 4.45 + w[1]); });
+  var mound = mesh(new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2), slagMat(1.5)); put(G.eaf, mound, EAF_X, 0, 4.4);
+  var cold = mesh(new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), std(0x4c4640, 0.9, 0.2)); cold.scale.set(0.9, 0.45, 0.7); put(G.eaf, cold, EAF_X - 1.1, 0, 4.7);
+  var moundGlow = sprite('#ff8a3a', 3.0, 0.7); G.eaf.add(moundGlow);
+  var pitSteam = smoke(G.eaf, V(EAF_X, 0.9, 4.4), { n: 14, life: 3.8, rise: 9, spread: 1.4, size: 3.8, opacity: 0.95, windX: 0.6, color: '#c9d1d8', map: PUFF });
+
+  // ---- EAF fume: a fixed duct takes the off-gas (a gap lets air in to burn the CO) to a baghouse; dust drops into a bin ----
+  gasPipe(G.eaf, V(EAF_X - 1.0, 9.7, -1.7), V(EAF_X - 1.0, 12.6, -4.2), 0.5, '#2b7d90', '#9a5426', 'eaf');
+  gasPipe(G.eaf, V(EAF_X - 1.0, 12.6, -4.2), V(EAF_X - 1.0, 12.6, -11.6), 0.5, '#2b7d90', '#9a5426', 'eaf');
+  gasPipe(G.eaf, V(EAF_X - 1.0, 12.6, -11.6), V(EAF_X - 1.0, 7.6, -11.6), 0.5, '#2b7d90', '#9a5426', 'eaf');
+  var BH = V(EAF_X - 1.0, 0, -12.4);
+  put(G.eaf, boxM(4.6, 4.6, 3.2, M.clad), BH.x, 5.3, BH.z);                       // baghouse
+  put(G.eaf, boxM(4.8, 0.25, 3.4, M.grey), BH.x, 7.7, BH.z);
+  [-1.5, 0, 1.5].forEach(function (dx) { var hp = mesh(new THREE.ConeGeometry(1.05, 1.4, 4), M.grey); hp.rotation.set(Math.PI, Math.PI / 4, 0); put(G.eaf, hp, BH.x + dx, 2.3, BH.z); });
+  [[-2.1, -1.4], [2.1, -1.4], [-2.1, 1.4], [2.1, 1.4]].forEach(function (c) { beam(G.eaf, V(BH.x + c[0], 0, BH.z + c[1]), V(BH.x + c[0], 3.0, BH.z + c[1]), 0.22, M.dark); });
+  var eafDustBin = new THREE.Group(); put(G.eaf, eafDustBin, BH.x, 0, BH.z);
+  put(eafDustBin, boxM(1.4, 0.9, 1.1, M.yellow), 0, 0.6, 0);
+  put(eafDustBin, boxM(1.2, 0.2, 0.9, DUST), 0, 1.1, 0);
+  var eafDust = smoke(G.eaf, V(BH.x, 1.3, BH.z), { n: 8, life: 2.2, rise: 2.6, spread: 1.3, size: 2.5, opacity: 0.9, windX: 0.4, color: '#5e4c40', map: PUFF });
+  pipe(G.eaf, V(BH.x + 2.3, 5.0, BH.z), V(BH.x + 3.6, 5.0, BH.z), 0.45, M.grey);
+  put(G.eaf, boxM(1.1, 1.3, 1.3, M.blue), BH.x + 3.0, 0.65, BH.z);               // fan
+  put(G.eaf, cylM(0.55, 0.7, 15, M.light, 20), BH.x + 3.6, 7.5, BH.z);            // stack: clean gas only
+  stackBands(G.eaf, BH.x + 3.6, BH.z, 15, 0.56);
+  var eafStackSmoke = smoke(G.eaf, V(BH.x + 3.6, 15.4, BH.z), { n: 6, life: 6, rise: 6, spread: 1.2, size: 2.6, opacity: 0.3, windX: 1.0, color: '#bfc5ca' });
+
+  // ladle furnace: a little fume while the arcs are on
+  var lfFume = smoke(G.both, V(LF_X, 4.9, LF_Z), { n: 5, life: 3.2, rise: 3.2, spread: 0.7, size: 1.6, opacity: 0.3, windX: 0.5, color: '#d6cec6' });
+
+  var byV = V(0, 0, 0), byW = V(0, 0, 0);
+  function ramp(t, a, b, up, down) { return t < a || t > b ? 0 : Math.min(1, (t - a) / up, (b - t) / down); }
+  function updateByproducts(time, t, bfRoute, lfOn) {
+    lfFume.level = lfOn ? 1 : 0;
+    var recOn = t >= 24.0 && t < 26.6;
+    for (var gi = 0; gi < gasFlows.length; gi++) {
+      var gf = gasFlows[gi];
+      if (gf.g === 'bofrec' && !recOn) continue;
+      gf.t.offset.y = -frac(time * 0.9);
+    }
+    if (bfRoute) {
+      // blast furnace slag runs while the furnace is tapped
+      var slagOn = t >= 0.8 && t < 6.2;
+      bfSlagRun.visible = t >= 0.6 && t < 6.8;
+      bfSlagRun.material.emissiveIntensity = slagOn ? 1.6 + 0.4 * flick(time, 31) : 0.6;
+      setStream(bfSlagStream, byV.set(-26.05, 3.42, 1.4), byW.set(-26.75, 1.8, 1.4), slagOn);
+      setGlow(granGlow, slagOn ? 0.7 + 0.3 * flick(time, 32) : 0);
+      granSteam.level = 0.12 + 0.88 * ramp(t, 0.8, 8.0, 0.6, 2.0);
+      // dust catcher emptied now and then
+      bfDust.level = ramp(t, 20, 23.5, 0.3, 1.0);
+      setFlare(bfFlare, 0.7, 33);
+      bfFlareSmoke.level = 1; stoveSmoke.level = 1;
+      // converter gas: flared at the start and the end of the blow, recovered in the middle
+      var fl = Math.max(ramp(t, 22.6, 24.0, 0.3, 0.5), ramp(t, 26.6, 28.4, 0.4, 0.4));
+      setFlare(bofFlare, fl, 34);
+      bofFume.level = 0.15 + 0.6 * fl;
+      // converter slag pot: arrives after the ladle car has gone, is filled, then taken away
+      var pz = track1([[0, 0], [1.2, 0], [3.8, -5.6], [34.5, -5.6], [36.6, 0]], t);
+      bofPot.g.position.set(-10.6, 0, pz);
+      var pouring = t >= 37.4 && t < 38.9;
+      var fill = t >= 37.4 ? Math.min(0.85, (t - 37.4) / 1.5 * 0.85) : t < 22 ? 0.85 : 0;
+      var heat = t >= 37.4 ? 1 : t < 22 ? Math.max(0.12, 1 - t / 18) : 0;
+      setPot(bofPot, fill, heat);
+      vessel.updateMatrixWorld(true);
+      byV.set(0, 2.95, 0); vessel.localToWorld(byV);
+      setStream(bofSlagStream, byV, byW.set(-10.6, 0.79 + fill * 1.14, pz), pouring);
+      if (t >= 36.8 && t < 39.4) setGlow(bofMouthGlow, 0.55);
+    } else {
+      // arc furnace slag: runs over the door while the arcs are on, cools in the pit, is dug out before the next heat
+      var sOn = t >= 16 && t < 26.6;
+      chuteSlag.visible = t >= 15.6 && t < 27.4;
+      chuteSlag.material.emissiveIntensity = sOn ? 1.7 + 0.4 * flick(time, 35) : 0.5;
+      var amt = t >= 16 && t < 26.6 ? 0.3 + 0.7 * (t - 16) / 10.6 : t >= 26.6 ? 1 : lerp(1, 0.3, ss(t / 12));
+      var hh = t >= 16 && t < 26.6 ? 1 : t >= 26.6 ? Math.max(0.2, 1 - (t - 26.6) / 11) : Math.max(0.05, 0.2 - t / 60);
+      mound.scale.set(1.3 * amt, 0.75 * amt, 1.0 * amt);
+      mound.material.emissiveIntensity = 0.1 + 1.7 * hh;
+      moundGlow.position.set(EAF_X, 0.6 + 0.5 * amt, 4.4); setGlow(moundGlow, hh > 0.3 ? hh * 0.8 : 0);
+      setStream(eafSlagStream, byV.set(EAF_X, 3.05, 3.98), byW.set(EAF_X, 0.75 * amt, 4.3), sOn);
+      pitSteam.level = ramp(t, 27.0, 38.5, 1.0, 2.0);
+      eafDust.level = ramp(t, 30, 33.5, 0.3, 1.0);
+      eafStackSmoke.level = 1;
+    }
+  }
+
+  // lights from the hot things
+  var lightFurnace = new THREE.PointLight(0xff8a3a, 0, 24, 2); world.add(lightFurnace);
+  var lightLF = new THREE.PointLight(0xbfd6ff, 0, 12, 2); world.add(lightLF);
+  var lightCast = new THREE.PointLight(0xff8040, 1.6, 20, 2); world.add(lightCast);
+  var lightCut = new THREE.PointLight(0xffb060, 0, 9, 2); world.add(lightCut);
+
+  /* ======================================================================
+     what happens when (one heat every CYCLE seconds)
+     ====================================================================== */
+  var LIFT_Y = 11.6;                      // ladles travel at this height
+  // the ladle car: under the converter's taphole (0), at the ladle furnace (1), where the crane picks the ladle up (1.5)
+  function carAt(t, out) { var p = track1([[0, 1], [5.6, 1], [6.8, 1.5], [8.2, 1.5], [11.2, 0], [33.5, 0], [36.5, 1]], t); return out.set(lerp(TAP_X, LF_X, p), 0.63, lerp(0, LF_Z, p)); }
+  function turretAngle(n, t) { return Math.PI * (n + seg(t, 14, 18)); }
+  function armPos(k, ang, out) { var a = ang + k * Math.PI; return out.set(TUR.x + Math.cos(a) * ARM, ARM_Y, TUR.z - Math.sin(a) * ARM); }
+  // where steel ladle j is at time t of cycle n; returns {hooked, casting, fill}
+  var LS = { hooked: false, casting: false, teeming: false, fill: 0 };
+  function ladleState(j, n, t, out) {
+    LS.hooked = false; LS.casting = false; LS.teeming = false;
+    if (cast === 'ingot') {
+      if (j === 1) { LS.hide = true; return out.set(0, -50, 0); }
+      LS.hide = false;
+      var keys = [[6, PICK_X, 0.63, PICK_Z], [7, PICK_X, 0.63, PICK_Z], [8, PICK_X, LIFT_Y, PICK_Z], [10.8, TEEM_X, LIFT_Y, INGOT_Z], [12, TEEM_X, 5.0, INGOT_Z],
+                  [22, TEEM_X, 5.0, INGOT_Z], [23, TEEM_X, LIFT_Y, INGOT_Z], [25.4, TAP_X, LIFT_Y, 0], [26.4, TAP_X, 0.63, 0]];
+      if (t < 7) { carAt(t, out); LS.fill = 0.95; }
+      else if (t < 26.4) { track(keys, t, out); LS.hooked = t < 26.4; LS.teeming = t >= 12 && t < 22; LS.fill = t < 12 ? 0.95 : t < 22 ? lerp(0.95, 0.06, (t - 12) / 10) : 0.06; }
+      else { carAt(t, out); LS.fill = t < 30 ? 0.06 : t < 33 ? lerp(0.06, 0.95, (t - 30) / 3) : 0.95; }
+      return out;
+    }
+    LS.hide = false;
+    var phaseA = (n % 2) === j;
+    if (phaseA) {
+      if (t < 18.8) { armPos(j, turretAngle(n, t), out); LS.casting = t < 14; LS.fill = t < 14 ? lerp(0.42, 0.04, t / 14) : 0.04; }
+      else if (t < 26) {
+        track([[18.8, LOAD.x, ARM_Y, LOAD.z], [19.8, LOAD.x, LIFT_Y, LOAD.z], [24.4, TAP_X, LIFT_Y, 0], [25.6, TAP_X, 0.63, 0]], t, out);
+        LS.hooked = true; LS.fill = 0.04;
+      } else { carAt(t, out); LS.fill = t < 30 ? 0.04 : t < 33 ? lerp(0.04, 0.96, (t - 30) / 3) : 0.96; }
+    } else {
+      if (t < 7) { carAt(t, out); LS.fill = 0.96; }
+      else if (t < 13.9) {
+        track([[7, PICK_X, 0.63, PICK_Z], [8, PICK_X, LIFT_Y, PICK_Z], [12.4, LOAD.x, LIFT_Y, LOAD.z], [13.4, LOAD.x, ARM_Y, LOAD.z]], t, out);
+        LS.hooked = true; LS.fill = 0.96;
+      } else { armPos(j, turretAngle(n, t), out); LS.casting = t >= 18; LS.fill = t < 18 ? 0.96 : lerp(0.96, 0.42, (t - 18) / 22); }
+    }
+    return out;
+  }
+  // the ladle crane: where it is when it isn't carrying a ladle
+  function craneIdle(t, out) {
+    var HOOK = 0.63 + 1.75, HI = 6.5;
+    if (t < 7) return out.set(PICK_X, HOOK, PICK_Z);
+    if (cast === 'ingot') return track([[26.4, TAP_X, HOOK, 0], [27.4, TAP_X, HI, 0], [29, PICK_X, HI, PICK_Z], [39, PICK_X, HI, PICK_Z], [40, PICK_X, HOOK, PICK_Z]], t, out);
+    if (t >= 13.9 && t < 18.8) return track([[13.9, LOAD.x, ARM_Y + 1.75 * 1.0, LOAD.z], [14.4, LOAD.x, 13.0, LOAD.z], [18.3, LOAD.x, 13.0, LOAD.z], [18.8, LOAD.x, ARM_Y + 1.75, LOAD.z]], t, out);
+    return track([[25.6, TAP_X, HOOK, 0], [26.6, TAP_X, HI, 0], [28, PICK_X, HI, PICK_Z], [39, PICK_X, HI, PICK_Z], [40, PICK_X, HOOK, PICK_Z]], t, out);
+  }
+
+  var ladlePos = [V(0, 0, 0), V(0, 0, 0)], hmPos = V(0, 0, 0), aV = V(0, 0, 0), bV = V(0, 0, 0);
+  function placeSlab(i, x0, x1) {
+    x1 = Math.min(x1, 62);
+    if (i >= slabs.length || x1 <= x0 + 0.05) return i;
+    var piece = slabs[i];
+    piece.visible = true;
+    piece.position.set((x0 + x1) / 2, RUN_Y, 0); piece.scale.x = x1 - x0;
+    var cool = clamp01(((x0 + x1) / 2 - ARC_END) / 34);
+    piece.material.emissive.setRGB(lerp(0.85, 0.3, cool), lerp(0.27, 0.04, cool), lerp(0.06, 0.01, cool));
+    piece.material.emissiveIntensity = lerp(1.6, 0.9, cool);
+    return i + 1;
+  }
+  function update(time) {
+    var n = Math.floor(time / CYCLE), t = time - n * CYCLE;
+    var bfRoute = route === 'bof', cc = cast === 'cc';
+
+    conveyors.forEach(function (c) { updateConveyor(c, time); });
+    skips.forEach(function (s, i) {
+      var ph = frac(time / 10 + i * 0.5), up = ph < 0.4 ? ss(ph / 0.4) : ph < 0.5 ? 1 : ph < 0.9 ? 1 - ss((ph - 0.5) / 0.4) : 0;
+      s.position.copy(SKIP_A).lerp(SKIP_B, 0.04 + up * 0.92); s.position.z += s.userData.z; s.position.y += 0.4;
+      s.rotation.set(0, 0, Math.atan2(SKIP_B.y - SKIP_A.y, SKIP_B.x - SKIP_A.x) + (ph >= 0.4 && ph < 0.5 ? Math.sin((ph - 0.4) / 0.1 * Math.PI) * 0.9 : 0));
+    });
+    flywheels.forEach(function (w) { w.rotation.z = -time * 3.2; });
+    screenDeck.position.y = 1.55 + Math.sin(time * 38) * 0.025;
+    pan.rotation.y = -time * 1.1;
+    for (var i = 0; i < 44; i++) {
+      var p = pelletInfo[i], a = 0.35 + frac(p.s + time * 0.22) * 2.4;
+      tmpV.set(Math.cos(a) * p.r, p.y, Math.sin(a) * p.r);
+      tmpQ.setFromAxisAngle(ZAX, time * 4 + i);
+      tmpM.compose(tmpV, tmpQ, ONE); pellets.setMatrixAt(i, tmpM);
+    }
+    pellets.instanceMatrix.needsUpdate = true;
+
+    if (bfRoute) {
+      // sinter strand
+      RAWMIX.offset.x = -frac(time * 0.05);
+      for (var s = 0; s < 16; s++) {
+        var sx = SX0 + frac(s / 16 + time * 0.4 / SL) * SL;
+        tmpM.compose(tmpV.set(sx, SY, SZ + 0.97), tmpQ.identity(), tmpV2.set(0.05, 0.37, 0.02)); seams.setMatrixAt(s, tmpM);
+      }
+      seams.instanceMatrix.needsUpdate = true;
+      for (var c = 0; c < 6; c++) {
+        var f = frac(time / 1.6 + c / 6);
+        tmpM.compose(tmpV.set(SX1 + 0.3 + f * 0.5, SY - f * f * 1.6, SZ + (c % 3 - 1) * 0.4), tmpQ.setFromAxisAngle(XAX, f * 4 + c), tmpV2.set(1.6, 1.6, 1.6));
+        chunks.setMatrixAt(c, tmpM);
+      }
+      chunks.instanceMatrix.needsUpdate = true;
+      setGlow(hoodGlow, 0.75 + 0.25 * flick(time, 1));
+      tuyereGlows.forEach(function (g, k) { setGlow(g, 0.6 + 0.4 * flick(time, k)); });
+      // tapping the blast furnace into the torpedo car
+      var tapping = t < 6;
+      runner.visible = t < 6.6; setGlow(runnerGlow, tapping ? 0.8 + 0.2 * flick(time, 3) : 0);
+      setStream(tapStream, aV.set(-22, 3.35, 5.9), bV.set(-22, 2.75, 6.9), tapping);
+      // torpedo: to the pit, pours into the hot metal ladle, comes back
+      var tx = track1([[6, -22], [10, -17.0], [30, -17.0], [34, -22]], t);
+      torpedo.position.set(tx, 0, 6.9);
+      var tilt = track1([[10, 0], [10.8, 1.95], [13.8, 1.95], [14.6, 0]], t);
+      torBody.rotation.x = -tilt;
+      torMouth.visible = t < 13.8 || t > 39.9;
+      var torPouring = t >= 10.8 && t < 13.8;
+      torBody.updateMatrixWorld(true);
+      aV.set(0, 1.25, 0); torBody.localToWorld(aV);
+      // hot metal ladle: filled in the pit, lifted and poured into the tilted converter
+      track([[14.8, -17.0, -1.55, 4.4], [16.4, -17.0, 8.8, 4.4], [17.4, -17.0, 8.8, 0], [20.6, -17.0, 8.8, 0], [21.6, -17.0, 8.8, 4.4], [23.0, -17.0, -1.55, 4.4]], t, hmPos);
+      hml.g.position.copy(hmPos);
+      var hmTilt = track1([[17.4, 0], [18.0, 1.25], [20.0, 1.25], [20.6, 0]], t);
+      hml.g.rotation.z = -hmTilt;
+      setFill(hml, t < 10.8 ? 0.05 : t < 13.8 ? lerp(0.05, 0.85, (t - 10.8) / 3) : t < 18 ? 0.85 : t < 20 ? lerp(0.85, 0.05, (t - 18) / 2) : 0.05);
+      setStream(torStream, aV, bV.set(aV.x, hmPos.y + (0.3 + 1.82 * hml.fill) * 0.9, 5.0), torPouring);
+      setCrane(chargeCrane, hmPos.x, hmPos.z, Math.max(hmPos.y, -1.55) + 1.75 * 0.9, 1.32 * 0.9 + 0.12);
+      // the converter: charge, blow, tap
+      var vt = track1([[15.6, 0], [17.0, 0.95], [20.6, 0.95], [21.8, 0], [28.8, 0], [30.0, -1.62], [36.6, -1.62], [37.3, -2.3], [38.9, -2.3], [40, 0]], t);
+      vessel.rotation.z = vt;
+      var hmPouring = t >= 18 && t < 20;
+      hml.g.updateMatrixWorld(true);
+      aV.set(1.45 * 0.9, 2.3 * 0.9, 0); hml.g.localToWorld(aV);
+      vessel.updateMatrixWorld(true);
+      bV.set(0, 2.7, 0); vessel.localToWorld(bV);
+      setStream(hmlPour, aV, bV, hmPouring);
+      var lanceTip = track1([[21.6, 12.2], [22.6, 7.8], [28.0, 7.8], [28.8, 12.2]], t);
+      between(lance, V(BOF_X, lanceTip, 0), V(BOF_X, lanceTip + 7, 0)); lance.scale.x = lance.scale.z = 0.12;
+      lanceTop.position.set(BOF_X, lanceTip + 7.3, 0);
+      var blowing = t >= 22.6 && t < 28;
+      var blowLv = blowing ? Math.min(1, (t - 22.6) / 0.6, (28 - t) / 0.4) : 0;
+      flame.visible = blowLv > 0.01;
+      flame.position.set(BOF_X, 8.5 + 1.4, 0); flame.scale.set(0.8 + 0.4 * flick(time, 5), 0.85 + 0.35 * flick(time, 7), 0.8 + 0.4 * flick(time, 9));
+      flame.material.opacity = 0.55 * blowLv;
+      flameGlow.position.set(BOF_X, 9.2, 0.4); setGlow(flameGlow, blowLv * (0.7 + 0.3 * flick(time, 2)));
+      bofSparks.level = blowLv;
+      bofBath.visible = t >= 18 && t < 33;
+      setGlow(bofMouthGlow, t >= 18 && t < 33 ? 0.35 + 0.65 * blowLv : 0);
+      bofFume.level = 0.3 + blowLv;
+      sinterSmoke.level = 1; bfSteam.level = 1;
+      // tapping the converter into the steel ladle
+      taphole.updateMatrixWorld(true);
+      aV.set(0, 0.35, 0); taphole.localToWorld(aV);
+      setStream(bofTapStream, aV, bV.set(TAP_X, 0.63 + (0.3 + 1.82 * Math.min(0.96, (t - 30) / 3 * 0.96)), 0), t >= 30.2 && t < 33);
+      lightFurnace.position.set(blowing ? BOF_X : -22, blowing ? 9.5 : 4.5, blowing ? 2 : 6);
+      lightFurnace.intensity = blowing ? 3.2 * blowLv * (0.7 + 0.3 * flick(time, 4)) : tapping ? 1.6 : (t >= 30 && t < 33 ? 1.2 : 0);
+      if (t >= 30 && t < 33) lightFurnace.position.set(TAP_X, 3.5, 1.5);
+    } else {
+      // EAF route
+      rolls.forEach(function (r, k) { r.rotation.z = (k ? 1 : -1) * time * 1.4; });
+      setGlow(nipGlow, 0.7 + 0.3 * flick(time, 6));
+      gasRing.material.emissiveIntensity = 0.7 + 0.3 * flick(time * 0.3, 1);
+      // scrap bucket: up, over the open furnace, drop, back; refilled later
+      var bp = track(hmKeysEAF, t, hmPos);
+      bucket.position.copy(bp);
+      setCrane(chargeCrane, bp.x, bp.z, bp.y + 1.3, 1.42);
+      var open = track1([[3.4, 0], [3.9, 1.1], [6.0, 1.1], [6.6, 0]], t);
+      shells.forEach(function (h) { h.rotation.x = h.userData.k * open; });
+      var refill = t < 3.6 ? 1 : t < 12 ? 0 : t < 20 ? ss((t - 12) / 8) : 1;
+      for (var q = 0; q < scrapN; q++) {
+        var si2 = scrapInfo[q], drop = t >= 3.6 + si2.delay && t < 12 ? t - 3.6 - si2.delay : 0;
+        var y = si2.y - 0.5 * 14 * drop * drop;
+        var vis = (t < 3.6 || t >= 12) ? refill : (y > -3.2 ? 1 : 0);
+        tmpM.compose(tmpV.set(si2.x, y, si2.z), si2.q, tmpV2.copy(si2.s).multiplyScalar(vis || 0.0001));
+        scrapIn.setMatrixAt(q, tmpM);
+      }
+      scrapIn.instanceMatrix.needsUpdate = true;
+      // roof swings open for charging, electrodes go down to melt, furnace tilts to tap
+      var swing = track1([[0, 0], [1.4, 1.25], [7.0, 1.25], [8.4, 0]], t);
+      var lift = track1([[0, 0], [0.6, 0.45], [7.8, 0.45], [8.4, 0]], t);
+      gantry.rotation.y = swing; roof.position.y = 2.8 + lift;
+      var elY = track1([[0, 0.8], [8.4, 0.8], [9.6, -1.4], [26.6, -1.4], [28.0, 0.8]], t);
+      electrodes.position.y = elY + lift;
+      var arcing = t >= 9.6 && t < 26.6;
+      var arcLv = arcing ? Math.min(1, (t - 9.6) / 0.5, (26.6 - t) / 0.4) : 0;
+      holeGlows.forEach(function (g, k) { setGlow(g, arcLv * (0.5 + 0.5 * flick(time * 2.2, k))); });
+      slagDoor.material.emissiveIntensity = 0.25 + 2.6 * arcLv * (0.6 + 0.4 * flick(time * 1.6, 8));
+      eafSparks.level = arcLv * 0.9;
+      eafFume.level = 0.15 + arcLv;
+      var et = track1([[28.4, 0], [29.8, -0.2], [33.0, -0.2], [34.4, 0]], t);
+      eafTilt.rotation.z = et;
+      eafTilt.updateMatrixWorld(true);
+      aV.set(2.3, -0.1, 0); eafTilt.localToWorld(aV);
+      setStream(bofTapStream, aV, bV.set(TAP_X, 0.63 + (0.3 + 1.82 * Math.min(0.96, (t - 30) / 3 * 0.96)), 0), t >= 30.2 && t < 33);
+      // HBI falling into the roof while melting
+      for (var d = 0; d < 4; d++) {
+        var fd = frac(time / 0.9 + d / 4);
+        tmpM.compose(tmpV.set(-14.25, 7.85 - fd * fd * 1.3, 1.35), tmpQ.setFromAxisAngle(XAX, fd * 3 + d), arcing ? ONE : tmpV2.set(0.0001, 0.0001, 0.0001));
+        dropLumps.setMatrixAt(d, tmpM);
+      }
+      dropLumps.instanceMatrix.needsUpdate = true;
+      lightFurnace.position.set(EAF_X, EAF_Y + 3.6, 2.4);
+      lightFurnace.color.set(arcing ? 0xcfe0ff : 0xff8a3a);
+      lightFurnace.intensity = arcing ? 2.4 * arcLv * (0.55 + 0.45 * flick(time * 2.4, 4)) : (t >= 30 && t < 33 ? 1.2 : 0);
+      if (t >= 30 && t < 33) lightFurnace.position.set(TAP_X, 3.2, 1.5);
+      driSteam.level = 1;
+    }
+    if (bfRoute) lightFurnace.color.set(0xff8a3a);
+
+    // ladle car, ladle furnace
+    carAt(t, car.position).setY(0);
+    var lfOn = (t >= 37.2 || t < 5.2);
+    var lfDown = track1([[0, 0], [4.9, 0], [5.5, 1], [36.6, 1], [37.2, 0]], t);
+    lfHead.position.y = 3.25 + lfDown * 1.3;
+    var lfLv = lfOn ? 1 : 0;
+    setGlow(lfGlow, lfLv * (0.6 + 0.4 * flick(time * 2.0, 3)));
+    lightLF.position.set(LF_X, 3.6, LF_Z + 1.2); lightLF.intensity = lfLv * 1.6 * (0.6 + 0.4 * flick(time * 2.0, 11));
+
+    // steel ladles and the ladle crane
+    var hookedIdx = -1;
+    for (var j = 0; j < 2; j++) {
+      ladleState(j, n, t, ladlePos[j]);
+      var L = ladles[j];
+      L.g.visible = !LS.hide;
+      L.g.position.copy(ladlePos[j]);
+      setFill(L, LS.fill);
+      if (LS.hooked) hookedIdx = j;
+      if (LS.casting) { aV.copy(ladlePos[j]); }
+      L.casting = LS.casting; L.teeming = LS.teeming;
+    }
+    if (hookedIdx >= 0) setCrane(ladleCrane, ladlePos[hookedIdx].x, ladlePos[hookedIdx].z, ladlePos[hookedIdx].y + 1.75, 1.32 + 0.2);
+    else { craneIdle(t, tmpV); setCrane(ladleCrane, tmpV.x, tmpV.z, tmpV.y, 1.52); }
+
+    // continuous casting
+    if (cc) {
+      var ang = turretAngle(n, t);
+      turHead.rotation.y = ang;
+      var castL = ladles[0].casting ? ladles[0] : ladles[1].casting ? ladles[1] : null;
+      shroud.visible = !!castL;
+      setGlow(tGlow, 0.7 + 0.3 * flick(time, 12));
+      mould.position.y = Math.sin(time * Math.PI * 2 * 1.4) * 0.05;
+      setGlow(mouldGlow, 0.7 + 0.3 * flick(time, 13));
+      setGlow(strandGlow, 1);
+      for (var r = 0; r < rollPos.length; r++) {
+        tmpQ.setFromAxisAngle(ZAX, -time * (rollPos[r].x > FAST_X + 0.5 ? V_FAST : SPEED) / ROLL_R);
+        tmpM.compose(rollPos[r], tmpQ, ONE); rollsI.setMatrixAt(r, tmpM);
+      }
+      rollsI.instanceMatrix.needsUpdate = true;
+      // runout: the strand up to the torch, then the cut slabs
+      var k = Math.floor(time / CUT_T), cs = k * CUT_T, inCut = time - cs < CUT_DUR;
+      var torchX = inCut ? CUT_X0 + SPEED * (time - cs) : lerp(CUT_X0 + SPEED * CUT_DUR, CUT_X0, ss((time - cs - CUT_DUR) / 1.2));
+      cutter.position.x = torchX;
+      torch.position.z = inCut ? lerp(-1.2, 1.2, (time - cs) / CUT_DUR) : lerp(1.2, -1.2, ss((time - cs - CUT_DUR) / 1.2));
+      cutGlow.position.set(0, RUN_Y + SLAB_T + 0.1, torch.position.z); setGlow(cutGlow, inCut ? 0.8 + 0.2 * flick(time * 3, 1) : 0);
+      cutSparks.origin.set(torchX, RUN_Y - 0.2, torch.position.z); cutSparks.level = inCut ? 1 : 0;
+      lightCut.position.set(torchX, RUN_Y + 1.2, 1.6); lightCut.intensity = inCut ? 1.4 * (0.7 + 0.3 * flick(time * 3, 2)) : 0;
+      // the strand runs on past the torch; once a cut is through, the slab in front of it speeds away
+      var kc = Math.floor((time - CUT_DUR) / CUT_T), used = 0;
+      used = placeSlab(used, ARC_END - 0.02, CUT_X0 + SPEED * (time - kc * CUT_T) - 0.14);
+      for (var m = 0; m < 8 && used < slabs.length; m++) {
+        var tau = time - ((kc - m) * CUT_T + CUT_DUR), back = FAST_X + SPEED * tau + extra(tau);
+        if (back > 62) break;
+        used = placeSlab(used, back, back + SLAB_L - 0.14);
+      }
+      for (; used < slabs.length; used++) slabs[used].visible = false;
+      // slab yard: the magnet crane moves the top slab from stack A to stack B and back again
+      var pA = piles.A.length, pB = piles.B.length;
+      var nA = t < 4 || t >= 31.5 ? pA : pA - 1, nB = t >= 11.5 && t < 24 ? pB + 1 : pB;
+      piles.A.forEach(function (sl, i) { sl.visible = i < nA; });
+      var hiB = pileTop(pB + 1) + MAG_H, hiA = pileTop(pA) + MAG_H, CLR = 4.9;
+      track([[2, YARD.A.x, CLR, YARD.A.z], [3.5, YARD.A.x, hiA, YARD.A.z], [4, YARD.A.x, hiA, YARD.A.z], [5.5, YARD.A.x, CLR, YARD.A.z],
+             [10, YARD.B.x, CLR, YARD.B.z], [11.5, YARD.B.x, hiB, YARD.B.z], [12, YARD.B.x, hiB, YARD.B.z], [13.5, YARD.B.x, CLR, YARD.B.z],
+             [22, YARD.B.x, CLR, YARD.B.z], [23.5, YARD.B.x, hiB, YARD.B.z], [24, YARD.B.x, hiB, YARD.B.z], [25.5, YARD.B.x, CLR, YARD.B.z],
+             [30, YARD.A.x, CLR, YARD.A.z], [31.5, YARD.A.x, hiA, YARD.A.z], [32, YARD.A.x, hiA, YARD.A.z], [33.5, YARD.A.x, CLR, YARD.A.z]], t, tmpV2);
+      yGantry.position.x = tmpV2.x;
+      yTrolley.position.set(0, YARD_H + 0.85, tmpV2.z);
+      magnet.position.set(0, tmpV2.y - MAG_H, tmpV2.z);
+      between(yRope, V(0, YARD_H + 0.6, tmpV2.z), V(0, tmpV2.y + 0.3, tmpV2.z)); yRope.scale.x = yRope.scale.z = 0.05;
+      var carrying = (t >= 4 && t < 11.5) || (t >= 24 && t < 31.5);
+      carried.visible = carrying;
+      if (carrying) carried.position.set(tmpV2.x, tmpV2.y - MAG_H - SL_T / 2, tmpV2.z);
+      if (!piles.B.top) { piles.B.top = mesh(yardGeo, COLD); G.cc.add(piles.B.top); piles.B.top.position.set(YARD.B.x, pileTop(pB) + SL_T / 2, YARD.B.z); }
+      piles.B.top.visible = nB > pB;
+      lightCast.position.set(MOULD_X + 1.5, 6.5, 2.5); lightCast.intensity = 1.5;
+      spraySteam.forEach(function (e) { e.level = 1; });
+    } else {
+      lightCast.intensity = 0; lightCut.intensity = 0; cutSparks.level = 0;
+      spraySteam.forEach(function (e) { e.level = 0; });
+      // ingot casting: the car brings empty moulds, they are teemed one by one, the car leaves
+      var cx2 = track1([[0, -1.0], [10, 11.75], [12, 11.75]], t);
+      if (t >= 12 && t < 22) { var step = Math.min(3, Math.floor((t - 12) / 2.5)), within = (t - 12) - step * 2.5; cx2 = 11.75 + step * 1.5 + (within > 2.0 ? ss((within - 2.0) / 0.5) * 1.5 : 0); if (step === 3) cx2 = 16.25; }
+      else if (t >= 22) cx2 = track1([[22, 16.25], [34, 60]], t);
+      icar.position.set(cx2, 0, INGOT_Z);
+      // soaking pit 1 opens, the tong crane lifts a hot ingot onto the buggy, the buggy takes it to the mill
+      var lidOpen = Math.min(seg(t, 0, 2), 1 - seg(t, 6.5, 8));
+      pitLids[0].position.set(PITS[0], PIT_H + 0.5 * Math.min(1, lidOpen * 3), PIT_Z + 3.1 * seg(lidOpen, 0.33, 1));
+      setGlow(pitGlow, lidOpen * (0.75 + 0.25 * flick(time, 21)));
+      var IG = -0.1, CLR2 = 5.6, grabY = IG + 1.2, bugY = 0.75 + 2.4;
+      track([[2, PITS[0] - 0.7, CLR2, PIT_Z - 0.6], [4, PITS[0] - 0.7, grabY, PIT_Z - 0.6], [4.5, PITS[0] - 0.7, grabY, PIT_Z - 0.6], [6.5, PITS[0] - 0.7, CLR2, PIT_Z - 0.6],
+             [11, 46, CLR2, BUG_Z], [12.5, 46, bugY, BUG_Z], [13, 46, bugY, BUG_Z], [14.5, 46, CLR2, BUG_Z], [15, 46, CLR2, BUG_Z], [21, PITS[0] - 0.7, CLR2, PIT_Z - 0.6]], t, tmpV2);
+      pg.position.x = tmpV2.x;
+      pgTrolley.position.set(0, PG_H + 0.85, tmpV2.z);
+      tongs.position.set(0, tmpV2.y, tmpV2.z);
+      var grip = t >= 4 && t < 12.8 ? 0.34 : 0.55;
+      tongL.position.set(-grip, -0.45, 0); tongR.position.set(grip, -0.45, 0);
+      between(pgRope, V(0, PG_H + 0.6, tmpV2.z), V(0, tmpV2.y + 0.35, tmpV2.z)); pgRope.scale.x = pgRope.scale.z = 0.05;
+      var held = t >= 4.5 && t < 12.8;
+      heldIngot.visible = held;
+      if (held) heldIngot.position.set(tmpV2.x, tmpV2.y - 1.2, tmpV2.z);
+      pitIngots[0].visible = t < 4.5 || t >= 8;
+      var bx = track1([[15, 46], [23, 64], [30, 64], [38, 46]], t);
+      buggy.position.set(bx, 0, BUG_Z);
+      buggyIngot.visible = t >= 12.8 && t < 23;
+      var teemL = ladles[0];
+      ingots.forEach(function (ig, m) {
+        var st = 12 + m * 2.5, fill = t < st ? 0 : t < st + 2 ? (t - st) / 2 : 1;
+        if (t < 10) fill = 0;
+        ig.top.visible = fill > 0.02; ig.top.position.y = 0.2 + fill * 2.25;
+        var heat = t >= 22 ? Math.max(0.25, 1 - (t - 22) / 14) : 1;
+        ig.top.material.emissiveIntensity = 2.2 * heat;
+        ig.glow.position.y = ig.top.position.y + 0.5; setGlow(ig.glow, ig.top.visible ? 0.8 * heat : 0);
+      });
+      var teeming = teemL.teeming;
+      if (teeming) {
+        var mIdx = Math.min(3, Math.floor((t - 12) / 2.5)), within2 = (t - 12) - mIdx * 2.5;
+        aV.copy(ladlePos[0]).add(tmpV.set(0.35, -0.2, 0));
+        bV.set(TEEM_X + 0.35, 0.82 + 0.2 + clamp01(within2 / 2) * 2.25 + 0.4, INGOT_Z);
+        setStream(teemStream, aV, bV, within2 < 2.0);
+      } else setStream(teemStream, aV, bV, false);
+      lightCast.position.set(TEEM_X, 4, 3); lightCast.intensity = teeming ? 1.4 : 0.4;
+    }
+    var castNow = cc && (ladles[0].casting || ladles[1].casting);
+    if (castNow) {
+      var cl = ladles[0].casting ? ladlePos[0] : ladlePos[1];
+      setStream(ladleStream, aV.set(cl.x, cl.y - 0.1, cl.z), bV.set(cl.x, 8.42, cl.z), true);
+      ladleStream.mesh.visible = false;           // shrouded: the stream is inside the ceramic tube
+    } else setStream(ladleStream, aV, bV, false);
+    shroud.position.set(CASTP.x, 8.6, TUR.z);
+    updateByproducts(time, t, bfRoute, lfOn);
+
+    smokes.forEach(function (e) { updateSmoke(e, time); });   // last, after every level is set
+    sparkSets.forEach(function (e) { updateSparks(e, time); });
+  }
+  var hmKeysEAF = [[0, -17.0, 0.05, 4.4], [1.4, -17.0, 8.6, 4.4], [3.3, EAF_X, 8.6, 0], [6.6, EAF_X, 8.6, 0], [8.4, -17.0, 8.6, 4.4], [9.8, -17.0, 0.05, 4.4]];
+
+  /* ======================================================================
+     route and casting switches, labels and pop-ups for each machine
+     ====================================================================== */
+  var TAGS = {
+    yard:    { box: [[-50, 0, -14], [-38.5, 3.2, -3]], name: { bof: 'Raw materials', eaf: 'Raw materials' }, label: { bof: 'Iron ore, coke and limestone', eaf: 'Scrap, pellets and lime' }, pop: { bof: 'p3-yard-bf', eaf: 'p3-yard-eaf' } },
+    crush:   { box: [[-40.2, 0, -2.5], [-34.8, 4.3, 0.6]], name: 'Ore conditioning', label: 'Crushing and screening', pop: 'p3-crush' },
+    agglo:   { box: { bof: [[-38, 0, -8.8], [-28.4, 3.6, 6.8]], eaf: [[-35.4, 0, -8.8], [-31.4, 4.3, -5.6]] }, name: { bof: 'Agglomeration', eaf: 'Pelletizing' }, label: { bof: 'Sinter strand and pellet disc', eaf: 'Green pellets for the DRI plant' }, pop: { bof: 'p3-agglo', eaf: 'p3-pellet' } },
+    furnace: { box: { bof: [[-25.4, 2.6, -4.4], [-18.6, 20, 2.4]], eaf: [[-24.2, 0.5, -4.2], [-19.8, 19.4, 0.2]] }, name: { bof: 'Blast furnace', eaf: 'DRI shaft furnace' }, label: { bof: 'Ore + coke + hot air → hot metal', eaf: 'Pellets + hydrogen → solid iron' }, pop: { bof: 'p3-bf', eaf: 'p3-dri' } },
+    stoves:  { box: [[-19.9, 0, -12.4], [-12.6, 12.2, -10]], name: 'Hot blast stoves', label: 'Hot air for the blast furnace', pop: 'p3-stoves', only: 'bof' },
+    torpedo: { box: { bof: [[-25.4, 0, 5.9], [-14.8, 3.0, 7.9]], eaf: [[-20.6, 0, 0.6], [-18.2, 3.4, 2.6]] }, name: { bof: 'Torpedo car', eaf: 'Briquetting (HBI)' }, label: { bof: 'Hot metal to the converter', eaf: 'Hot DRI pressed into HBI' }, pop: { bof: 'p3-torpedo', eaf: 'p3-hbi' } },
+    conv:    { box: { bof: [[-15.2, 1.6, -2.4], [-10.6, 9.6, 2.4]], eaf: [[-16.2, 3.0, -2.6], [-10.2, 8.2, 2.6]] }, name: { bof: 'Oxygen converter (BOF)', eaf: 'Electric arc furnace' }, label: { bof: 'Oxygen burns out the carbon', eaf: 'Arcs melt scrap and DRI' }, pop: { bof: 'p3-bof', eaf: 'p3-eaf' } },
+    lf:      { box: [[-9.4, 0, 3.6], [-6.2, 4.8, 6.8]], name: 'Ladle furnace', label: 'Temperature and chemistry, fine-tuned', pop: 'p3-lf' },
+    turret:  { box: [[7.0, 0, -2.0], [11.4, 12.2, 1.0]], name: 'Ladle turret', label: 'Swaps full and empty ladles', pop: 'p3-turret', cast: 'cc' },
+    tundish: { box: [[14.2, 7.0, -1.6], [19.6, 8.6, 0.6]], name: 'Tundish', label: 'Keeps the flow steady', pop: 'tundish', cast: 'cc' },
+    mould:   { box: [[17.2, 4.9, -1.6], [19.2, 6.4, 1.6]], name: 'Mould', label: 'The first solid shell forms here', pop: 'mould', cast: 'cc' },
+    strand:  { box: [[18.4, 0, -1.4], [26.6, 4.8, 1.4]], name: 'Strand & spray cooling', label: 'Rolls bend it, sprays freeze it', pop: 'caster', cast: 'cc' },
+    cutter:  { box: [[28.0, 0, -2.0], [33.0, 2.8, 2.0]], name: 'Torch cutting', label: 'Cut into slabs on the move', pop: 'cutter', cast: 'cc' },
+    pulpit:  { box: [[20.0, 7.0, -3.8], [22.8, 9.0, -2.2]], name: 'Control pulpit', label: 'Sensors report, operators steer the cast', pop: 'p3-pulpit', cast: 'cc' },
+    slabyard:{ box: [[35.4, 0, -11.2], [48.6, 7.4, -2.2]], name: 'Slab yard', label: 'Slabs cool here before the rolling mill', pop: 'p3-slabyard', cast: 'cc' },
+    soak:    { box: [[35.6, 0, -10.6], [47.2, 7.6, -2.4]], name: 'Soaking pits', label: 'Ingots soak to an even rolling heat', pop: 'p3-soak', cast: 'ingot' },
+    ingot:   { box: [[9.6, 0, 0], [19.6, 8.0, 2.4]], name: 'Ingot casting', label: 'Steel teemed into ingot moulds', pop: 'p3-ingot', cast: 'ingot' },
+    // by-products: slag, gas and dust
+    slagbf:  { box: [[-28.3, 0, 0.3], [-25.9, 3.4, 4.6]], name: 'BF slag', label: 'Quenched to glassy sand for cement', pop: 'p3-slag-bf', only: 'bof' },
+    gasbf:   { box: [[-34.7, 0, -14.0], [-30.4, 14.5, -10.6]], name: 'BF gas cleaning', label: 'Dust out, clean gas to stoves and power', pop: 'p3-gas-bf', only: 'bof' },
+    slagbof: { box: [[-11.8, 0, -6.9], [-9.4, 2.3, -4.3]], name: 'Converter slag', label: 'Lime slag tipped into a slag pot', pop: 'p3-slag-bof', only: 'bof' },
+    gasbof:  { box: [[-13.6, 13.0, -8.7], [-12.2, 22.0, -7.3]], name: 'Converter gas', label: 'CO-rich gas, recovered or flared', pop: 'p3-gas-bof', only: 'bof' },
+    slageaf: { box: [[-15.0, 0, 3.3], [-11.6, 4.3, 5.9]], name: 'EAF slag', label: 'Foamy slag runs out of the slag door', pop: 'p3-slag-eaf', only: 'eaf' },
+    dusteaf: { box: [[-16.9, 0, -14.2], [-9.9, 15.4, -10.6]], name: 'Fume & dust', label: 'Baghouse catches zinc-rich dust', pop: 'p3-dust-eaf', only: 'eaf' }
+  };
+  var tagEls = {};
+  Array.prototype.forEach.call(box.querySelectorAll('.p3-tag'), function (el) {
+    var key = el.getAttribute('data-p3');
+    if (TAGS[key]) { tagEls[key] = el; TAGS[key].el = el; TAGS[key].nameEl = el.querySelector('.p3-name'); }
+  });
+  function pick(v) { return v && typeof v === 'object' && !Array.isArray(v) && (v.bof || v.eaf) ? v[route] : v; }
+  var corners = [];
+  for (var cI = 0; cI < 8; cI++) corners.push(V(0, 0, 0));
+  function applyTags() {
+    Object.keys(TAGS).forEach(function (key) {
+      var tg = TAGS[key]; if (!tg.el) return;
+      var show = (!tg.only || tg.only === route) && (!tg.cast || tg.cast === cast);
+      tg.el.hidden = !show;
+      tg.cur = pick(tg.box);
+      var name = pick(tg.name), label = pick(tg.label), pop = pick(tg.pop);
+      tg.el.setAttribute('data-label', label);
+      tg.el.setAttribute('data-pop', pop);
+      tg.el.setAttribute('aria-label', name + ': ' + label);
+      if (tg.nameEl) tg.nameEl.textContent = name;
+    });
+    measureChips();
+  }
+  // name chips: above their box (below for a few low machines), pushed apart so that no two overlap
+  var BELOW = { strand: 1, cutter: 1, torpedo: 1, lf: 1, slagbf: 1, slagbof: 1, slageaf: 1 }, BESIDE = { gasbof: 1 }, chipSize = {}, placed = [];
+  function measureChips() {
+    Object.keys(TAGS).forEach(function (key) {
+      var tg = TAGS[key]; if (!tg.nameEl || tg.el.hidden) return;
+      chipSize[key] = [tg.nameEl.offsetWidth, tg.nameEl.offsetHeight];
+    });
+  }
+  function hits(x, y, cw, ch) {
+    for (var i = 0; i < placed.length; i++) {
+      var p = placed[i];
+      if (x < p[0] + p[2] + 3 && x + cw + 3 > p[0] && y < p[1] + p[3] + 2 && y + ch + 2 > p[1]) return p;
+    }
+    return null;
+  }
+  function placeTags() {
+    var w = box.clientWidth, h = box.clientHeight;
+    placed.length = 0;
+    Object.keys(TAGS).forEach(function (key) {
+      var tg = TAGS[key]; if (!tg.el || tg.el.hidden) return;
+      var a = tg.cur[0], b = tg.cur[1], minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+      for (var i = 0; i < 8; i++) {
+        var c = corners[i].set(i & 1 ? b[0] : a[0], i & 2 ? b[1] : a[1], i & 4 ? b[2] : a[2]).project(camera);
+        var x = (c.x + 1) / 2 * w, y = (1 - c.y) / 2 * h;
+        if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      tg.el.style.setProperty('left', minX.toFixed(1) + 'px');
+      tg.el.style.setProperty('top', minY.toFixed(1) + 'px');
+      tg.el.style.setProperty('width', Math.max(16, maxX - minX).toFixed(1) + 'px');
+      tg.el.style.setProperty('height', Math.max(16, maxY - minY).toFixed(1) + 'px');
+      var sz = chipSize[key]; if (!sz || !tg.nameEl) return;
+      var cw = sz[0], ch = sz[1], down = !!BELOW[key];
+      var cx = Math.max(6, Math.min(w - cw - 6, (minX + maxX) / 2 - cw / 2));
+      var cy = down ? Math.min(h - ch - 4, maxY + 3) : Math.max(44, minY - ch - 3);
+      if (BESIDE[key]) { cx = Math.min(w - cw - 6, maxX + 6); cy = Math.max(44, (minY + maxY) / 2 - ch / 2); }
+      for (var k = 0, o; k < 6 && (o = hits(cx, cy, cw, ch)); k++) cy = down ? o[1] + o[3] + 2 : o[1] - ch - 2;
+      placed.push([cx, cy, cw, ch]);
+      tg.nameEl.style.setProperty('left', (cx - minX).toFixed(1) + 'px');
+      tg.nameEl.style.setProperty('top', (cy - minY).toFixed(1) + 'px');
+    });
+  }
+
+  function applyRoute() {
+    G.bf.visible = route === 'bof'; G.eaf.visible = route === 'eaf';
+    G.cc.visible = cast === 'cc'; G.ingot.visible = cast === 'ingot';
+    Array.prototype.forEach.call(box.querySelectorAll('[data-route]'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-route') === route)); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-cast]'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-cast') === cast)); });
+    box.setAttribute('data-route', route); box.setAttribute('data-cast', cast);
+    applyTags();
+  }
+  function switchTo(r, c) {
+    if (r === route && c === cast) return;
+    box.classList.add('p3-switching');
+    setTimeout(function () {
+      route = r; cast = c;
+      try { localStorage.setItem('m4-plant-route', route); localStorage.setItem('m4-plant-cast', cast); } catch (e) { /* ignore */ }
+      applyRoute(); renderOnce();
+      box.classList.remove('p3-switching');
+    }, reduceMotion ? 0 : 180);
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('[data-route]'), function (b) {
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); switchTo(b.getAttribute('data-route'), cast); });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-cast]'), function (b) {
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); switchTo(route, b.getAttribute('data-cast')); });
+  });
+
+  /* ======================================================================
+     light / dark
+     ====================================================================== */
+  var glowBoost = 1, smokeBoost = 1;
+  var bgCanvas = makeCanvas(4, 256, function () {});
+  var bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.encoding = THREE.sRGBEncoding;
+  world.background = bgTex;
+  world.fog = new THREE.Fog(0xdfe5ea, 112, 300);
+  function applyTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    var g = bgCanvas.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    if (dark) { gr.addColorStop(0, '#0a1019'); gr.addColorStop(0.55, '#16202c'); gr.addColorStop(0.8, '#2a2522'); gr.addColorStop(1, '#1b1a1a'); }
+    else { gr.addColorStop(0, '#a9bfd2'); gr.addColorStop(0.55, '#d8e2ea'); gr.addColorStop(0.8, '#ebe7df'); gr.addColorStop(1, '#d9d5cc'); }
+    g.fillStyle = gr; g.fillRect(0, 0, 4, 256); bgTex.needsUpdate = true;
+    world.fog.color.set(dark ? 0x1d2530 : 0xdce3e9);
+    hemi.intensity = dark ? 0.22 : 0.42;
+    hemi.color.set(dark ? 0x9fb4d8 : 0xe2ebf3);
+    sun.intensity = dark ? 0.5 : 1.55;
+    sun.color.set(dark ? 0xa9bce0 : 0xfff0dc);
+    renderer.toneMappingExposure = dark ? 1.05 : 0.92;
+    allMats.forEach(function (m) { m.envMapIntensity = dark ? 0.22 : 0.5; });
+    glowBoost = dark ? 1.25 : 0.85; smokeBoost = dark ? 0.55 : 1;
+    renderOnce();
+  }
+  new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ======================================================================
+     size, camera sway, render loop
+     ====================================================================== */
+  var W = 0, H = 0;
+  function resize() {
+    W = Math.max(1, box.clientWidth); H = Math.max(1, box.clientHeight);
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    var dist = CAM.distanceTo(LOOK);
+    var hHalf = Math.atan(HALF_W / dist);
+    camera.fov = 2 * Math.atan(Math.tan(hHalf) / camera.aspect) * 180 / Math.PI;
+    camera.updateProjectionMatrix();
+    measureChips();
+    renderOnce();
+  }
+  var sway = { x: 0, y: 0, tx: 0, ty: 0 };
+  window.addEventListener('pointermove', function (ev) {
+    if (reduceMotion) return;
+    var r = box.getBoundingClientRect();
+    sway.tx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+    sway.ty = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+  }, { passive: true });
+  function placeCamera() {
+    sway.x += (sway.tx - sway.x) * 0.05; sway.y += (sway.ty - sway.y) * 0.05;
+    if (closeUp) { camera.position.copy(closeUp[0]); camera.lookAt(closeUp[1]); return; }
+    camera.position.set(CAM.x + sway.x * 5, CAM.y - sway.y * 2.5, CAM.z);
+    camera.lookAt(LOOK);
+  }
+  var closeUp = null;
+
+  var running = false, raf = 0, last = 0;
+  function renderOnce() {
+    if (!W) return;
+    placeCamera(); update(simTime); renderer.render(world, camera); placeTags();
+  }
+  function frame(now) {
+    raf = 0;
+    if (!running) return;
+    var dt = Math.min(0.1, (now - last) / 1000); last = now;
+    simTime += dt;
+    renderOnce();
+    raf = requestAnimationFrame(frame);
+  }
+  var wanted = false, onScreen = true;
+  function sync() {
+    var go = wanted && onScreen && !document.hidden && !reduceMotion;
+    if (go && !running) { running = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); }
+    if (!go) running = false;
+  }
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }).observe(box);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(box);
+  else window.addEventListener('resize', resize);
+  renderer.domElement.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); fail(); });
+
+  applyRoute();
+  applyTheme();
+  resize();
+
+  window.M4Plant3D = {
+    start: function () { wanted = true; resize(); box.classList.add('is-ready'); sync(); },
+    stop: function () { wanted = false; sync(); },
+    // for testing: jump to a moment of the heat
+    at: function (t) { simTime = t; renderOnce(); },
+    // for testing: look from a point at a point (no arguments = back to normal)
+    look: function (p, l) { closeUp = p ? [new THREE.Vector3(p[0], p[1], p[2]), new THREE.Vector3(l[0], l[1], l[2])] : null; renderOnce(); }
+  };
+})();

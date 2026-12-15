@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Agglomeration · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- Concept page: edit the text freely. Each section is a <section class="cx-card">. -->
+  <main class="cx-page">
+    <a class="cx-back" href="concepts.html">← All concepts</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Concept · Ironmaking</p>
+      <h1>Agglomeration: sinter and pellets</h1>
+      <p class="cx-lede">Iron ore fines are too small to go straight into a blast furnace. Agglomeration bakes them into strong, porous lumps that let the furnace gas flow through.</p>
+    </header>
+
+    <section class="cx-card cx-analogy">
+      <h2>The everyday analogy</h2>
+      <p>Pour flour into a chimney and the smoke can't get through. Bake the flour into biscuits first and the hot gas can flow around them. A blast furnace needs a "biscuit" burden like that.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Sintering</h2>
+      <ol>
+        <li>Ore fines are mixed with coke breeze (fine coke), fluxes such as limestone and dolomite, recycled fines, and water.</li>
+        <li>The mix is spread as a bed on a moving grate (the sinter strand) and its top is ignited.</li>
+        <li>Fans suck air down through the bed, so a thin burning zone travels down. Around 1300 °C the particles partly melt and bond together.</li>
+        <li>The cake is cooled, crushed and screened. Undersize goes back into the mix.</li>
+      </ol>
+    </section>
+
+    <section class="cx-card">
+      <h2>Pelletizing</h2>
+      <ol>
+        <li>Very fine ore concentrate is mixed with a binder (often bentonite clay) and water.</li>
+        <li>A rotating disc or drum rolls it into "green" balls about 1 cm across, like a snowball growing as it rolls.</li>
+        <li>The green pellets are dried and fired hard (induration) at roughly 1250–1350 °C on a travelling grate or in a grate-kiln.</li>
+      </ol>
+      <p class="cx-small">Pellets are also the main feed for direct reduction (DRI) plants, including the new hydrogen-based ones.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Why it matters</h2>
+      <p>A blast furnace is a tall shaft where gas rises through the falling burden. If the burden is too fine it packs tight, the gas can't get through, and the furnace runs badly. Strong, porous, evenly sized sinter and pellets keep the furnace "breathing" and let the reducing gas reach every piece of ore.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Watch me explain it</h2>
+      <p>I explain this with everyday analogies on my channel.</p>
+      <a class="cx-watch" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">m4metallurgy on YouTube ↗</a>
+    </section>
+
+    <nav class="cx-next" aria-label="More concepts"><a href="continuous-casting.html">← Continuous casting</a><a href="heat-treatment.html">Heat treatment: quench and temper →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+</body>
+</html>

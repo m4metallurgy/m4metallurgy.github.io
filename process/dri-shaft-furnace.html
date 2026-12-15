@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DRI shaft furnace · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../concept.css">
+  <link rel="stylesheet" href="process.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (process step). Text lives in the build scripts; edit here freely if you like. -->
+  <main class="cx-page pr-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="../index.html#plant">← Back to the 3D plant</a><a class="cx-back" href="index.html">All steps</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Step 4 · EAF route</p>
+<h1><span class="pr-ico" aria-hidden="true">💧</span>DRI shaft furnace</h1>
+<p class="cx-lede">Pellets sink slowly down a tall shaft while hot reducing gas (hydrogen, or hydrogen and carbon monoxide from natural gas) rises through them. The oxygen leaves as water vapour and CO₂, and the iron stays solid: direct reduced iron, or "sponge iron".</p>
+</header>
+<nav class="pr-routes" aria-label="Where this step sits">
+<div class="pr-route pr-r-eaf"><span class="pr-route-name">EAF route</span><ol><li><a href="raw-materials.html">Raw materials</a></li><li><a href="ore-conditioning.html">Ore conditioning</a></li><li><a href="pelletizing.html">Pelletizing</a></li><li><a href="dri-shaft-furnace.html" aria-current="page">DRI shaft furnace</a></li><li><a href="hbi-briquetting.html">HBI briquetting</a></li><li><a href="electric-arc-furnace.html">Electric arc furnace</a></li><li><a href="ladle-furnace.html">Ladle furnace</a></li></ol></div>
+</nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/dri-shaft-furnace.webp" width="1200" height="600" alt="DRI shaft furnace in the 3D steel plant behind Jerry"></div><figcaption>From the 3D plant: the DRI shaft furnace (white tower) with the reducing gas ring and the pellet conveyor.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>153 Mt</b><span>DRI made worldwide in 2025<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>≈ 950 °C</b><span>a good reduction temperature<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>≈ 2 bar / 6–8 bar</b><span>Midrex / Energiron pressure<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+<li><b>≈ 76%</b><span>of DRI from Midrex and Energiron<sup class="pr-cite">[<a href="#s-4">4</a>]</sup></span></li>
+<li><b>93.7%</b><span>metallisation at one industrial point<sup class="pr-cite">[<a href="#s-5">5</a>]</sup></span></li>
+<li><b>1.27 t CO₂</b><span>per t steel for DRI–EAF (vs 2.22 BF–BOF)<sup class="pr-cite">[<a href="#s-6">6</a>]</sup></span></li>
+</ul></section>
+<section class="cx-card pr-io-card" aria-labelledby="h-io">
+<h2 id="h-io"><span class="pr-emo" aria-hidden="true">🔁</span>What goes in, what comes out</h2>
+<div class="pr-io">
+<div class="pr-io-side"><p class="pr-io-h">In</p><ul><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Oxide pellets</b><span class="pr-note">DR-grade, high Fe</span></li><li class="pr-chip k-gas"><span class="pr-k"><i aria-hidden="true"></i>gas</span><b>Reducing gas</b><span class="pr-note">H₂ + CO, or pure H₂</span></li><li class="pr-chip k-energy"><span class="pr-k"><i aria-hidden="true"></i>energy</span><b>Heat</b><span class="pr-note">gas heater before the shaft</span></li></ul></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-core"><span class="pr-io-ico" aria-hidden="true">💧</span><b>Shaft furnace</b></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-side"><p class="pr-io-h">Out</p><ul><li class="pr-chip k-product"><span class="pr-k"><i aria-hidden="true"></i>product</span><b>DRI</b><span class="pr-note">solid porous iron, to EAF or HBI</span></li><li class="pr-chip k-gas"><span class="pr-k"><i aria-hidden="true"></i>gas</span><b>Top gas</b><span class="pr-note">H₂O, CO₂, unused H₂/CO, recycled</span></li><li class="pr-chip k-dust"><span class="pr-k"><i aria-hidden="true"></i>dust</span><b>Fines</b><span class="pr-note">screened out</span></li></ul></div>
+</div>
+<ul class="pr-key" aria-label="Key"><li class="k-raw"><i aria-hidden="true"></i>raw material</li><li class="k-gas"><i aria-hidden="true"></i>gas</li><li class="k-energy"><i aria-hidden="true"></i>energy</li><li class="k-product"><i aria-hidden="true"></i>product</li><li class="k-dust"><i aria-hidden="true"></i>dust</li></ul>
+</section>
+<section class="cx-card" aria-labelledby="h-phys">
+<h2 id="h-phys"><span class="pr-emo" aria-hidden="true">⚙️</span>What it does, physically</h2>
+<p>The shaft has a <b>reduction zone</b> at the top, a transition zone and a <b>cooling zone</b> at the bottom<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>. Gas enters around the waist at about 900–1000 °C and leaves at the top; pellets take several hours to pass. Because nothing melts, the gangue stays in the DRI and the product keeps the pellet shape, full of tiny pores where the oxygen used to be.</p>
+<p>Hydrogen diffuses through the pellet much faster than CO<sup class="pr-cite">[<a href="#s-8">8</a>]</sup>, and more hydrogen speeds up reduction up to an H₂:CO ratio of about 1.6, with about 950 °C as a good temperature<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>. But hydrogen reduction absorbs heat, so a hydrogen-rich shaft can run short of heat in its lower part<sup class="pr-cite">[<a href="#s-9">9</a>, <a href="#s-10">10</a>]</sup>.</p>
+</section>
+<figure class="cx-fig pr-xfig"><div class="pr-xfig-scroll"><svg viewBox="78 -1 675 389" role="img" aria-label="Cross-section of a DRI shaft furnace: pellets enter at the top, reducing gas enters at the waist, reduction zone, transition zone, cooling zone and DRI discharge.">
+  <defs><marker id="dah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-mk"/></marker><marker id="dag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-mkg"/></marker></defs>
+  <rect x="250" y="40" width="110" height="140" class="pr-redzone"/>
+  <rect x="250" y="180" width="110" height="50" class="pr-gas"/>
+  <rect x="250" y="230" width="110" height="100" class="pr-coolzone"/>
+  <g class="pr-pel"><circle cx="270" cy="60" r="6"/><circle cx="296" cy="74" r="6"/><circle cx="326" cy="58" r="6"/><circle cx="342" cy="86" r="6"/><circle cx="280" cy="110" r="6"/><circle cx="312" cy="128" r="6"/><circle cx="340" cy="150" r="6"/><circle cx="272" cy="160" r="6"/></g>
+  <g class="pr-dri"><circle cx="276" cy="250" r="6"/><circle cx="306" cy="270" r="6"/><circle cx="336" cy="252" r="6"/><circle cx="290" cy="300" r="6"/><circle cx="328" cy="306" r="6"/></g>
+  <path class="ink" d="M250 40 L360 40 L360 330 L330 362 L280 362 L250 330 Z"/>
+  <path class="pr-arrow-hot" d="M170 176 L246 176" marker-end="url(#dah)"/><path class="pr-arrow-hot" d="M440 176 L364 176" marker-end="url(#dah)"/>
+  <text x="90" y="166" class="lbl pr-small">Reducing gas</text><text x="90" y="198" class="pr-small">H₂ + CO, ≈ 900–1000 °C</text>
+  <path class="pr-arrow-gas" d="M305 36 L305 8" marker-end="url(#dag)"/><text x="316" y="20">Top gas: H₂O, CO₂, unused H₂/CO → cleaned, recycled</text>
+  <path class="pr-arrow-dn" d="M230 20 L230 60" marker-end="url(#dah)"/><text x="130" y="30" class="pr-small">Oxide pellets in</text>
+  <path class="pr-lead" d="M360 100 L460 100"/><text x="466" y="96"><tspan class="lbl">Reduction zone</tspan>: Fe₂O₃ → Fe₃O₄ → FeO → Fe</text><text x="466" y="112" class="pr-small">solid state, the pellet keeps its shape</text>
+  <path class="pr-lead" d="M360 206 L460 220"/><text x="466" y="224"><tspan class="lbl">Transition zone</tspan></text>
+  <path class="pr-lead" d="M360 280 L460 280"/><text x="466" y="284"><tspan class="lbl">Cooling zone</tspan> (or hot discharge to HBI)</text>
+  <path class="pr-arrow-dn" d="M305 364 L305 378" marker-end="url(#dah)"/><text x="316" y="376" class="pr-small">DRI out</text>
+</svg></div><figcaption>Not to scale. Pellets take hours to sink through the shaft; gas rises in seconds. Nothing melts, so the gangue stays in the DRI.</figcaption></figure>
+<section class="cx-card" aria-labelledby="h-chem">
+<h2 id="h-chem"><span class="pr-emo" aria-hidden="true">⚗️</span>What it does, chemically</h2>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Reaction</th><th scope="col">ΔH° (kJ)</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">Fe<sub>2</sub>O<sub>3</sub> + 3H<sub>2</sub> → 2Fe + 3H<sub>2</sub>O</td><td class="pr-dh"><span class="pr-dhv">≈ +99</span><span class="pr-dht pr-endo">needs heat</span></td><td class="pr-what">Hydrogen reduction absorbs heat: the gas must bring it in hot.</td></tr>
+<tr><td class="pr-eq">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ −25</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">CO reduction releases a little heat. Mixed gas balances the two.</td></tr>
+<tr><td class="pr-eq">CH<sub>4</sub> + CO<sub>2</sub> → 2CO + 2H<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">≈ +247</span><span class="pr-dht pr-endo">needs heat</span></td><td class="pr-what">Natural gas is "reformed" into reducing gas before the shaft (Midrex).</td></tr>
+<tr><td class="pr-eq">3Fe + CH<sub>4</sub> → Fe<sub>3</sub>C + 2H<sub>2</sub></td><td class="pr-dh"><span class="pr-dhv">—</span></td><td class="pr-what">Some carbon is picked up as cementite, which later helps the arc furnace.</td></tr>
+</tbody></table></div>
+<p class="cx-small">ΔH° is the heat of the reaction as written, in kJ, worked out from standard enthalpies of formation at 25 °C<sup class="pr-cite">[<a href="#s-11">11</a>]</sup>. Negative means the reaction gives off heat; at furnace temperatures the values shift somewhat, but the sign and size hold.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-why">
+<h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
+<p>Direct reduction makes new iron from ore without coke, so it is the main way to scale up the EAF route beyond the scrap supply. With natural gas it already emits much less CO₂ than a blast furnace, and with green hydrogen the off-gas is mostly water<sup class="pr-cite">[<a href="#s-6">6</a>, <a href="#s-3">3</a>]</sup>.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-out">
+<h2 id="h-out"><span class="pr-emo" aria-hidden="true">♻️</span>What comes out</h2>
+<p>The top gas carries water vapour, CO₂ and unused H₂ and CO. It is cleaned, the water condensed out and most of it recycled. DRI itself is reactive: it re-oxidises and can heat up on its own, which is why it is often pressed into <a href="hbi-briquetting.html">HBI</a><sup class="pr-cite">[<a href="#s-12">12</a>]</sup>.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-today">
+<h2 id="h-today"><span class="pr-emo" aria-hidden="true">🌍</span>Why it matters today</h2>
+<p>DRI output grew from 108.1 Mt in 2019 to 140.8 Mt in 2024<sup class="pr-cite">[<a href="#s-6">6</a>]</sup> and 153 Mt in 2025<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>. Almost every hydrogen steel project is a DRI shaft furnace plus an electric furnace. Hydrogen-reduced DRI has finer pores and is more reactive than gas-based DRI<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>.</p>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page agree with each other?</p>
+<p><b>How much heat does hydrogen need?</b> +99 kJ for 2 mol of iron (112 g) is about 0.88 MJ per kg of iron, or 880 MJ per tonne, before any heating of the pellets. That large heat demand is exactly the "heat shortage" the modelling papers warn about<sup class="pr-cite">[<a href="#s-9">9</a>, <a href="#s-10">10</a>]</sup>, and why the gas is preheated to around 900–1000 °C.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">worldsteel (2026). World Steel in Figures 2026. <a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/" target="_blank" rel="noopener noreferrer">worldsteel.org ↗</a></li>
+<li id="s-2">Yi et al. (2012). H₂ and CO in gas-based direct reduction of pellets. Journal of Central South University. <a href="https://scispace.com/papers/action-rules-of-h2-and-co-in-gas-based-direct-reduction-of-2tqbk0i450" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-3">Özgün et al. (2024). Hydrogen direct reduction at higher pressure. Journal of Sustainable Metallurgy. <a href="https://scispace.com/papers/green-ironmaking-at-higher-h2-pressure-reduction-kinetics-1s6k7rx9y5" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-4">Jiang, Wang &amp; Shen (2013). Shaft furnace direct reduction: Midrex and Energiron. Advanced Materials Research. <a href="https://scispace.com/papers/shaft-furnace-direct-reduction-technology-midrex-and-1cwl6z21f9" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-5">Rossi &amp; Vilardi (2026). One-dimensional model of a DRI shaft furnace. Chemical Engineering Journal. <a href="https://scispace.com/papers/one-dimensional-modeling-of-a-dri-shaft-furnace-from-syngas-j2gf0q7zry5b" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-6">Taferner et al. (2026). CO₂ of steel routes and H₂-DRI. steel research international 97(12). <a href="https://doi.org/10.1002/srin.202501084" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-7">Shams &amp; Moazeni (2015). Modelling the Midrex shaft furnace. JOM. <a href="https://scispace.com/papers/modeling-and-simulation-of-the-midrex-shaft-furnace-4jy2829dp8" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-8">Ma et al. (2022). Hydrogen-based direct reduction at 700 °C. International Journal of Minerals, Metallurgy and Materials. <a href="https://scispace.com/papers/hydrogen-based-direct-reduction-of-iron-oxide-at-700degc-3b82ae4d" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-9">Fei et al. (2023). Modelling of hydrogen shaft furnaces: a review. ACS Engineering Au. <a href="https://scispace.com/papers/a-review-on-the-modeling-and-simulation-of-shaft-furnace-2fhr6ycjtl" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-10">Zhou et al. (2023). Heat shortage in a hydrogen-enriched shaft furnace. International Journal of Hydrogen Energy. <a href="https://scispace.com/papers/numerical-simulation-of-the-influence-of-operating-12pne41dhj" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+<li id="s-11">NIST Chemistry WebBook, standard enthalpies of formation (25 °C). Reaction values on these pages are worked out from them. <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer">webbook.nist.gov ↗</a></li>
+<li id="s-12">Lohmeier et al. (2020). DRI and HBI: density, re-oxidation and briquetting. steel research international 91(12). <a href="https://doi.org/10.1002/srin.202000237" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+</ol>
+</section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="oxygen-converter.html">← Oxygen converter</a><a href="hbi-briquetting.html">HBI briquetting →</a></nav>
+  </main>
+  <script src="../concept.js"></script>
+</body>
+</html>

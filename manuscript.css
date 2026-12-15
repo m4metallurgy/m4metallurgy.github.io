@@ -1,0 +1,84 @@
+/* Manuscript summariser page (manuscript.html). Colours, fonts and cards come from styles.css and concept.css. */
+.ms [hidden] { display: none !important; }
+
+.ms-drop {
+  position: relative;
+  display: grid; justify-items: center; gap: 4px;
+  margin: 0 0 10px; padding: 28px 18px;
+  text-align: center;
+  font: 16px/1.5 var(--sans);
+  background: var(--card);
+  border: 3px dashed var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.ms-drop:hover, .ms-drop.over, .ms-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); }
+.ms-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ms-drop-icon { font-size: 34px; line-height: 1; }
+.ms-drop b { color: var(--accent); }
+
+.ms-status { min-height: 1.5em; margin: 0 0 16px; font: 600 15px/1.5 var(--sans); color: var(--muted); }
+.ms-status.err, .ms-audio-status.err { color: #c92a2a; }
+[data-theme="dark"] .ms-status.err, [data-theme="dark"] .ms-audio-status.err { color: #ff8787; }
+
+.ms-title { margin: 2px 0 6px; font: 700 22px/1.3 var(--sans); }
+.ms-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.ms-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 14px var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.ms-btn:hover { transform: translateY(-1px); }
+.ms-btn:focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
+.ms-btn.alt { background: var(--card); color: var(--text); }
+
+.ms-list li { margin: 7px 0; }
+.ms-pg {
+  margin-left: 6px; padding: 0 7px;
+  border-radius: 999px;
+  background: var(--line); color: var(--muted);
+  font: 700 11.5px/1.7 var(--sans);
+  white-space: nowrap;
+}
+.ms-none { color: var(--muted); font-style: italic; }
+.ms-audio audio { display: block; width: 100%; margin: 8px 0 12px; }
+.ms-how { margin-top: 8px; }
+
+/* "Show more", key numbers, abbreviations */
+.ms-more {
+  margin-top: 4px; padding: 2px 0;
+  border: 0; background: none;
+  color: var(--accent); font: 700 14px var(--sans);
+  text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ms-more:focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
+.ms-list b { color: var(--accent); }
+.ms-abbr { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 0; }
+.ms-abbr dt { font: 700 15px/1.6 var(--sans); }
+.ms-abbr dd { margin: 0; }
+
+/* live voice */
+.ms-live { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ms-live .ms-actions { align-items: center; margin-top: 6px; }
+.ms-live select {
+  max-width: 100%; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text); font: 14.5px var(--sans);
+}
+
+/* Print / save as PDF: just the summary, on white */
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --text: #222; --muted: #555; --card: #fff; --line: #ddd; --accent-soft: #fff; }
+  .theme-toggle, .cx-back, .cx-head, .ms-drop, .ms-status, .ms-actions, .ms-audio, .ms-more, .cx-next { display: none !important; }
+  body { background: #fff; }
+  .cx-card { box-shadow: none; break-inside: avoid; }
+}

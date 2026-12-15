@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The basics · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- The basics (the glass flask on the desk). STARTER TEXT: rewrite any section in your own words. Each topic is a <section class="cx-card bx-card" id="...">; the pop-up on the flask in index.html links to these ids, so keep them. -->
+  <main class="cx-page">
+    <a class="cx-back" href="index.html">← Back to my desk</a>
+    <header class="cx-head">
+      <a class="cx-shelf" href="index.html" title="Back to my desk"><img src="img/flask.webp" alt="" width="110" height="148"></a>
+      <p class="cx-kicker">The glass flask on my desk</p>
+      <h1>The basics</h1>
+      <p class="cx-lede">The physics and chemistry underneath everything else on this desk. Density, heat, atoms, oxygen and force come back again and again in metallurgy, so they're worth getting right first.</p>
+    </header>
+
+    <nav class="cx-card cx-toc" aria-label="Topics on this page">
+      <h2>Jump to</h2>
+      <ul>
+        <li><a href="#density">Density</a></li>
+        <li><a href="#melting">Melting and boiling</a></li>
+        <li><a href="#heat">Heat and energy</a></li>
+        <li><a href="#expansion">Thermal expansion</a></li>
+        <li><a href="#conductivity">Conductivity</a></li>
+        <li><a href="#crystals">Atoms and crystals</a></li>
+        <li><a href="#redox">Oxidation and reduction</a></li>
+        <li><a href="#stress">Stress and strain</a></li>
+      </ul>
+    </nav>
+
+    <section class="cx-card bx-card" id="density">
+      <h2><span class="bx-emo" aria-hidden="true">⚖️</span> Density</h2>
+      <p>Density is how much mass is packed into a given space. Hold a steel ball and a plastic ball of the same size: same volume, very different weight in your hand.</p>
+      <p class="bx-formula"><span class="bx-f">ρ = m ÷ V</span><span class="bx-fn">density = mass ÷ volume, in g/cm³ (1 g/cm³ = 1000 kg/m³)</span></p>
+      <table class="bx-table">
+        <thead><tr><th>Material</th><th>Density (g/cm³)</th></tr></thead>
+        <tbody>
+          <tr><td>Water</td><td>1.00</td></tr>
+          <tr><td>Slag</td><td>about 2.5 to 3.5</td></tr>
+          <tr><td>Aluminium</td><td>2.70</td></tr>
+          <tr><td>Titanium</td><td>4.51</td></tr>
+          <tr><td>Liquid steel (at 1600 °C)</td><td>about 7.0</td></tr>
+          <tr><td>Solid steel</td><td>about 7.85</td></tr>
+          <tr><td>Copper</td><td>8.96</td></tr>
+          <tr><td>Lead</td><td>11.34</td></tr>
+          <tr><td>Gold</td><td>19.32</td></tr>
+        </tbody>
+      </table>
+      <div class="bx-try">
+        <p class="bx-try-h">Try it: how heavy is a cube?</p>
+        <div class="bx-row">
+          <label for="bx-mat">Material</label>
+          <select id="bx-mat">
+            <option value="1.00">Water</option>
+            <option value="2.70">Aluminium</option>
+            <option value="4.51">Titanium</option>
+            <option value="7.85" selected>Steel</option>
+            <option value="8.96">Copper</option>
+            <option value="11.34">Lead</option>
+            <option value="19.32">Gold</option>
+          </select>
+        </div>
+        <div class="bx-row">
+          <label for="bx-edge">Edge of the cube</label>
+          <input id="bx-edge" type="range" min="1" max="50" step="1" value="10">
+          <output id="bx-edge-out" for="bx-edge">10 cm</output>
+        </div>
+        <p class="bx-result" id="bx-result" aria-live="polite">A 10 cm cube of steel weighs 7.85 kg. The same cube of water weighs 1 kg.</p>
+      </div>
+      <p class="bx-floor"><b>In the plant:</b> slag is less than half as dense as liquid steel, so it floats on top in the ladle and the tundish, and the steel is tapped from underneath. Small oxide particles (inclusions) float up for the same reason, if they get enough time. Solid steel is denser than liquid steel, so the metal shrinks as it freezes: that is why castings need risers.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="melting">
+      <h2><span class="bx-emo" aria-hidden="true">🔥</span> Melting and boiling</h2>
+      <p>In a solid, bonds hold the atoms in place and they can only vibrate. Heating makes them vibrate harder, and at the melting point they break loose and slide past each other. The stronger the bonds, the higher the melting point.</p>
+      <table class="bx-table">
+        <thead><tr><th>Pure metal</th><th>Melts at</th></tr></thead>
+        <tbody>
+          <tr><td>Lead</td><td>327 °C</td></tr>
+          <tr><td>Zinc</td><td>420 °C</td></tr>
+          <tr><td>Aluminium</td><td>660 °C</td></tr>
+          <tr><td>Copper</td><td>1085 °C</td></tr>
+          <tr><td>Nickel</td><td>1455 °C</td></tr>
+          <tr><td>Iron</td><td>1538 °C</td></tr>
+          <tr><td>Titanium</td><td>1668 °C</td></tr>
+          <tr><td>Tungsten</td><td>3422 °C</td></tr>
+        </tbody>
+      </table>
+      <p>A pure metal melts at one temperature. An alloy melts over a range: it starts to melt at the <b>solidus</b> and is fully liquid at the <b>liquidus</b>, and in between it is a mushy mix of solid and liquid. Most plain carbon steels are fully liquid somewhere around 1450 to 1530 °C, depending on their carbon (see the <a href="fe-c.html">iron–carbon diagram</a>).</p>
+      <p class="bx-floor"><b>In the plant:</b> some metals boil surprisingly low. Zinc boils at 907 °C, far below steelmaking temperatures, so the zinc coating on galvanised scrap leaves an electric arc furnace as fume and ends up in the dust.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="heat">
+      <h2><span class="bx-emo" aria-hidden="true">♨️</span> Heat and energy</h2>
+      <p><b>Temperature</b> says how hot something is. <b>Heat</b> is the energy that flows from hot to cold. A spark from a grinder is over 1000 °C but barely hurts, while a bucket of hot water can scald you: the spark is very hot but holds very little heat.</p>
+      <p class="bx-formula"><span class="bx-f">Q = m × c × ΔT</span><span class="bx-fn">heat needed = mass × specific heat capacity × temperature rise</span></p>
+      <table class="bx-table">
+        <thead><tr><th>Material</th><th>Specific heat capacity, c</th></tr></thead>
+        <tbody>
+          <tr><td>Water</td><td>4.18 kJ/(kg·K)</td></tr>
+          <tr><td>Aluminium</td><td>0.90 kJ/(kg·K)</td></tr>
+          <tr><td>Iron</td><td>0.45 kJ/(kg·K)</td></tr>
+          <tr><td>Copper</td><td>0.39 kJ/(kg·K)</td></tr>
+        </tbody>
+      </table>
+      <p>At the melting point, extra heat goes into breaking bonds instead of raising the temperature. This hidden heat is the <b>latent heat of fusion</b>: about 247 kJ/kg for iron, 397 kJ/kg for aluminium and 334 kJ/kg for ice. It comes back out when the metal freezes.</p>
+      <p class="bx-floor"><b>In the plant:</b> heating a tonne of cold scrap to steelmaking temperature, melting included, takes roughly 1.4 GJ, close to 400 kWh. When the steel freezes in a continuous caster, the copper mould and the water sprays must carry its latent heat away before the strand can be cut.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="expansion">
+      <h2><span class="bx-emo" aria-hidden="true">↔️</span> Thermal expansion</h2>
+      <p>Hotter atoms vibrate more and need more room, so almost everything grows when it's heated and shrinks when it cools.</p>
+      <p class="bx-formula"><span class="bx-f">ΔL = α × L × ΔT</span><span class="bx-fn">change in length = expansion coefficient × length × temperature change</span></p>
+      <table class="bx-table">
+        <thead><tr><th>Material</th><th>α (µm per metre per °C)</th></tr></thead>
+        <tbody>
+          <tr><td>Invar (iron with 36% nickel)</td><td>about 1.2</td></tr>
+          <tr><td>Carbon steel</td><td>about 12</td></tr>
+          <tr><td>Austenitic stainless steel</td><td>about 17</td></tr>
+          <tr><td>Copper</td><td>about 17</td></tr>
+          <tr><td>Aluminium</td><td>about 23</td></tr>
+        </tbody>
+      </table>
+      <p>A 10 m steel beam that warms up by 40 °C grows 10 m × 0.000012 × 40 = 4.8 mm. That's why bridges and pipelines have expansion joints.</p>
+      <p class="bx-floor"><b>In the plant:</b> a continuous casting mould is tapered, narrower at the bottom, so it follows the steel shell as it cools and shrinks. In quenching, the surface cools and shrinks before the core, which is how parts distort or crack.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="conductivity">
+      <h2><span class="bx-emo" aria-hidden="true">⚡</span> Conductivity</h2>
+      <p>Metals have free electrons that roam between the atoms. They carry electric current, and they carry heat too. That's why metal feels cold to the touch: it pulls heat out of your hand quickly.</p>
+      <p class="bx-formula"><span class="bx-f">q = k × A × ΔT ÷ d</span><span class="bx-fn">heat flow through a wall = conductivity × area × temperature difference ÷ thickness</span></p>
+      <table class="bx-table">
+        <thead><tr><th>Material</th><th>Thermal conductivity, k (W/(m·K))</th></tr></thead>
+        <tbody>
+          <tr><td>Copper</td><td>about 400</td></tr>
+          <tr><td>Aluminium</td><td>about 237</td></tr>
+          <tr><td>Pure iron</td><td>about 80</td></tr>
+          <tr><td>Carbon steel</td><td>about 50</td></tr>
+          <tr><td>Stainless steel</td><td>about 16</td></tr>
+          <tr><td>Fireclay brick</td><td>about 1</td></tr>
+          <tr><td>Air</td><td>0.026</td></tr>
+        </tbody>
+      </table>
+      <p class="bx-floor"><b>In the plant:</b> the mould of a continuous caster is copper because it conducts heat about eight times better than steel, and the cooling water behind it carries the heat away. A ladle is lined with refractory brick for the opposite reason: to keep the heat in.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="crystals">
+      <h2><span class="bx-emo" aria-hidden="true">🔷</span> Atoms and crystals</h2>
+      <p>Metals are crystals: their atoms sit in a neat, repeating 3D pattern, like oranges stacked in a crate at the market. Three stackings cover most metals:</p>
+      <ul>
+        <li><b>Body-centred cubic (BCC):</b> iron at room temperature (ferrite, α), chromium, tungsten.</li>
+        <li><b>Face-centred cubic (FCC):</b> iron between 912 and 1394 °C (austenite, γ), aluminium, copper, nickel, gold.</li>
+        <li><b>Hexagonal close-packed (HCP):</b> titanium, zinc, magnesium.</li>
+      </ul>
+      <p>Iron changes its stacking as it heats up: BCC up to 912 °C, FCC from 912 to 1394 °C, then BCC again until it melts at 1538 °C. Carbon atoms are small enough to squeeze into the gaps between iron atoms. Austenite has bigger gaps and can hold up to about 2.1% carbon; ferrite holds at most about 0.02%. Cool austenite fast and the carbon gets trapped: that's martensite (see <a href="heat-treatment.html">heat treatment</a>).</p>
+      <p class="bx-floor"><b>In the plant:</b> a real piece of metal is millions of tiny crystals called grains. Smaller grains make a steel both stronger and tougher, which is why rolling mills control temperatures so carefully.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="redox">
+      <h2><span class="bx-emo" aria-hidden="true">🔄</span> Oxidation and reduction</h2>
+      <p><b>Oxidation</b> is when an element takes on oxygen (strictly, when it gives away electrons). <b>Reduction</b> is the reverse. They always happen together: if one thing is reduced, something else is oxidised.</p>
+      <p>Rust is iron slowly oxidising in air and water. Iron ore is iron oxide too, mostly hematite (Fe₂O₃) and magnetite (Fe₃O₄), so making iron means taking the oxygen back out:</p>
+      <p class="bx-formula"><span class="bx-f">Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂</span><span class="bx-fn">blast furnace: carbon monoxide from coke takes the oxygen</span></p>
+      <p class="bx-formula"><span class="bx-f">Fe₂O₃ + 3 H₂ → 2 Fe + 3 H₂O</span><span class="bx-fn">hydrogen direct reduction: water comes out instead of CO₂</span></p>
+      <p>Steelmaking goes the other way. In a basic oxygen furnace, oxygen is blown into the hot metal to burn off the extra carbon as CO gas, and to turn silicon, manganese and phosphorus into oxides that end up in the slag.</p>
+      <p class="bx-floor"><b>In the plant:</b> which metals hold on to their oxygen most tightly, and at what temperature carbon can take it away from them, is exactly what the <a href="ellingham.html">Ellingham diagram</a> shows.</p>
+    </section>
+
+    <section class="cx-card bx-card" id="stress">
+      <h2><span class="bx-emo" aria-hidden="true">📏</span> Stress and strain</h2>
+      <p><b>Stress</b> is force spread over an area. <b>Strain</b> is how much something stretches compared with its length.</p>
+      <p class="bx-formula"><span class="bx-f">σ = F ÷ A</span><span class="bx-fn">stress = force ÷ area, in MPa (1 MPa = 1 N/mm²)</span></p>
+      <p class="bx-formula"><span class="bx-f">ε = ΔL ÷ L</span><span class="bx-fn">strain = change in length ÷ original length</span></p>
+      <p>Pull a metal gently and it springs back like a very stiff spring: that's <b>elastic</b>. Pull past its <b>yield strength</b> and it stays stretched: that's <b>plastic</b>. Keep pulling and it thins (necks) and breaks at its <b>tensile strength</b>.</p>
+      <p>Stiffness is Young's modulus, E = σ ÷ ε:</p>
+      <table class="bx-table">
+        <thead><tr><th>Material</th><th>Young's modulus, E</th></tr></thead>
+        <tbody>
+          <tr><td>Steel</td><td>about 200 GPa</td></tr>
+          <tr><td>Copper</td><td>about 120 GPa</td></tr>
+          <tr><td>Titanium</td><td>about 115 GPa</td></tr>
+          <tr><td>Aluminium</td><td>about 70 GPa</td></tr>
+        </tbody>
+      </table>
+      <p>A 1 m steel bar loaded to 200 MPa stretches 200 ÷ 200,000 = 0.001 of its length, so 1 mm, and springs back when you let go. An aluminium bar would stretch about three times as much.</p>
+      <p class="bx-floor"><b>In the plant:</b> alloying and heat treatment change strength a lot, from about 250 MPa yield for mild steel to over 1500 MPa for some hardened steels, but they barely change stiffness: every steel has E close to 200 GPa.</p>
+    </section>
+
+    <section class="cx-card cx-analogy">
+      <h2>Next: the concepts</h2>
+      <p>With these in your pocket, the bigger ideas make more sense. They're in the books on my desk: <a href="concepts.html">concepts I explain</a>.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Watch me explain it</h2>
+      <p>I explain this with everyday analogies on my channel.</p>
+      <a class="cx-watch" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">m4metallurgy on YouTube ↗</a>
+    </section>
+
+    <nav class="cx-next" aria-label="More pages"><a href="index.html">← Back to my desk</a><a href="concepts.html">Concepts I explain →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+  <script src="basics.js"></script>
+</body>
+</html>

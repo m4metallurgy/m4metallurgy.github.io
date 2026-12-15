@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Software for metallurgy · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- Software for metallurgy. To add a tool, copy a <tr> in the right section
+       (add data-free to it if the tool is free or has a free version). Facts last checked 14 Dec 2026. -->
+  <main class="cx-page cx-wide">
+    <a class="cx-back" href="concepts.html">← All concepts</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Toolbox · Last checked 14 Dec 2026</p>
+      <h1>Software for metallurgy</h1>
+      <p class="cx-lede">Thermo-Calc and FactSage for phase diagrams, MAGMASOFT, ProCAST and FLOW-3D CAST for casting, DEFORM, FORGE and QForm for forming, Abaqus, Ansys and COMSOL for general simulation, HSC Chemistry and METSIM for extractive processes, and ImageJ, MTEX and GSAS-II for micrographs, EBSD and XRD.</p>
+    </header>
+
+    <section class="cx-card cx-analogy">
+      <h2>How to read this page</h2>
+      <ul>
+        <li><b>Most credible for</b>: the job the tool was built for, where it is widely used and validated in published work or industry.</li>
+        <li><b>Limitations</b>: where its answers get weak, or what it needs from you to give a good answer.</li>
+        <li><a class="cx-ok" href="#checks" aria-label="About the checks">✔</a> after a name: checked online on 14 Dec 2026 (owner, product scope or a specific claim). Click it for the source.</li>
+        <li>“Paid” tools usually have academic licences through universities; prices are not listed because they are quoted per customer.</li>
+      </ul>
+    </section>
+
+    <section class="cx-card">
+      <h2>Three rules that apply to every tool</h2>
+      <ol>
+        <li><b>A model is only as good as its data.</b> CALPHAD databases, flow-stress curves, heat-transfer coefficients and interatomic potentials decide the answer. Ask which database and version was used, and whether your alloy is inside the range it was fitted to.</li>
+        <li><b>Equilibrium is not what you get in the plant.</b> Real cooling, forging and welding are too fast for equilibrium. Use kinetic modules (Scheil, diffusion, precipitation) or experiments for real process conditions.</li>
+        <li><b>Validate with one real measurement.</b> A thermocouple trace, a dilatometry curve, a hardness profile or a micrograph is worth more than a colourful contour plot.</li>
+      </ol>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="quick">
+      <h2>Which tool for my question?</h2>
+      <p>Start from what you want to know. Each answer links to its section below.</p>
+      <div class="cx-table-wrap"><table class="cx-table cx-quick">
+        <thead><tr><th scope="col">I want to know…</th><th scope="col">Start with</th></tr></thead>
+        <tbody>
+          <tr><td>Which phases form in my alloy, and at what temperature?</td><td>Thermo-Calc for alloys, FactSage for slags and oxides; pycalphad if it has to be free. <a href="#thermo">Section 1 →</a></td></tr>
+          <tr><td>What do the TTT and CCT diagrams of my steel look like?</td><td>JMatPro or Thermo-Calc for a first estimate, then confirm with dilatometry. <a href="#thermo">Section 1 →</a></td></tr>
+          <tr><td>How big will my precipitates get after ageing?</td><td>Thermo-Calc Precipitation Module or MatCalc. <a href="#kinetics">Section 2 →</a></td></tr>
+          <tr><td>How deep will carburising or decarburisation go?</td><td>Thermo-Calc Diffusion Module (DICTRA) for the profile; DANTE for the whole part. <a href="#kinetics">Section 2 →</a></td></tr>
+          <tr><td>Will my casting have shrinkage porosity, misruns or trapped air?</td><td>MAGMASOFT or ProCAST; FLOW-3D CAST for die-casting filling. <a href="#casting">Section 3 →</a></td></tr>
+          <tr><td>Will my forging fill the die, and what load does it need?</td><td>DEFORM, FORGE or QForm; AutoForm for sheet stamping. <a href="#forming">Section 4 →</a></td></tr>
+          <tr><td>How much will my part distort after quenching or welding?</td><td>DANTE or DEFORM for quenching; SYSWELD or Simufact Welding for welds. <a href="#heat">Section 5 →</a></td></tr>
+          <tr><td>How does the steel flow in my ladle or tundish?</td><td>Ansys Fluent, or OpenFOAM if it has to be free; check with a water model. <a href="#fea">Section 6 →</a></td></tr>
+          <tr><td>Is this roasting, smelting or leaching reaction feasible, and what is the mass balance?</td><td>HSC Chemistry first; FactSage for real slags; METSIM or SysCAD for a whole plant. <a href="#extractive">Section 7 →</a></td></tr>
+          <tr><td>Will this alloy corrode in my process water?</td><td>OLI Corrosion Analyzer; HSC Eh–pH for a quick Pourbaix check. <a href="#corrosion">Section 8 →</a></td></tr>
+          <tr><td>What is the grain size or phase fraction in my micrograph?</td><td>ImageJ / Fiji (free), MIPAR or your microscope's software; MTEX for EBSD maps. <a href="#micro">Section 9 →</a></td></tr>
+          <tr><td>Which phases are in my sample, and how much retained austenite?</td><td>HighScore or DIFFRAC.EVA to identify; TOPAS or GSAS-II (free) to quantify. <a href="#xrd">Section 10 →</a></td></tr>
+          <tr><td>How do dislocations or grain boundaries behave at the atomic scale?</td><td>LAMMPS; VASP or Quantum ESPRESSO (free) for energies. <a href="#atomistic">Section 11 →</a></td></tr>
+          <tr><td>What is the equivalent of this grade in another standard?</td><td>Total Materia, then read the actual standard. <a href="#data">Section 12 →</a></td></tr>
+          <tr><td>Will my 3D-printed metal part distort?</td><td>Simufact Additive or Ansys Additive; Thermo-Calc AM Module for melt pool and microstructure. <a href="#am">Section 13 →</a></td></tr>
+          <tr><td>Which process settings matter most in my plant data?</td><td>Minitab or JMP for DOE and SPC; Python for automating it. <a href="#stats">Section 14 →</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- Search and filter: shown only when software.js runs. -->
+    <section class="cx-card cx-find" hidden>
+      <h2>Find a tool</h2>
+      <div class="cx-controls">
+        <label class="cx-search"><span>Search</span><input type="search" placeholder="e.g. EBSD, forging, Python" autocomplete="off"></label>
+        <label class="cx-free"><input type="checkbox"> Only free tools (or ones with a free version)</label>
+      </div>
+      <p class="cx-count cx-small" aria-live="polite"></p>
+    </section>
+
+    <nav class="cx-card cx-toc" aria-label="Purposes on this page">
+      <h2>Jump to a purpose</h2>
+      <ul>
+        <li><a href="#thermo">Phase diagrams &amp; thermodynamics</a></li>
+        <li><a href="#kinetics">Diffusion, precipitation &amp; microstructure</a></li>
+        <li><a href="#casting">Casting &amp; solidification</a></li>
+        <li><a href="#forming">Metal forming</a></li>
+        <li><a href="#heat">Heat treatment &amp; welding</a></li>
+        <li><a href="#fea">General FEA &amp; CFD</a></li>
+        <li><a href="#extractive">Extractive metallurgy &amp; flowsheets</a></li>
+        <li><a href="#corrosion">Corrosion</a></li>
+        <li><a href="#micro">Micrographs &amp; EBSD</a></li>
+        <li><a href="#xrd">X-ray diffraction</a></li>
+        <li><a href="#atomistic">Atomistic &amp; first-principles</a></li>
+        <li><a href="#data">Materials data &amp; selection</a></li>
+        <li><a href="#am">Additive manufacturing</a></li>
+        <li><a href="#stats">Statistics, DOE &amp; data</a></li>
+        <li><a href="#free">Free tools to start with</a></li>
+        <li><a href="#checks">Sanity checks &amp; sources</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="thermo" data-tools>
+      <h2>1. Phase diagrams &amp; thermodynamics (CALPHAD)</h2>
+      <p>What phases form, how much of each, at which temperature, for a given composition.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr data-free><td>Thermo-Calc <a class="cx-ok" href="https://help.thermocalc.com/2025b/content/thermo-calc/add-on-modules-about.htm" target="_blank" rel="noopener noreferrer" aria-label="Source for Thermo-Calc" title="Source: Thermo-Calc help, add-on modules">✔</a><span class="who">Thermo-Calc Software AB, Sweden · paid; free educational version limited to 3 elements</span></td>
+            <td>Multicomponent alloy equilibria: steels, Ni superalloys, Al, Ti, with alloy-specific databases (e.g. TCFE for steels). Property diagrams, Scheil solidification, and add-on modules for diffusion, precipitation, additive manufacturing and process metallurgy.</td>
+            <td>Answers depend on the database, and each database and add-on module is licensed separately. Default calculations are equilibrium. For slag-heavy pyrometallurgy, FactSage's oxide databases have the longer track record.</td></tr>
+          <tr><td>FactSage <a class="cx-ok" href="https://www.crct.polymtl.ca/fact/facthelp/faq.htm" target="_blank" rel="noopener noreferrer" aria-label="Source for FactSage" title="Source: FactSage FAQ (CRCT)">✔</a><span class="who">CRCT (Montréal) + GTT-Technologies (Aachen) · paid</span></td>
+            <td>Slags, oxides, mattes, salts and gases: steelmaking and non-ferrous smelting, refining, refractories. The Equilib module (Gibbs energy minimiser) with the FToxid slag database is the reference many pyrometallurgists use.</td>
+            <td>Equilibrium only: no built-in diffusion or precipitation kinetics. You must pick the right solution phases from the right databases; a wrong or duplicate choice gives a confident wrong answer. Steep learning curve.</td></tr>
+          <tr><td>Pandat <a class="cx-ok" href="https://computherm.com/docs/documentations/software-overview" target="_blank" rel="noopener noreferrer" aria-label="Source for Pandat" title="Source: CompuTherm software overview">✔</a><span class="who">CompuTherm LLC, USA · paid</span></td>
+            <td>Phase diagrams plus PanSolidification (Scheil with back-diffusion, dendrite arm spacing, microsegregation), PanPrecipitation and PanDiffusion. Common for Al, Ni and Ti alloys.</td>
+            <td>Smaller user base and fewer published steel validations than Thermo-Calc. Same database dependence as every CALPHAD tool. Module names have changed between versions.</td></tr>
+          <tr><td>JMatPro <a class="cx-ok" href="https://www.mdpi.com/2075-4701/13/7/1168" target="_blank" rel="noopener noreferrer" aria-label="Source for JMatPro" title="Source: Metals 2023 paper on CCT prediction for low-alloy steels">✔</a><span class="who">Sente Software, UK · paid</span></td>
+            <td>Fast property estimates from composition: TTT and CCT diagrams, Jominy curves, and temperature-dependent density, conductivity, viscosity and flow stress, often used as input data for casting and heat-treatment simulations.</td>
+            <td>Semi-empirical models; CCT is converted from TTT with additivity rules. Independent studies find accuracy drops for high-alloy and tool steels. Check against dilatometry before trusting it for design.</td></tr>
+          <tr data-free><td>pycalphad, OpenCalphad <a class="cx-ok" href="https://github.com/pycalphad/pycalphad" target="_blank" rel="noopener noreferrer" aria-label="Source for pycalphad" title="Source: pycalphad repository">✔</a><span class="who">Open source (MIT / GNU) · free</span></td>
+            <td>Learning CALPHAD, scripting your own calculations, research with published TDB database files.</td>
+            <td>No commercial-grade databases included, and the big commercial databases cannot be loaded. Results are only as good as the TDB file you find. Mostly code, little or no GUI.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="kinetics" data-tools>
+      <h2>2. Diffusion, precipitation &amp; microstructure evolution</h2>
+      <p>How fast things happen: carburising depth, precipitate size after ageing, how grains grow and how the microstructure deforms.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>Diffusion Module (DICTRA) <a class="cx-ok" href="https://help.thermocalc.com/2025b/content/thermo-calc/add-on-modules-about.htm" target="_blank" rel="noopener noreferrer" aria-label="Source for the Diffusion Module" title="Source: Thermo-Calc help, add-on modules">✔</a><span class="who">Thermo-Calc add-on · paid</span></td>
+            <td>Diffusion-controlled transformations with moving phase boundaries: carburising, decarburisation, homogenisation, microsegregation, post-weld heat treatment.</td>
+            <td>One-dimensional only (planar, cylindrical or spherical). Needs a mobility database matched to the thermodynamic one.</td></tr>
+          <tr><td>Precipitation Module (TC-PRISMA) <a class="cx-ok" href="https://help.thermocalc.com/2025b/content/precipitation/precipitation-demo-gm.htm" target="_blank" rel="noopener noreferrer" aria-label="Source for the Precipitation Module" title="Source: Thermo-Calc help, Precipitation Module options">✔</a><span class="who">Thermo-Calc add-on · paid; 3 elements without the licence</span></td>
+            <td>Mean-field precipitation kinetics: number density, mean radius and volume fraction over time in multicomponent alloys (ageing of Al and Ni alloys, carbides in steels).</td>
+            <td>Interfacial energy and nucleation sites usually have to be calibrated against experiments. Gives size distributions, not precipitate shapes or positions.</td></tr>
+          <tr data-free><td>MatCalc <a class="cx-ok" href="https://matcalc.at/wiki/doku.php?id=general" target="_blank" rel="noopener noreferrer" aria-label="Source for MatCalc" title="Source: MatCalc general information">✔</a><span class="who">MatCalc Engineering GmbH / TU Wien · free version limited to 3 components; paid full version</span></td>
+            <td>Precipitation through multi-step heat treatments in steels, Al and Ni alloys; the paid Pro tier adds grain growth and recrystallisation.</td>
+            <td>Mean-field like TC-PRISMA, so the same calibration need. Smaller community and fewer tutorials than Thermo-Calc.</td></tr>
+          <tr><td>MICRESS <a class="cx-ok" href="https://micress.rwth-aachen.de/products.html" target="_blank" rel="noopener noreferrer" aria-label="Source for MICRESS" title="Source: MICRESS products page">✔</a><span class="who">ACCESS e.V., RWTH Aachen · paid</span></td>
+            <td>Multiphase-field simulation of real microstructure shapes: dendrites, segregation, grain growth, recrystallisation, solid-state transformations, coupled to thermodynamic data.</td>
+            <td>Small domains (micrometres to about a millimetre) and long run times. Many parameters (interface mobility, anisotropy) are hard to measure.</td></tr>
+          <tr data-free><td>DAMASK <a class="cx-ok" href="https://www.mpie.de/4060575/damask" target="_blank" rel="noopener noreferrer" aria-label="Source for DAMASK" title="Source: DAMASK page, Max Planck">✔</a><span class="who">Max Planck Institute (Düsseldorf) and partners · free, open source</span></td>
+            <td>Crystal plasticity: how a measured grain structure and texture deforms, and where strain and stress concentrate.</td>
+            <td>Crystal plasticity parameters must be fitted to experiments. Large models need a cluster. Command-line and Python only.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="casting" data-tools>
+      <h2>3. Casting &amp; solidification</h2>
+      <p>Mould filling, solidification, shrinkage porosity, hot tears and as-cast microstructure.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>MAGMASOFT <a class="cx-ok" href="https://www.magmasoft.de/simulation/index.html" target="_blank" rel="noopener noreferrer" aria-label="Source for MAGMASOFT" title="Source: MAGMA autonomous engineering page">✔</a><span class="who">MAGMA GmbH, Aachen · paid</span></td>
+            <td>Foundry work: sand, die and investment casting, gating and feeding design, shrinkage porosity, and cast iron microstructure and properties (grey, compacted graphite, ductile). Virtual design of experiments to optimise a layout.</td>
+            <td>Casting only. Porosity and defect criteria are indicators, not certainties. Optimisation claims come from the vendor; the vendor itself says it does not replace process knowledge.</td></tr>
+          <tr><td>ProCAST <a class="cx-ok" href="https://www.businesswire.com/news/home/20231102411431/en/" target="_blank" rel="noopener noreferrer" aria-label="Source for ProCAST" title="Source: Keysight acquisition of ESI Group">✔</a><span class="who">ESI Group, owned by Keysight since 2023–24 · paid</span></td>
+            <td>Finite-element casting simulation: investment and thin-wall castings, stress, distortion and hot tearing, and grain-structure prediction (CAFE).</td>
+            <td>Meshing and set-up take longer than foundry-focused tools. Needs a lot of material data (often bought or estimated with JMatPro).</td></tr>
+          <tr><td>FLOW-3D CAST <a class="cx-ok" href="https://en.wikipedia.org/wiki/Flow_Science,_Inc." target="_blank" rel="noopener noreferrer" aria-label="Source for FLOW-3D CAST" title="Source: Flow Science, Inc. (ownership)">✔</a><span class="who">Flow Science, USA; in the same group as MAGMA (Dr. Flender Holding) since 2021–22 · paid</span></td>
+            <td>Free-surface flow during filling: high-pressure die casting, entrained air, oxide films, cold shuts and other flow-related defects.</td>
+            <td>Structured (box) mesh: thin, curved walls need a fine mesh. Stress and distortion are not its main strength.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cx-small">Shared limitation: every casting code depends on the metal–mould heat-transfer coefficient and on thermophysical data at high temperature, which are rarely measured for your exact alloy and mould. Calibrate with thermocouples in a trial casting.</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="forming" data-tools>
+      <h2>4. Metal forming (forging, rolling, extrusion, sheet)</h2>
+      <p>Die filling, loads, folds and laps, die wear, springback, grain size after hot working.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>DEFORM <a class="cx-ok" href="https://wildeanalysis.co.uk/software/manufacturing-simulation/deform/microstructure" target="_blank" rel="noopener noreferrer" aria-label="Source for DEFORM" title="Source: DEFORM microstructure module (distributor page)">✔</a><span class="who">Scientific Forming Technologies Corp. (SFTC), USA · paid</span></td>
+            <td>Bulk forming (forging, rolling, extrusion), machining and heat treatment in one tool; grain size and recrystallisation (JMAK and cellular automata models); phases, hardness and distortion in steels.</td>
+            <td>Needs flow-stress curves and friction data for your material and temperature. In the grain model, dynamic recrystallisation is calculated in the step after deformation, so you need a following step to see it. Not a sheet-metal tool.</td></tr>
+          <tr><td>FORGE NxT <a class="cx-ok" href="https://materialsdata.nist.gov/handle/11256/476" target="_blank" rel="noopener noreferrer" aria-label="Source for FORGE" title="Source: NIST materials software catalogue entry for FORGE">✔</a><span class="who">Transvalor, France · paid</span></td>
+            <td>Hot, warm and cold forging in 2D and 3D: die filling, die wear and stress, grain flow; ring rolling (with grain-size models), cross-wedge rolling and cold forming such as heading and wire drawing.</td>
+            <td>Same data dependence as DEFORM (flow stress, friction, heat transfer to dies). Little published detail on wire drawing beyond the vendor's own brochures.</td></tr>
+          <tr><td>QForm UK <a class="cx-ok" href="https://www.qform3d.com" target="_blank" rel="noopener noreferrer" aria-label="Source for QForm" title="Source: QForm website">✔</a><span class="who">QForm Group · paid</span></td>
+            <td>Cold, warm and hot die forging, open-die forging, rolling, and especially aluminium profile extrusion and extrusion die design.</td>
+            <td>Same data dependence. Most published material comes from the vendor and its users, so look for independent validation for your process.</td></tr>
+          <tr><td>Simufact Forming <a class="cx-ok" href="https://community.cadence.com/cadence_blogs_8/b/pss/posts/new-version-announcements-vmc-manufacturing-solutions-are-now-available" target="_blank" rel="noopener noreferrer" aria-label="Source for Simufact Forming" title="Source: Cadence announcement of Simufact 2026.2 releases">✔</a><span class="who">Now released by Cadence (bought Hexagon's Design &amp; Engineering business, Feb 2026) · paid</span></td>
+            <td>Forging, rolling and cold forming with a process-oriented interface aimed at production engineers.</td>
+            <td>Same data dependence. Ownership changed in 2026, so check licensing and support terms with the current owner.</td></tr>
+          <tr><td>AutoForm <a class="cx-ok" href="https://www.autoform.com/en/how-the-process-description-influences-springback-results" target="_blank" rel="noopener noreferrer" aria-label="Source for AutoForm" title="Source: AutoForm on springback and process description">✔</a><span class="who">AutoForm Engineering, Switzerland (founded 1995) · paid</span></td>
+            <td>Sheet-metal stamping and car-body assembly: formability, thinning, splits and wrinkles, springback and its compensation, die-face design. Widely used in automotive tooling.</td>
+            <td>Sheet only. Springback depends on describing the real process (tool motions, secondary operations) and on the hardening model and material card; advanced high-strength steels need cyclic tests. One deterministic answer per run unless you run variation studies.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="heat" data-tools>
+      <h2>5. Heat treatment &amp; welding</h2>
+      <p>Phases, hardness, residual stress and distortion after quenching, carburising or welding.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>DANTE <a class="cx-ok" href="https://www.ansys.com/partner-ecosystem/software-partners/dante" target="_blank" rel="noopener noreferrer" aria-label="Source for DANTE" title="Source: Ansys partner page for DANTE">✔</a><span class="who">DANTE Solutions, USA · paid add-on to Ansys Mechanical or Abaqus</span></td>
+            <td>Steel heat treatment: quenching (oil, water, polymer, gas) and carburising, predicting phase fractions, hardness, residual stress and distortion.</td>
+            <td>Steels only. You also need a licence for the host FE code. Results depend on quench heat-transfer coefficients and steel-specific transformation data.</td></tr>
+          <tr><td>SYSWELD <a class="cx-ok" href="https://www.businesswire.com/news/home/20231102411431/en/" target="_blank" rel="noopener noreferrer" aria-label="Source for SYSWELD" title="Source: Keysight acquisition of ESI Group">✔</a><span class="who">ESI Group, owned by Keysight · paid</span></td>
+            <td>Welding and heat-treatment distortion and residual stress, with metallurgical phase changes in the heat-affected zone.</td>
+            <td>The weld heat source must be calibrated against a real weld cross-section. Multi-pass welds on large parts take long run times.</td></tr>
+          <tr><td>Simufact Welding <a class="cx-ok" href="https://community.cadence.com/cadence_blogs_8/b/pss/posts/new-version-announcements-vmc-manufacturing-solutions-are-now-available" target="_blank" rel="noopener noreferrer" aria-label="Source for Simufact Welding" title="Source: Cadence announcement of Simufact 2026.2 releases">✔</a><span class="who">Now released by Cadence · paid</span></td>
+            <td>Distortion and residual stress from arc, laser and spot welding; comparing weld sequences and clamping.</td>
+            <td>Same heat-source calibration need. Aimed at the structural outcome more than detailed weld-metal microstructure.</td></tr>
+          <tr><td>COMSOL Metal Processing Module <a class="cx-ok" href="https://doc.comsol.com/5.6/doc/com.comsol.help.models.metproc.transformation_diagram_computation/transformation_diagram_computation.html" target="_blank" rel="noopener noreferrer" aria-label="Source for the COMSOL Metal Processing Module" title="Source: COMSOL documentation, transformation diagram example">✔</a><span class="who">COMSOL AB, Sweden · paid add-on</span></td>
+            <td>Phase-transformation models (quenching, carburising) that you can couple freely with heat transfer, mechanics and other physics. Good for teaching and research where you want to see every equation.</td>
+            <td>Less turnkey than DANTE or DEFORM for industrial parts: you set up more of the physics and material data yourself.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cx-small">DEFORM (section 4) also covers heat treatment. A 2007 review found no study evaluating commercial heat-treatment software specifically for steel castings, so validate for your own parts.</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="fea" data-tools>
+      <h2>6. General FEA &amp; CFD</h2>
+      <p>When no specialist tool fits: fatigue of a component, ladle and tundish flow, furnace heat transfer.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr data-free><td>Abaqus <a class="cx-ok" href="https://www.3ds.com/edu/education/students/solutions/abaqus-le" target="_blank" rel="noopener noreferrer" aria-label="Source for Abaqus" title="Source: Abaqus Learning Edition page">✔</a><span class="who">Dassault Systèmes SIMULIA · paid; free Learning Edition (Windows only, up to 1,000 nodes)</span></td>
+            <td>Nonlinear solid mechanics: plasticity, contact, fracture, and your own material laws through user subroutines (UMAT/VUMAT). Common in research papers.</td>
+            <td>General purpose: the metallurgy (transformations, recrystallisation) is yours to add. Steep learning curve. 1,000 nodes is only enough for learning.</td></tr>
+          <tr data-free><td>Ansys Mechanical, Ansys Fluent <a class="cx-ok" href="https://www.ansys.com/academic/students/ansys-student" target="_blank" rel="noopener noreferrer" aria-label="Source for Ansys" title="Source: Ansys Student page">✔</a><span class="who">Ansys, part of Synopsys since July 2025 · paid; free Ansys Student (128K nodes structural, 1M cells fluids, learning use only)</span></td>
+            <td>Structural analysis (Mechanical) and CFD (Fluent): gas stirring in ladles, tundish flow, furnace combustion and heat transfer.</td>
+            <td>Multiphase steel–slag–gas flow needs validation with water models or plant data. As with Abaqus, the metallurgy is yours to add.</td></tr>
+          <tr><td>COMSOL Multiphysics <a class="cx-ok" href="https://www.comsol.com/model/induction-heating-of-a-steel-billet-330" target="_blank" rel="noopener noreferrer" aria-label="Source for COMSOL Multiphysics" title="Source: COMSOL induction heating of a steel billet model">✔</a><span class="who">COMSOL AB · paid</span></td>
+            <td>Coupled physics in one model (heat, flow, electromagnetics, chemistry): induction heating, electromagnetic stirring, electrolysis cells.</td>
+            <td>Large 3D transient models get slow. Add-on modules are licensed separately.</td></tr>
+          <tr data-free><td>OpenFOAM <a class="cx-ok" href="https://en.wikipedia.org/wiki/OpenFOAM" target="_blank" rel="noopener noreferrer" aria-label="Source for OpenFOAM" title="Source: OpenFOAM (history of the two distributions)">✔</a><span class="who">Open source, GPL · free; two lines: openfoam.org (OpenFOAM Foundation) and openfoam.com (OpenCFD, part of ESI, now Keysight)</span></td>
+            <td>CFD where you need to change the solver itself, for example research on tundish flow, bubble plumes or solidification with custom models.</td>
+            <td>Command-line, steep learning curve, no vendor support unless you pay a consultant. The two lines number their versions differently and are not always compatible.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="extractive" data-tools>
+      <h2>7. Extractive metallurgy &amp; plant flowsheets</h2>
+      <p>Reaction feasibility, mass and energy balances, roasting, leaching, smelting and whole-plant flowsheets.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>HSC Chemistry <a class="cx-ok" href="https://metso.com/portfolio/hsc-chemistry" target="_blank" rel="noopener noreferrer" aria-label="Source for HSC Chemistry" title="Source: Metso HSC Chemistry page">✔</a><span class="who">Metso, Finland (formerly Outotec) · paid; current line is HSC 10</span></td>
+            <td>Quick thermochemistry: reaction ΔG and ΔH, equilibrium compositions, Ellingham-type and Eh–pH (Pourbaix) diagrams, mass balancing, and HSC Sim flowsheets for hydro- and pyrometallurgy. Very common in teaching.</td>
+            <td>Large species database, but simple solution models: mixtures are treated as ideal unless you supply activity coefficients. For real slags and alloys, use FactSage or Thermo-Calc.</td></tr>
+          <tr><td>METSIM <a class="cx-ok" href="https://metsim.com/" target="_blank" rel="noopener noreferrer" aria-label="Source for METSIM" title="Source: METSIM website">✔</a><span class="who">METSIM International, USA · paid</span></td>
+            <td>Mass and energy balances of complex metallurgical flowsheets, with heat-balance models for kilns, furnaces, autoclaves and dryers, plus dynamic simulation and costing modules.</td>
+            <td>Unit-operation models need plant or pilot data to be meaningful. Little independent comparison with SysCAD or others is published.</td></tr>
+          <tr><td>SysCAD <a class="cx-ok" href="https://help.syscad.net/images/0/09/SysCAD_General_Information.pdf" target="_blank" rel="noopener noreferrer" aria-label="Source for SysCAD" title="Source: SysCAD general information">✔</a><span class="who">Kenwalt, Australia · paid</span></td>
+            <td>Steady-state and dynamic process simulation for mineral processing and base-metal plants (copper, nickel, zinc, lead); can link to ChemApp for rigorous thermodynamics.</td>
+            <td>Consultants report that its built-in mineral-processing unit models are limited, so they often write their own with the model developer kit. Needs unit-model data, like METSIM.</td></tr>
+          <tr><td>Aspen Plus <a class="cx-ok" href="https://www.emerson.com/en-us/news/2025/emerson-completes-acquisition-of-remaining-outstanding-shares-of-aspentech" target="_blank" rel="noopener noreferrer" aria-label="Source for Aspen Plus" title="Source: Emerson completes AspenTech acquisition">✔</a><span class="who">AspenTech, fully owned by Emerson since March 2025 · paid</span></td>
+            <td>The chemical side of a metallurgical plant: gas cleaning, acid plants, solvent extraction, electrolyte solution chemistry.</td>
+            <td>Built for fluids. Molten slag and metal phases need external thermodynamics or custom models.</td></tr>
+          <tr><td>JKSimMet <a class="cx-ok" href="https://research.chalmers.se/en/publication/545988" target="_blank" rel="noopener noreferrer" aria-label="Source for JKSimMet" title="Source: survey and simulation-based comminution case study">✔</a><span class="who">JKTech (University of Queensland) · paid</span></td>
+            <td>Comminution and classification circuits: crushers, mills, cyclones and screens in ore dressing.</td>
+            <td>Models must be fitted to a plant survey and ore breakage tests; its manual puts checking input data on the user.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="corrosion" data-tools>
+      <h2>8. Corrosion</h2>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>OLI Studio: Corrosion Analyzer <a class="cx-ok" href="https://olisystems.com/software/oli-studio/oli-studio-corrosion-analyzer/" target="_blank" rel="noopener noreferrer" aria-label="Source for OLI Corrosion Analyzer" title="Source: OLI Corrosion Analyzer page">✔</a><span class="who">OLI Systems, USA · paid</span></td>
+            <td>Real process waters: speciation, Pourbaix diagrams at temperature and pressure, general corrosion rates for alloys in its database, and scaling.</td>
+            <td>Strongest for thermodynamic tendency and uniform corrosion. Localised attack (pitting, crevice, stress corrosion cracking) is only partly covered, and only alloys in its database.</td></tr>
+          <tr><td>HSC Chemistry Eh–pH <a class="cx-ok" href="https://metso.com/portfolio/hsc-chemistry/eh-ph-diagrams-module" target="_blank" rel="noopener noreferrer" aria-label="Source for the HSC Eh-pH module" title="Source: Metso HSC Eh-pH diagrams module">✔</a><span class="who">Metso · paid (see section 7)</span></td>
+            <td>Quick Pourbaix diagrams for corrosion, leaching and selective precipitation, for teaching and first checks.</td>
+            <td>Thermodynamics only, at one temperature per diagram: says whether a metal can corrode, not how fast. Its own manual advises combining results with experiments.</td></tr>
+          <tr><td>COMSOL Corrosion Module <a class="cx-ok" href="https://doc.comsol.com/6.4/doc/com.comsol.help.corr/IntroductionToCorrosionModule.pdf" target="_blank" rel="noopener noreferrer" aria-label="Source for the COMSOL Corrosion Module" title="Source: Introduction to the COMSOL Corrosion Module">✔</a><span class="who">COMSOL AB · paid add-on</span></td>
+            <td>Current distribution in galvanic couples and cathodic protection design (e.g. sacrificial anodes on offshore steel).</td>
+            <td>Built-in polarisation data covers common metals and electrolytes only; for your own environment, measure the curves, because the answer is only as good as they are.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="micro" data-tools>
+      <h2>9. Micrographs &amp; EBSD</h2>
+      <p>Grain size, phase fractions, inclusions, nodularity, texture and misorientation from images and EBSD maps.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr data-free><td>ImageJ / Fiji <a class="cx-ok" href="https://imagej.net/imagej-wiki-static/Fiji" target="_blank" rel="noopener noreferrer" aria-label="Source for ImageJ and Fiji" title="Source: Fiji page on imagej.net">✔</a><span class="who">Started at NIH, now a community project · free, open source</span></td>
+            <td>Phase fractions by thresholding, particle and grain measurements, scale bars, repeatable macros. Fiji bundles many extra plugins. Cited in thousands of papers.</td>
+            <td>Thresholding is subjective, and finding grain boundaries on etched micrographs is hard. Measures 2D sections; 3D sizes need stereology. Built mainly for biology, so metallurgy routines often need plugins or macros.</td></tr>
+          <tr><td>MIPAR <a class="cx-ok" href="https://pdf.directindustry.com/pdf/mipar/metals-infographic/4570193-1050936.html" target="_blank" rel="noopener noreferrer" aria-label="Source for MIPAR" title="Source: MIPAR metals catalogue (vendor)">✔</a><span class="who">MIPAR Software, USA · paid</span></td>
+            <td>Deep-learning segmentation and batch analysis of micrographs, including grain size to ASTM E112.</td>
+            <td>The E112 accuracy is a vendor claim; no independent benchmark was found. Models need representative training images, and polishing and etching quality still decide the result.</td></tr>
+          <tr><td>Microscope vendor software <a class="cx-ok" href="https://knowledge.zeiss.com/rms/en/zen-core/toolkits-modules/application-and-workflow-toolkits/non-metallic-inclusion-analysis-nmi/introduction-to-standards" target="_blank" rel="noopener noreferrer" aria-label="Source for microscope vendor software" title="Source: ZEISS ZEN core inclusion analysis standards">✔</a><span class="who">ZEISS ZEN core, Evident (formerly Olympus) Stream, Leica and others · paid</span></td>
+            <td>Routine lab measurements tied to the microscope: grain size (comparison charts, intercept, planimetric), inclusion rating to ASTM E45, ISO 4967, EN 10247 and others, graphite nodularity, phase fractions, layer thickness.</td>
+            <td>Results can differ between vendors and settings, and automatic grain-boundary detection needs high-contrast etching. Most capability claims come from the vendors; check against the manual method in the standard now and then.</td></tr>
+          <tr data-free><td>MTEX <a class="cx-ok" href="https://mtex-toolbox.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Source for MTEX" title="Source: MTEX homepage">✔</a><span class="who">Open source MATLAB toolbox · free, but needs a MATLAB licence</span></td>
+            <td>EBSD and texture: orientation distribution functions, pole figures, grain reconstruction, grain-boundary and misorientation analysis, all scripted so it is repeatable.</td>
+            <td>Needs MATLAB, and it is scripts only, no point-and-click.</td></tr>
+          <tr><td>OIM Analysis, AZtecCrystal <a class="cx-ok" href="https://oxinst.com/blogs/ebsd-data-processing-best-practice" target="_blank" rel="noopener noreferrer" aria-label="Source for OIM Analysis and AZtecCrystal" title="Source: Oxford Instruments, EBSD data processing best practice">✔</a><span class="who">EDAX; Oxford Instruments · paid, usually bought with the EBSD detector</span></td>
+            <td>Everyday EBSD maps: IPF and phase maps, grain size, KAM and local misorientation.</td>
+            <td>Tied to one vendor. Clean-up can change grain sizes and make grain shapes look artificial, and grain size depends on the tolerance angle (5° by default in OIM). Always report the clean-up and grain settings you used.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="xrd" data-tools>
+      <h2>10. X-ray diffraction</h2>
+      <p>Phase identification, phase quantities (Rietveld), retained austenite, crystallite size and strain.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>HighScore Plus <a class="cx-ok" href="https://www.cambridge.org/core/journals/powder-diffraction/article/highscore-suite/C5F7C0DD3DA96EA5E0CFF1A0C9C87DF3" target="_blank" rel="noopener noreferrer" aria-label="Source for HighScore" title="Source: The HighScore suite, Powder Diffraction">✔</a><span class="who">Malvern Panalytical · paid</span></td>
+            <td>Phase identification against ICDD or COD databases, plus Rietveld quantification and cluster analysis (the “Plus” option), in one interface.</td>
+            <td>Phase ID is only as good as the reference database you license.</td></tr>
+          <tr><td>DIFFRAC.EVA, TOPAS <a class="cx-ok" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4849620" target="_blank" rel="noopener noreferrer" aria-label="Source for TOPAS" title="Source: NIST work on the fundamental parameters approach">✔</a><span class="who">Bruker · paid</span></td>
+            <td>EVA for phase ID; TOPAS for Rietveld, fundamental-parameters peak fitting (checked against NIST's own code), crystallite size and microstrain.</td>
+            <td>TOPAS is powerful but its scripting takes time to learn.</td></tr>
+          <tr data-free><td>GSAS-II <a class="cx-ok" href="https://aps.anl.gov/Science/Scientific-Software/GSASII" target="_blank" rel="noopener noreferrer" aria-label="Source for GSAS-II" title="Source: Argonne APS GSAS-II page">✔</a><span class="who">Argonne National Laboratory · free, open source</span></td>
+            <td>Rietveld refinement of lab, synchrotron and neutron data, many phases and datasets at once, with scripting.</td>
+            <td>The interface is dense for beginners. No commercial support.</td></tr>
+          <tr data-free><td>FullProf <a class="cx-ok" href="https://powder.ornl.gov/bragg_diffraction/data_analysis/software.html" target="_blank" rel="noopener noreferrer" aria-label="Source for FullProf" title="Source: ORNL diffraction software list">✔</a><span class="who">ILL, France · free</span></td>
+            <td>Rietveld refinement of X-ray and neutron data, including magnetic structures.</td>
+            <td>Older, input-file based workflow.</td></tr>
+          <tr><td>ICDD PDF-5+ <a class="cx-ok" href="https://icdd.com/pdf-5" target="_blank" rel="noopener noreferrer" aria-label="Source for ICDD PDF-5+" title="Source: ICDD PDF-5+ page">✔</a><span class="who">International Centre for Diffraction Data · paid (free alternative: Crystallography Open Database)</span></td>
+            <td>The reference database for phase identification; since Release 2024 it combines the former PDF-4+ and PDF-4/Organics, with over a million entries.</td>
+            <td>A licence for one release; the database itself does not quantify phases.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cx-small">Shared limitation: lab XRD rarely sees phases below about 1–2 wt%. Texture in rolled or forged samples distorts peak intensities, so retained austenite measurements need care (ASTM E975 describes the method).</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="atomistic" data-tools>
+      <h2>11. Atomistic &amp; first-principles</h2>
+      <p>Energies, elastic constants, defects and interfaces from atoms up; often input for CALPHAD and larger-scale models.</p>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>VASP <a class="cx-ok" href="https://vasp.at/info/faq/purchase_vasp/" target="_blank" rel="noopener noreferrer" aria-label="Source for VASP" title="Source: VASP licensing FAQ">✔</a><span class="who">VASP Software GmbH, Vienna · paid; each research group buys its own licence, not transferable</span></td>
+            <td>Density functional theory (DFT): formation energies, elastic constants, defect, stacking-fault and interface energies.</td>
+            <td>Ground state at 0 K, so temperature effects need extra work. Practical up to a few hundred atoms. Not a microstructure tool.</td></tr>
+          <tr data-free><td>Quantum ESPRESSO <a class="cx-ok" href="https://pubmed.ncbi.nlm.nih.gov/21832390/" target="_blank" rel="noopener noreferrer" aria-label="Source for Quantum ESPRESSO" title="Source: Quantum ESPRESSO paper (J. Phys.: Condens. Matter 2009)">✔</a><span class="who">Open source, GPL · free</span></td>
+            <td>The same kind of plane-wave DFT calculations as VASP, free.</td>
+            <td>Same 0 K and size limits; more set-up choices left to you (pseudopotentials).</td></tr>
+          <tr data-free><td>LAMMPS <a class="cx-ok" href="https://www.energy.gov/cmei/h2awsm/lammps-open-source-high-performance-and-high-fidelity-molecular-dynamics-code" target="_blank" rel="noopener noreferrer" aria-label="Source for LAMMPS" title="Source: US Department of Energy page on LAMMPS">✔</a><span class="who">Sandia National Laboratories · free, open source (GPL)</span></td>
+            <td>Molecular dynamics of dislocations, grain boundaries, nano-scale deformation and diffusion mechanisms.</td>
+            <td>Nanometres and nanoseconds, so strain rates are unrealistically high. The answer depends on the interatomic potential; check it in the NIST Interatomic Potentials Repository.</td></tr>
+          <tr data-free><td>Materials Project <a class="cx-ok" href="https://newscenter.lbl.gov/2026/01/13/accelerating-discovery-how-the-materials-project-is-helping-to-usher-in-the-ai-revolution-for-materials-science/" target="_blank" rel="noopener noreferrer" aria-label="Source for Materials Project" title="Source: Berkeley Lab news on the Materials Project">✔</a><span class="who">Lawrence Berkeley National Laboratory · free online database (CC BY 4.0)</span></td>
+            <td>Computed crystal structures, formation energies and phase stability for over 200,000 inorganic materials.</td>
+            <td>0 K DFT values, mostly ordered compounds; not a substitute for assessed alloy databases.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="data" data-tools>
+      <h2>12. Materials data &amp; selection</h2>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>Ansys Granta EduPack, Granta MI <a class="cx-ok" href="https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys" target="_blank" rel="noopener noreferrer" aria-label="Source for Granta" title="Source: Synopsys completes acquisition of Ansys">✔</a><span class="who">Ansys (Synopsys) · paid; EduPack usually through universities</span></td>
+            <td>Materials selection with Ashby charts and teaching (EduPack); company materials-data management (MI).</td>
+            <td>Generic “typical” values, not design allowables for a specific heat or supplier.</td></tr>
+          <tr><td>Total Materia <a class="cx-ok" href="https://www.totalmateria.com/" target="_blank" rel="noopener noreferrer" aria-label="Source for Total Materia" title="Source: Total Materia website">✔</a><span class="who">Total Materia AG, Switzerland (formerly Key to Metals) · paid</span></td>
+            <td>Cross-referencing equivalent grades between standards (EN, ASTM, JIS, GB, IS and others), with compositions and properties.</td>
+            <td>“Equivalent” grades are approximate: composition limits and test methods differ. Always read the actual standard before substituting.</td></tr>
+          <tr data-free><td>MatWeb <a class="cx-ok" href="https://matweb.com/reference/disclaimer.aspx" target="_blank" rel="noopener noreferrer" aria-label="Source for MatWeb" title="Source: MatWeb disclaimer">✔</a><span class="who">MatWeb, LLC · free online</span></td>
+            <td>Quick datasheet look-ups; about 90% of its datasheets come from manufacturers' own testing.</td>
+            <td>Some values are estimated from similar materials, and MatWeb's own terms say not to rely on it for structural or engineering decisions. Never use it for design.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="am" data-tools>
+      <h2>13. Additive manufacturing (metal 3D printing)</h2>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>Thermo-Calc AM Module <a class="cx-ok" href="https://thermocalc.com/products/add-on-modules/additive-manufacturing-module/" target="_blank" rel="noopener noreferrer" aria-label="Source for the Thermo-Calc AM Module" title="Source: Thermo-Calc Additive Manufacturing Module page">✔</a><span class="who">Thermo-Calc add-on · paid</span></td>
+            <td>Laser and electron-beam powder bed fusion: melt pool and thermal history, linked to the Diffusion and Precipitation modules for microstructure.</td>
+            <td>Melt-pool and track scale, not whole-part distortion. Each coupled module needs its own licence.</td></tr>
+          <tr><td>Simufact Additive <a class="cx-ok" href="https://community.cadence.com/cadence_blogs_8/b/pss/posts/new-version-announcements-vmc-manufacturing-solutions-are-now-available" target="_blank" rel="noopener noreferrer" aria-label="Source for Simufact Additive" title="Source: Cadence announcement of Simufact 2026.2 releases">✔</a><span class="who">Now released by Cadence · paid</span></td>
+            <td>Part-scale distortion and residual stress, support design and pre-deformed geometry to compensate distortion.</td>
+            <td>Uses simplified, lumped layers, so good for distortion trends, not microstructure.</td></tr>
+          <tr><td>Ansys Additive <a class="cx-ok" href="https://www.ansys.com/products/additive/ansys-additive-suite" target="_blank" rel="noopener noreferrer" aria-label="Source for Ansys Additive" title="Source: Ansys Additive Suite page">✔</a><span class="who">Ansys (Synopsys) · paid; the Additive Suite is an add-on to Ansys Mechanical Enterprise</span></td>
+            <td>Part-scale distortion and build-failure checks (Additive Print), plus melt-pool, porosity and microstructure studies for process parameters (Additive Science).</td>
+            <td>Part scale is simplified and melt-pool scale is too slow for whole parts. Published distortion calibration is mostly for Ti-6Al-4V on one machine type; calibrate for your alloy and printer.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="stats" data-tools>
+      <h2>14. Statistics, design of experiments &amp; data</h2>
+      <div class="cx-table-wrap"><table class="cx-table">
+        <thead><tr><th scope="col">Software</th><th scope="col">Most credible for</th><th scope="col">Limitations</th></tr></thead>
+        <tbody>
+          <tr><td>Minitab <a class="cx-ok" href="https://www.minitab.com/en-us/products/Minitab" target="_blank" rel="noopener noreferrer" aria-label="Source for Minitab" title="Source: Minitab Statistical Software page">✔</a><span class="who">Minitab LLC · paid</span></td>
+            <td>Plant quality work: control charts, process capability (Cp, Cpk, Ppk), design of experiments, regression. A standard in Six Sigma training.</td>
+            <td>Point-and-click makes it easy to run a test whose assumptions your data break (normality, independence).</td></tr>
+          <tr><td>JMP <a class="cx-ok" href="https://www.jmp.com/en/company/about-us" target="_blank" rel="noopener noreferrer" aria-label="Source for JMP" title="Source: JMP, about us">✔</a><span class="who">JMP Statistical Discovery, a SAS subsidiary · paid</span></td>
+            <td>Custom and optimal experiment designs, SPC, and visual exploration of process data.</td>
+            <td>Same statistical pitfalls; licence cost.</td></tr>
+          <tr data-free><td>Python, R<span class="who">Open source · free</span></td>
+            <td>Automating analysis, machine learning on process and test data, plotting; libraries such as pandas, scikit-learn and pymatgen.</td>
+            <td>Metallurgical datasets are often small, so machine-learning models overfit and extrapolate badly outside the compositions and process windows they were trained on.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card cx-analogy" id="free">
+      <h2>Free tools to start with</h2>
+      <ul>
+        <li><b>Phase diagrams:</b> Thermo-Calc educational version (3 elements), MatCalc free version (3 components), pycalphad.</li>
+        <li><b>Micrographs and EBSD:</b> ImageJ / Fiji; MTEX if your university has MATLAB.</li>
+        <li><b>XRD:</b> GSAS-II, FullProf, and the Crystallography Open Database.</li>
+        <li><b>Simulation:</b> Ansys Student, Abaqus Learning Edition (small models only), OpenFOAM.</li>
+        <li><b>Atoms:</b> Quantum ESPRESSO, LAMMPS, Materials Project.</li>
+        <li>Ask your university library or department: many have Granta EduPack, FactSage, HSC Chemistry or Thermo-Calc licences you can use.</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="checks">
+      <h2>Sanity checks &amp; sources</h2>
+      <p>Every tool on this page was checked online on 14 Dec 2026; click its ✔ for the source. The one exception is Python and R, which are general programming languages. These checks changed or sharpened what you would read in older lists:</p>
+      <h3 class="cx-sub">Owners and names that changed</h3>
+      <ul>
+        <li><b>Ansys is now part of Synopsys</b> (completed 17 Jul 2025), so Ansys Mechanical, Fluent, Granta and Additive are Synopsys products. <a href="https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys" target="_blank" rel="noopener noreferrer">Synopsys ↗</a></li>
+        <li><b>ESI Group (ProCAST, SYSWELD, and OpenCFD, which makes the openfoam.com edition) belongs to Keysight</b>: controlling stake Nov 2023, rest bought Jan 2024. <a href="https://www.businesswire.com/news/home/20231102411431/en/" target="_blank" rel="noopener noreferrer">Business Wire ↗</a> <a href="https://en.wikipedia.org/wiki/OpenFOAM" target="_blank" rel="noopener noreferrer">OpenFOAM ↗</a></li>
+        <li><b>Hexagon's Design &amp; Engineering business (MSC Software) went to Cadence</b> (completed Feb 2026); Simufact 2026 releases are now announced by Cadence. <a href="https://www.businesswire.com/news/home/20260223046294/en" target="_blank" rel="noopener noreferrer">Business Wire ↗</a> <a href="https://community.cadence.com/cadence_blogs_8/b/pss/posts/new-version-announcements-vmc-manufacturing-solutions-are-now-available" target="_blank" rel="noopener noreferrer">Cadence ↗</a></li>
+        <li><b>Flow Science (FLOW-3D) is in the same group as MAGMA</b> (Dr. Flender Holding, since Dec 2021 / early 2022), though it runs as an independent company. <a href="https://en.wikipedia.org/wiki/Flow_Science,_Inc." target="_blank" rel="noopener noreferrer">Wikipedia ↗</a></li>
+        <li><b>AspenTech is fully owned by Emerson</b> (12 Mar 2025). <a href="https://www.emerson.com/en-us/news/2025/emerson-completes-acquisition-of-remaining-outstanding-shares-of-aspentech" target="_blank" rel="noopener noreferrer">Emerson ↗</a></li>
+        <li><b>HSC Chemistry is sold by Metso</b> (formerly Outotec); HSC 10 is the current line and HSC 7 is no longer supported. <a href="https://metso.com/portfolio/hsc-chemistry" target="_blank" rel="noopener noreferrer">Metso ↗</a></li>
+        <li><b>Thermo-Calc renamed its modules</b>: DICTRA is the Diffusion Module, TC-PRISMA the Precipitation Module; the Diffusion Module is 1D only. <a href="https://help.thermocalc.com/2025b/content/thermo-calc/add-on-modules-about.htm" target="_blank" rel="noopener noreferrer">Thermo-Calc ↗</a></li>
+        <li><b>ICDD replaced PDF-4+ with PDF-5+</b> (Release 2024, over a million entries). <a href="https://icdd.com/pdf-5" target="_blank" rel="noopener noreferrer">ICDD ↗</a></li>
+        <li><b>Key to Metals is now Total Materia AG; Olympus's microscope business is now Evident.</b> <a href="https://www.totalmateria.com/" target="_blank" rel="noopener noreferrer">Total Materia ↗</a> <a href="https://evidentscientific.com/en/applications/ie-evaluation-of-steel-grain-size" target="_blank" rel="noopener noreferrer">Evident ↗</a></li>
+      </ul>
+      <h3 class="cx-sub">Limits of the free versions</h3>
+      <ul>
+        <li><b>Thermo-Calc educational, the Precipitation Module without a licence, and MatCalc free</b> are limited to 3 elements or components. <a href="https://help.thermocalc.com/2025b/content/precipitation/precipitation-demo-gm.htm" target="_blank" rel="noopener noreferrer">Thermo-Calc ↗</a> <a href="https://matcalc.at/wiki/doku.php?id=general" target="_blank" rel="noopener noreferrer">MatCalc ↗</a></li>
+        <li><b>Abaqus Learning Edition</b>: Windows only, up to 1,000 nodes. <a href="https://www.3ds.com/edu/education/students/solutions/abaqus-le" target="_blank" rel="noopener noreferrer">SIMULIA ↗</a></li>
+        <li><b>Ansys Student</b>: 128K nodes/elements for structural, 1 million cells for fluids, learning use only. Older forum posts quote smaller limits. <a href="https://www.ansys.com/academic/students/ansys-student" target="_blank" rel="noopener noreferrer">Ansys ↗</a></li>
+      </ul>
+      <h3 class="cx-sub">Accuracy findings</h3>
+      <ul>
+        <li><b>JMatPro accuracy drops for high-alloy steels</b>, per independent studies; the wide-range accuracy claim is the vendor's. <a href="https://www.mdpi.com/2075-4701/13/7/1168" target="_blank" rel="noopener noreferrer">Metals (2023) ↗</a></li>
+        <li><b>DEFORM computes dynamic recrystallisation in the step after deformation</b>, per its training manual. <a href="https://martinnecpal.github.io/deform-manual/docs/sk/labs/heat_treatment_labs/2d_ht_lab6_grain_modeling/" target="_blank" rel="noopener noreferrer">DEFORM lab ↗</a></li>
+        <li><b>EBSD clean-up and grain settings change grain sizes</b>, and aggressive cleaning can make grain shapes look artificial. <a href="https://oxinst.com/blogs/ebsd-data-processing-best-practice" target="_blank" rel="noopener noreferrer">Oxford Instruments ↗</a></li>
+        <li><b>MatWeb's own terms</b> say its data must not be relied on for engineering decisions, and some values are estimated. <a href="https://matweb.com/reference/disclaimer.aspx" target="_blank" rel="noopener noreferrer">MatWeb ↗</a></li>
+        <li><b>SysCAD's built-in mineral-processing models are limited</b>, according to a consultancy that uses it. <a href="https://metdynamics.com.au/?p=692" target="_blank" rel="noopener noreferrer">MetDynamics ↗</a></li>
+        <li><b>No independent validation study of commercial heat-treatment software for steel castings</b> was found in a 2007 review. <a href="https://beckermann.lab.uiowa.edu/sites/beckermann.lab.uiowa.edu/files/2023-10/2007-4.5_Heat%20Treat.pdf" target="_blank" rel="noopener noreferrer">Univ. of Iowa (PDF) ↗</a></li>
+      </ul>
+      <p><b>Vendor claims, not independently confirmed:</b> MAGMASOFT's autonomous optimisation results, MIPAR's ASTM E112 accuracy, AutoForm's springback accuracy, QForm's process coverage, and the microscope vendors' measurement modules come from the vendors' own pages.</p>
+      <p class="cx-small">Owners and product names change often: the makers of ProCAST, Aspen Plus, Ansys and Simufact all changed owners between late 2023 and early 2026. Re-check the vendor's site before citing any of this.</p>
+    </section>
+
+    <nav class="cx-next" aria-label="More pages"><a href="concepts.html">← All concepts</a><a href="index.html">Back to my desk →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+  <script src="software.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Torch cutting · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../concept.css">
+  <link rel="stylesheet" href="process.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (process step). Text lives in the build scripts; edit here freely if you like. -->
+  <main class="cx-page pr-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="../index.html#plant">← Back to the 3D plant</a><a class="cx-back" href="index.html">All steps</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Casting · step 5</p>
+<h1><span class="pr-ico" aria-hidden="true">✂️</span>Torch cutting</h1>
+<p class="cx-lede">Once the strand is solid all the way through, an oxy-fuel torch rides along with it and cuts it into slabs. The cut is made by burning the steel itself in a jet of pure oxygen.</p>
+</header>
+<nav class="pr-routes" aria-label="Where this step sits">
+<div class="pr-route pr-r-cc"><span class="pr-route-name">Continuous casting</span><ol><li><a href="ladle-turret.html">Ladle turret</a></li><li><a href="tundish.html">Tundish</a></li><li><a href="mould.html">Mould</a></li><li><a href="strand-cooling.html">Strand cooling</a></li><li><a href="torch-cutting.html" aria-current="page">Torch cutting</a></li><li><a href="control-pulpit.html">Control pulpit</a></li><li><a href="slab-yard.html">Slab yard</a></li></ol></div>
+</nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/torch-cutting.webp" width="1200" height="600" alt="Torch cutting in the 3D steel plant behind Jerry"></div><figcaption>From the 3D plant: the yellow torch carriage cutting the strand into slabs.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>≈ −272 kJ</b><span>heat from burning iron to FeO (per mol)<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>≈ 1000 °C</b><span>average slab temperature leaving the caster<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+</ul></section>
+<section class="cx-card pr-io-card" aria-labelledby="h-io">
+<h2 id="h-io"><span class="pr-emo" aria-hidden="true">🔁</span>What goes in, what comes out</h2>
+<div class="pr-io">
+<div class="pr-io-side"><p class="pr-io-h">In</p><ul><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Solid strand</b><span class="pr-note">still red hot</span></li><li class="pr-chip k-gas"><span class="pr-k"><i aria-hidden="true"></i>gas</span><b>Oxygen + fuel gas</b><span class="pr-note">the torch</span></li></ul></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-core"><span class="pr-io-ico" aria-hidden="true">✂️</span><b>Torch cutter</b></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-side"><p class="pr-io-h">Out</p><ul><li class="pr-chip k-product"><span class="pr-k"><i aria-hidden="true"></i>product</span><b>Slabs</b><span class="pr-note">to the slab yard</span></li><li class="pr-chip k-slag"><span class="pr-k"><i aria-hidden="true"></i>slag</span><b>Slag from the cut</b><span class="pr-note">iron oxide drops</span></li><li class="pr-chip k-dust"><span class="pr-k"><i aria-hidden="true"></i>dust</span><b>Fume</b><span class="pr-note">iron oxide fume</span></li></ul></div>
+</div>
+<ul class="pr-key" aria-label="Key"><li class="k-raw"><i aria-hidden="true"></i>raw material</li><li class="k-gas"><i aria-hidden="true"></i>gas</li><li class="k-product"><i aria-hidden="true"></i>product</li><li class="k-slag"><i aria-hidden="true"></i>slag</li><li class="k-dust"><i aria-hidden="true"></i>dust</li></ul>
+</section>
+<section class="cx-card" aria-labelledby="h-phys">
+<h2 id="h-phys"><span class="pr-emo" aria-hidden="true">⚙️</span>What it does, physically</h2>
+<p>The torch carriage clamps onto the moving strand and travels with it. A fuel gas flame preheats a spot to ignition temperature, then a jet of pure oxygen burns a narrow channel through the steel and blows out the molten oxide. When the cut is through, the carriage returns for the next one.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-chem">
+<h2 id="h-chem"><span class="pr-emo" aria-hidden="true">⚗️</span>What it does, chemically</h2>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Reaction</th><th scope="col">ΔH° (kJ)</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">Fe + ½O<sub>2</sub> → FeO</td><td class="pr-dh"><span class="pr-dhv">≈ −272</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">Burning iron gives most of the heat that keeps the cut going.</td></tr>
+<tr><td class="pr-eq">3Fe + 2O<sub>2</sub> → Fe<sub>3</sub>O<sub>4</sub></td><td class="pr-dh"><span class="pr-dhv">≈ −1118</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">Part of the iron burns further to magnetite.</td></tr>
+</tbody></table></div>
+<p class="cx-small">ΔH° is the heat of the reaction as written, in kJ, worked out from standard enthalpies of formation at 25 °C<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>. Negative means the reaction gives off heat; at furnace temperatures the values shift somewhat, but the sign and size hold.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-why">
+<h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
+<p>The strand never stops, so the cutter must cut on the move and cannot use a saw for thick slabs. Oxy-fuel cutting works because the steel is hot and burns readily in oxygen.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-out">
+<h2 id="h-out"><span class="pr-emo" aria-hidden="true">♻️</span>What comes out</h2>
+<p>Cutting slag (iron oxide with some metal) drops into a pit and is recycled. Fume is extracted.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-today">
+<h2 id="h-today"><span class="pr-emo" aria-hidden="true">🌍</span>Why it matters today</h2>
+<p>Cut lengths are optimised by software to match the orders of the rolling mill, so slabs can go hot to the reheating furnace (hot charging).</p>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page agree with each other?</p>
+<p><b>Where does the heat come from?</b> −272 kJ per mol of Fe<sup class="pr-cite">[<a href="#s-1">1</a>]</sup> is about 4.9 MJ per kg of iron burned. A 5 mm wide cut through a 1680 × 220 mm slab removes about 14 kg of steel; burning it releases on the order of 60 MJ, plenty to keep the narrow kerf molten while the preheat flame only has to start it.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">NIST Chemistry WebBook, standard enthalpies of formation (25 °C). Reaction values on these pages are worked out from them. <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer">webbook.nist.gov ↗</a></li>
+<li id="s-2">Lukin et al. (2020). Slab temperature leaving the caster. Metallurgist. <a href="https://scispace.com/papers/engineering-procedure-for-calculating-furnace-heating-and-4b6vrnuwud" target="_blank" rel="noopener noreferrer">scispace.com ↗</a></li>
+</ol>
+</section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="strand-cooling.html">← Strand cooling</a><a href="control-pulpit.html">Control pulpit →</a></nav>
+  </main>
+  <script src="../concept.js"></script>
+</body>
+</html>

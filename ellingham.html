@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Ellingham diagram · m4metallurgy</title>
+  <meta name="claude:search" content="An interactive Ellingham diagram of metal oxide stability from 0 to 2200 °C, drawn from NIST-JANAF and USGS thermochemical data. Hover the chart to read ΔG°, oxygen pressure and H₂/H₂O or CO/CO₂ ratios; type a reducing agent and an oxide to see whether, and above what temperature, it can reduce it. Also known as a Richardson–Ellingham diagram or oxide stability chart.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fe-c.css">
+  <link rel="stylesheet" href="ellingham.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <main class="fc-page">
+    <header class="fc-head">
+      <a class="fc-back" href="index.html">← m4metallurgy</a>
+      <h1>The Ellingham diagram</h1>
+      <p class="fc-lede">Which oxides are stable, and what can take their oxygen away? This one chart answers both, from room temperature to 2200 °C.
+        Each line is the standard Gibbs energy of making an oxide from its metal and one mole of oxygen gas: the lower the line, the more stable the oxide.
+        Hover the chart to read it, click a line to test it in the calculator, and hover any table row to light it up.</p>
+    </header>
+
+    <div class="fc-grid">
+      <!-- ============ the chart (drawn by ellingham.js) ============ -->
+      <div class="fc-left">
+        <figure class="fc-plot">
+          <div class="fc-bar">
+            <div class="fc-seg" role="group" aria-label="Lines shown">
+              <button type="button" data-show="more" aria-pressed="false">More metals</button>
+              <button type="button" data-show="higher" aria-pressed="false">Higher oxides</button>
+              <button type="button" data-show="po2" aria-pressed="false">p<sub>O₂</sub> lines</button>
+            </div>
+          </div>
+          <p class="fc-read el-read" aria-live="polite">Hover the chart: it gives the temperature, the reaction, and the oxygen pressure and gas ratios in equilibrium with it.</p>
+          <div class="fc-scroll">
+            <svg id="el-main" class="fc-svg" viewBox="0 0 900 690" role="img"
+                 aria-label="Ellingham diagram: standard Gibbs energy of oxide formation per mole of oxygen, from minus 1300 to plus 100 kJ, against temperature from 0 to 2200 degrees Celsius, for copper, lead, nickel, cobalt, iron, zinc, chromium, manganese, silicon, titanium, aluminium, magnesium and calcium, with the carbon, carbon monoxide and hydrogen lines."></svg>
+          </div>
+          <figcaption>Standard Gibbs energy per mol O₂, pure metals and oxides, gases at 1 bar.
+            <span class="mk-key"><i class="mk-c">M</i> metal melts</span> <span class="mk-key"><i class="mk-c">B</i> metal boils</span> <span class="mk-key"><i class="mk-s">M</i> oxide melts</span>.
+            Data: NIST-JANAF tables and USGS Bulletin 2131, every line cross-checked (see "How sure are these numbers?"). Lines stop where the source tables stop; lead's stops where PbO boils.</figcaption>
+        </figure>
+      </div>
+
+      <div class="fc-right">
+        <!-- ============ calculator ============ -->
+        <section class="fc-card" aria-labelledby="h-calc">
+          <h2 id="h-calc">Can it reduce?</h2>
+          <p>Type a reducing agent and the element whose oxide you want to reduce (a symbol, a name or an oxide formula all work). The chart lights up both lines,
+            shades where the reduction can run (green) or not (grey), and marks where the lines cross.</p>
+          <div class="el-pick">
+            <label for="el-red">Reducing agent</label>
+            <input id="el-red" list="el-reds" autocomplete="off" spellcheck="false" value="C (carbon)">
+            <button type="button" id="el-swap" title="Swap the two" aria-label="Swap reducing agent and oxide">⇄</button>
+            <label for="el-ox">Oxide of</label>
+            <input id="el-ox" list="el-oxs" autocomplete="off" spellcheck="false" value="Fe (iron, FeO)">
+            <datalist id="el-reds"></datalist>
+            <datalist id="el-oxs"></datalist>
+          </div>
+          <div class="fc-presets el-presets" role="group" aria-label="Examples">
+            <button type="button" data-red="C" data-ox="Fe">C + iron oxide</button>
+            <button type="button" data-red="CO" data-ox="Fe">CO + wüstite</button>
+            <button type="button" data-red="CO" data-ox="Fe2O3">CO + hematite</button>
+            <button type="button" data-red="H2" data-ox="Fe">H₂ + wüstite</button>
+            <button type="button" data-red="Al" data-ox="Fe">Al + iron oxide (thermite)</button>
+            <button type="button" data-red="Al" data-ox="Cr">Al + Cr₂O₃</button>
+            <button type="button" data-red="C" data-ox="Zn">C + ZnO</button>
+            <button type="button" data-red="C" data-ox="Cr">C + Cr₂O₃</button>
+            <button type="button" data-red="C" data-ox="Mn">C + MnO</button>
+            <button type="button" data-red="C" data-ox="Si">C + SiO₂</button>
+            <button type="button" data-red="Mg" data-ox="Al">Mg + Al₂O₃</button>
+            <button type="button" data-red="Si" data-ox="Mg">Si + MgO</button>
+            <button type="button" data-red="H2" data-ox="Cr">H₂ + Cr₂O₃</button>
+            <button type="button" data-red="H2" data-ox="Cu">H₂ + Cu₂O</button>
+          </div>
+          <p class="el-verdict" aria-live="polite"></p>
+          <div class="fc-ctl">
+            <label for="el-t">Temperature</label>
+            <input id="el-t" type="range" min="25" max="2200" step="5" value="1000">
+            <input id="el-tn" type="number" min="25" max="2200" step="5" value="1000" aria-label="Temperature in degrees Celsius">
+            <span>°C</span>
+          </div>
+          <ul class="el-out"></ul>
+        </section>
+
+        <!-- ============ reading it ============ -->
+        <section class="fc-card" aria-labelledby="h-read">
+          <h2 id="h-read">How to read it</h2>
+          <p><b>One mole of O₂ in every line.</b> Each reaction is written for one mole of oxygen, for example 4/3 Al + O₂ → 2/3 Al₂O₃ or 2Fe + O₂ → 2FeO.
+            Because every line uses the same amount of oxygen, any two lines can be compared directly.</p>
+          <p><b>Lower line, more stable oxide.</b> A more negative ΔG° means the metal holds on to oxygen more strongly.
+            Calcium, magnesium and aluminium sit at the bottom; copper and lead near the top.</p>
+          <p><b>A line can reduce the oxide of any line above it.</b> Subtract the two lines and you have ΔG° for the swap, per mole of O₂:</p>
+          <p class="fc-eq el-eq">ΔG°(reduction) = ΔG°(reducer's line) − ΔG°(oxide's line)</p>
+          <p>Where the two lines cross the gap is zero, and on the other side of the crossing the roles swap. Magnesium, for example, can reduce Al₂O₃ below about
+            <b data-cross="Mg Al"></b> °C, while above it aluminium can reduce MgO.</p>
+          <p><b>Above ΔG° = 0 an oxide falls apart</b> by itself in 1 bar of oxygen. On this chart that happens to two higher oxides,
+            CuO (into Cu₂O above about <b data-zero="CuO"></b> °C) and hematite (into magnetite above about <b data-zero="Fe2O3"></b> °C),
+            and to Na₂O above about <b data-zero="Na"></b> °C. PbO boils at about 1470 °C, so the lead line stops there. Every other oxide here stays stable to 2200 °C.</p>
+        </section>
+
+        <!-- ============ slopes ============ -->
+        <section class="fc-card" aria-labelledby="h-slope">
+          <h2 id="h-slope">Why the lines are straight, and which way they slope</h2>
+          <p>ΔG° = ΔH° − TΔS°. Between phase changes ΔH° and ΔS° hardly change with temperature, so each line is very nearly straight.
+            Its slope is −ΔS°, and extended back to 0 K it would meet the axis close to ΔH°.</p>
+          <p>Metal + O₂ → oxide turns one mole of gas into a solid. A gas has far more entropy than a solid, so ΔS° is strongly negative
+            (about −145 to −215 J K⁻¹ per mol O₂ for the metals here) and the lines climb: every oxide gets less stable as it gets hotter.</p>
+          <p>The gas reactions behave differently, because what counts is how the number of gas molecules changes:</p>
+          <div class="fc-tw">
+            <table class="fc-table">
+              <thead><tr><th>Reaction</th><th>Gas moles</th><th>ΔS° (J K⁻¹)</th><th>Line</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-hl="C-CO"><td>2C + O₂ → 2CO</td><td>1 → 2</td><td>about +180</td><td>falls</td></tr>
+                <tr tabindex="0" data-hl="C-CO2"><td>C + O₂ → CO₂</td><td>1 → 1</td><td>about 0</td><td>flat</td></tr>
+                <tr tabindex="0" data-hl="CO"><td>2CO + O₂ → 2CO₂</td><td>3 → 2</td><td>about −175</td><td>rises</td></tr>
+                <tr tabindex="0" data-hl="H2"><td>2H₂ + O₂ → 2H₂O</td><td>3 → 2</td><td>about −100</td><td>rises</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>That falling carbon line is the key to extractive metallurgy.</b> Every metal line rises and the 2C → 2CO line falls, so sooner or later carbon crosses almost every metal line.
+            That is why carbon (as coke, coal or charcoal) is the cheapest and most used reducing agent, and why the harder-to-reduce oxides need hotter furnaces.</p>
+          <p>The three carbon lines meet at <b data-cross="C-CO C-CO2"></b> °C. Below it, burning carbon makes mainly CO₂; above it, CO.
+            This is the Boudouard reaction, C + CO₂ ⇄ 2CO. The H₂ and CO lines cross at about <b data-cross="H2 CO"></b> °C:
+            above that temperature hydrogen is the stronger reducer, below it carbon monoxide (the water-gas shift, CO + H₂O ⇄ CO₂ + H₂).</p>
+        </section>
+
+        <!-- ============ kinks ============ -->
+        <section class="fc-card" aria-labelledby="h-kink">
+          <h2 id="h-kink">Kinks: melting and boiling</h2>
+          <p>A line bends where something in its reaction changes state. If the <b>metal</b> (a reactant) melts or boils, it brings extra entropy into the reaction that is then lost in the oxide.
+            ΔS° gets more negative and the line bends upward: a little at melting, a lot at boiling, because a gas has much more entropy than a liquid.
+            If the <b>oxide</b> (the product) melts, ΔS° gets less negative and the line bends down.</p>
+          <p>Boiling metals give the clearest kinks: zinc at 907 °C, magnesium at 1090 °C and calcium at 1484 °C.
+            Above its boiling point the metal's standard state is its vapour at 1 bar, which is also why zinc and magnesium leave a reduction furnace as vapour.</p>
+          <div class="fc-tw">
+            <table class="fc-table el-marks">
+              <thead><tr><th>At</th><th>What changes</th><th>The line</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ pO2 and gas ratios ============ -->
+        <section class="fc-card" aria-labelledby="h-po2">
+          <h2 id="h-po2">Oxygen pressure and gas ratios</h2>
+          <p>Each line also gives the oxygen pressure at which metal and oxide can sit together: ΔG° = RT ln p<sub>O₂</sub>, so p<sub>O₂</sub> = exp(ΔG°/RT) in bar.
+            Below that pressure the oxide breaks down; above it the metal oxidises. At 1000 °C it is about <b data-po2="Cu 1000"></b> bar for Cu/Cu₂O,
+            <b data-po2="Fe 1000"></b> bar for Fe/FeO and <b data-po2="Al 1000"></b> bar for Al/Al₂O₃. The "p<sub>O₂</sub> lines" button draws lines of equal pressure; they all fan out from ΔG° = 0 at 0 K.</p>
+          <p>A good vacuum can reach the copper value, but nothing pumps down to the iron or aluminium values. A gas mixture can: in H₂ + H₂O, or CO + CO₂, the oxygen pressure is set by the ratio of the two gases.
+            To reduce an oxide the ratio must be above</p>
+          <p class="fc-eq el-eq">p<sub>H₂</sub>/p<sub>H₂O</sub> (or p<sub>CO</sub>/p<sub>CO₂</sub>) &gt; exp(ΔG°/2RT)</p>
+          <p>where ΔG° is the gap between the H₂ (or CO) line and the oxide's line. F. D. Richardson and J. H. E. Jeffes added these three scales round the edge of the chart in 1948;
+            here the readout above the chart gives them for any point. Two examples from the data:</p>
+          <ul class="el-list">
+            <li>Reducing wüstite (FeO) to iron at 1000 °C needs CO/CO₂ above <b data-ratio="CO Fe 1000"></b>, about <b data-ratio="CO Fe 1000 %"></b> % CO in the gas. That is why the gas in a blast furnace shaft is kept rich in CO.</li>
+            <li>Keeping stainless steel bright when it is annealed in hydrogen at 1000 °C needs H₂/H₂O above <b data-ratio="H2 Cr 1000"></b>, or Cr₂O₃ forms on the surface: the hydrogen must be very dry.</li>
+          </ul>
+        </section>
+
+        <!-- ============ at work ============ -->
+        <section class="fc-card" aria-labelledby="h-work">
+          <h2 id="h-work">The diagram at work</h2>
+          <div class="fc-tw">
+            <table class="fc-table el-work">
+              <thead><tr><th>Process</th><th>What the chart shows</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-hl="Fe"><td>Iron blast furnace</td><td>Carbon reduces wüstite above about <b data-cross="C Fe"></b> °C. Higher up the shaft CO does most of the work, which needs a CO-rich gas;
+                  coke turns the CO₂ back into CO above about <b data-cross="C-CO C-CO2"></b> °C.</td></tr>
+                <tr tabindex="0" data-hl="Zn"><td>Zinc smelting</td><td>Carbon reduces ZnO above about <b data-cross="C Zn"></b> °C, which is above zinc's boiling point (907 °C).
+                  The zinc comes off as vapour and has to be condensed before CO₂ can oxidise it again.</td></tr>
+                <tr tabindex="0" data-hl="Cr"><td>Ferroalloys</td><td>Carbon reduces Cr₂O₃ above about <b data-cross="C Cr"></b> °C, MnO above about <b data-cross="C Mn"></b> °C and SiO₂ above about <b data-cross="C Si"></b> °C,
+                  so these are made in electric (submerged-arc) furnaces. The metals also form carbides, which is why carbothermic ferrochrome and ferromanganese are high in carbon.</td></tr>
+                <tr tabindex="0" data-hl="Al"><td>Thermite and aluminothermic metals</td><td>The aluminium line lies far below iron, chromium and manganese at every temperature.
+                  Fe₂O₃ + 2Al → 2Fe + Al₂O₃ is the thermite reaction used to weld rails; the same idea makes carbon-free chromium.</td></tr>
+                <tr tabindex="0" data-hl="Si"><td>Deoxidising steel</td><td>At 1500 °C the lines run, from strongest: Ca, then Zr, then Al and Mg (almost level), then Ti, Si, V, Mn and Cr.
+                  So aluminium and silicon remove dissolved oxygen from liquid steel, while manganese is a weaker deoxidiser.</td></tr>
+                <tr tabindex="0" data-hl="Ti"><td>Ti, Al, Mg</td><td>Carbon only crosses TiO₂ at about <b data-cross="C Ti"></b> °C, MgO at about <b data-cross="C Mg"></b> °C and Al₂O₃ at about <b data-cross="C Al"></b> °C,
+                  and on the way titanium and aluminium form carbides. So aluminium is made by electrolysis (Hall–Héroult) and titanium through its chloride (Kroll process, TiCl₄ reduced by magnesium).</td></tr>
+                <tr tabindex="0" data-hl="Mg"><td>Magnesium by the Pidgeon process</td><td>The silicon line stays above the MgO line up to about <b data-cross="Si Mg"></b> °C, yet ferrosilicon makes magnesium at around 1200 °C.
+                  The furnace runs under vacuum, which pulls the magnesium vapour away, and the CaO in calcined dolomite ties the SiO₂ up as 2CaO·SiO₂. Both push the real ΔG below zero.</td></tr>
+                <tr tabindex="0" data-hl="Cu"><td>Copper and hydrogen</td><td>The H₂ line is far below Cu₂O at every temperature. Annealing oxygen-bearing (tough-pitch) copper in hydrogen-rich gas reduces the Cu₂O inside it;
+                  the steam formed cannot escape and cracks the grain boundaries ("hydrogen sickness").</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ line data ============ -->
+        <section class="fc-card" aria-labelledby="h-data">
+          <h2 id="h-data">The numbers behind every line</h2>
+          <p>ΔG° in kJ per mol O₂, read straight from the data the chart is drawn from. A dash means the data stop below that temperature.</p>
+          <div class="fc-tw">
+            <table class="fc-table el-data">
+              <thead><tr><th>Reaction</th><th>25 °C</th><th>500 °C</th><th>1000 °C</th><th>1500 °C</th><th>2000 °C</th><th>Source</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="fc-small">Iron: 3/2 Fe + O₂ → 1/2 Fe₃O₄ below <span data-fe-w></span> °C, then 2Fe + O₂ → 2FeO. FeO here is wüstite, really Fe₀.₉₄₇O.
+            Carbon (in the calculator) is whichever carbon line is lower: CO₂ below <span data-cross="C-CO C-CO2"></span> °C, CO above.</p>
+        </section>
+
+        <!-- ============ cross-checks ============ -->
+        <section class="fc-card" aria-labelledby="h-chk">
+          <h2 id="h-chk">How sure are these numbers?</h2>
+          <p>Every line was worked out again from a second data set compiled independently of the one drawn: NASA's thermodynamic data
+            (McBride, Zehe and Gordon, 2002), which take most oxides from Gurvich's handbook rather than from JANAF. Where a published laboratory
+            measurement of the metal–oxide equilibrium exists, the line was compared with that too. The table gives the largest difference over the
+            temperatures both cover, in kJ per mol O₂.</p>
+          <p>For scale: 5 kJ is a factor of 1.6 in oxygen pressure at 1000 °C, and between two lines whose slopes differ by 100 J K⁻¹ it moves their crossing by 50 °C.
+            Most lines agree to within 5 kJ. The shaded rows are the exceptions:</p>
+          <ul>
+            <li><b>Sodium.</b> JANAF and NASA differ by up to 49 kJ, and the gap grows above about 1300 °C. No third source covers Na₂O, so read the sodium line
+              as rough at high temperature: its ΔG° = 0 point is <b data-zero="Na"></b> °C with JANAF and <b data-zero="Na alt"></b> °C with NASA.</li>
+            <li><b>Hematite.</b> NASA uses older hematite data that make it 23 kJ less stable. B. S. Hemingway (1990) traced those older values to metastable
+              equilibrium with maghemite or very fine-grained hematite. The USGS values drawn here follow the newer measurements and put hematite's breakdown
+              in 1 bar O₂ at about <b data-zero="Fe2O3"></b> °C rather than NASA's <b data-zero="Fe2O3 alt"></b> °C.</li>
+            <li><b>Nickel.</b> The measured Ni/NiO oxygen pressures (Huebner and Sato, 1970; Myers and Gunter, 1979) match the line at 600 °C. The gap then
+              grows to 8 kJ at 1300 °C, a quarter of a log unit in oxygen pressure, about the scatter of the measurements themselves.</li>
+          </ul>
+          <p>For V₂O₃, BaO, CaO, Cr₂O₃ and ZrO₂, NASA differs from JANAF by 6 to 12 kJ, but the USGS bulletin, a third compilation, agrees with JANAF
+            to within 0.1 to 4 kJ, so the JANAF lines are kept. NASA's data have no NiO, CoO, MnO or ZnO, so those four lines are checked against measurements
+            only, zinc's only up to 800 °C.</p>
+          <div class="fc-tw">
+            <table class="fc-table el-chk">
+              <thead><tr><th>Reaction</th><th>Checked against: largest difference (over)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="fc-card fc-notes" aria-labelledby="h-notes">
+          <h2 id="h-notes">Good to know</h2>
+          <ul>
+            <li><b>Standard states only.</b> Every line is for the pure metal, the pure oxide and gases at 1 bar. A metal dissolved in iron, an oxide dissolved in a slag,
+              or a gas at another pressure shifts the real equilibrium (ΔG = ΔG° + RT ln Q). That is how processes like the Pidgeon process run where the bare lines say no.</li>
+            <li><b>Thermodynamics, not speed.</b> The chart says what can happen, not how fast. A reduction that is allowed can still be too slow to matter at low temperature.</li>
+            <li><b>Other compounds are not shown.</b> Carbides (TiC, Cr₇C₃, Al₄C₃), silicates, spinels and the lower oxides of titanium or vanadium all change real behaviour.</li>
+            <li><b>Iron's oxide changes at about 570 °C.</b> Below it iron is in equilibrium with magnetite (Fe₃O₄), above it with wüstite (Fe₁₋ₓO). The data used here put the switch at <span data-fe-w="exact"></span> °C.</li>
+            <li><b>How exact?</b> Most lines agree with an independent second source to within 5 kJ (see "How sure are these numbers?"). Where two lines run nearly parallel, a few kJ moves their crossing by tens of degrees, so crossing temperatures are given to the nearest 5 °C and should be read as "about". The calculator also gives each crossing from the second source.</li>
+            <li><b>Where the data come from.</b> NIST-JANAF Thermochemical Tables, 4th edition (M. W. Chase, 1998, <a href="https://janaf.nist.gov" rel="noopener noreferrer">janaf.nist.gov</a>) for most lines;
+              R. A. Robie and B. S. Hemingway (1995), USGS Bulletin 2131 (<a href="https://doi.org/10.3133/b2131" rel="noopener noreferrer">doi:10.3133/b2131</a>), for NiO, CoO, MnO, ZnO, SnO₂ and the iron oxides.
+              The NiO, CoO, MnO and ZnO lines stop at 1527 °C, iron at 1327 °C and SnO₂ at 1227 °C, where those tables end. PbO's boiling point is from the HSDB and ICSC entries on PubChem.</li>
+            <li><b>Cross-checks.</b> B. J. McBride, M. J. Zehe and S. Gordon (2002), <i>NASA Glenn coefficients for calculating thermodynamic properties of individual species</i>, NASA/TP-2002-211556,
+              using the data file of NASA's CEA program (<a href="https://github.com/nasa/cea" rel="noopener noreferrer">github.com/nasa/cea</a>).
+              Measurements: J. S. Huebner and M. Sato (1970), <i>American Mineralogist</i> 55, 934–952 (Ni/NiO);
+              J. Myers and W. D. Gunter (1979), <i>American Mineralogist</i> 64, 224–228 (Co/CoO, Ni/NiO, Fe/FeO);
+              K. T. Jacob, A. Kumar and Y. Waseda (2008), <i>J. Phase Equilibria and Diffusion</i> 29, 222–230 (Mn/MnO, <a href="https://doi.org/10.1007/s11669-008-9280-5" rel="noopener noreferrer">doi</a>);
+              S. Itoh and T. Azakami (1989), <i>Shigen-to-Sozai</i> 105, 685–692 (Zn/ZnO, Cu/Cu₂O, <a href="https://doi.org/10.2473/shigentosozai.105.685" rel="noopener noreferrer">doi</a>).
+              On hematite: B. S. Hemingway (1990), <i>American Mineralogist</i> 75, 781–790. The checks run in <code>tests/ellingham.test.js</code>.</li>
+            <li><b>History.</b> H. J. T. Ellingham drew the first charts like this for oxides and sulfides in 1944. F. D. Richardson and J. H. E. Jeffes added the oxygen-pressure and gas-ratio scales in 1948.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="ellingham-data.js"></script>
+  <script src="ellingham.js"></script>
+</body>
+</html>

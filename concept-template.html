@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Concept title · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- TEMPLATE: copy this file, rename it (for example welding.html), edit the text, then add it to concepts.html and to the "pop-concepts" block in index.html. -->
+  <main class="cx-page">
+    <a class="cx-back" href="concepts.html">← All concepts</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Concept · Topic</p>
+      <h1>Concept title</h1>
+      <p class="cx-lede">One or two sentences that say what this concept is.</p>
+    </header>
+
+    <section class="cx-card cx-analogy">
+      <h2>The everyday analogy</h2>
+      <p>Your analogy here.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>How it works</h2>
+      <ol>
+        <li>Step one.</li>
+        <li>Step two.</li>
+        <li>Step three.</li>
+      </ol>
+    </section>
+
+    <section class="cx-card">
+      <h2>Why it matters</h2>
+      <p>Why anyone should care.</p>
+    </section>
+
+    <section class="cx-card">
+      <h2>Watch me explain it</h2>
+      <p>I explain this with everyday analogies on my channel.</p>
+      <a class="cx-watch" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">m4metallurgy on YouTube ↗</a>
+    </section>
+
+    <nav class="cx-next" aria-label="More concepts"><a href="concepts.html">← All concepts</a><a href="index.html">Back to my desk →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+</body>
+</html>

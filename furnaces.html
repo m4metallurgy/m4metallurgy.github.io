@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Types of furnaces · m4metallurgy</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="concept.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- Types of furnaces. To add a furnace, copy a <tr> in the right section (add data-lab if it is a lab-scale furnace)
+       and cite a source from the list at the bottom as [n]. Facts last checked 14 Dec 2026.
+       The sanity-check numbers were computed with NASA Glenn thermodynamic data (source 23). -->
+  <main class="cx-page cx-wide">
+    <a class="cx-back" href="concepts.html">← All concepts</a>
+    <header class="cx-head">
+      <p class="cx-kicker">Concept · Last checked 14 Dec 2026</p>
+      <h1>Types of furnaces</h1>
+      <p class="cx-lede">Every furnace answers one question: where does the heat come from? Burning fuel, an electric current through a wire, a magnetic field, an electric arc, a beam, microwaves or sunlight. This page sorts them by heat source, from a furnace that fits on a lab bench to a blast furnace that makes 5 million tonnes of iron a year.</p>
+    </header>
+
+    <section class="cx-card cx-analogy">
+      <h2>Your kitchen already has most of them</h2>
+      <ul>
+        <li><b>Gas hob</b> = fuel-fired furnace: a flame heats the pot from outside.</li>
+        <li><b>Electric oven</b> = resistance furnace: current makes a wire glow, and the wire heats the air and walls around the food.</li>
+        <li><b>Induction hob</b> = induction furnace: a magnetic field makes the pot heat itself. A glass pot stays cold, because only metals that conduct electricity heat up.</li>
+        <li><b>A lightning bolt or a welding spark</b> = arc furnace: current jumps through hot gas and makes it hotter than any flame.</li>
+        <li><b>Microwave oven</b> = microwave furnace: the waves heat the material itself, not the box.</li>
+        <li><b>A magnifying glass on a sunny day</b> = solar furnace: a big curved mirror focuses sunlight to over 3,000 °C <a href="#s11">[11]</a>.</li>
+      </ul>
+    </section>
+
+    <section class="cx-card">
+      <h2>Four questions that sort any furnace</h2>
+      <p>The US Department of Energy classifies process-heating equipment in the same way <a href="#s1">[1]</a>:</p>
+      <ol>
+        <li><b>Where does the heat come from?</b> Fuel (or a chemical reaction), electric resistance, induction, arc, plasma or electron beam, microwaves and radio waves, infrared, or sunlight. This page is organised by this question.</li>
+        <li><b>Does the heat source touch the work?</b> In a <b>direct-fired</b> furnace the flame or hot gas touches the charge. In an <b>indirect</b> one it does not: the flame burns inside radiant tubes or outside a sealed muffle, so the work can sit in a protective gas or a vacuum.</li>
+        <li><b>Batch or continuous?</b> Batch furnaces are loaded, heated and emptied: box, car-bottom and pit furnaces. Continuous ones keep moving the work through: walking-beam and pusher reheating furnaces, rotary kilns, rotary hearths, strip lines and shaft furnaces such as the blast furnace and the cupola.</li>
+        <li><b>What surrounds the work?</b> Air, a protective gas (endothermic or exothermic gas, argon, nitrogen), a vacuum, molten salt, or a molten slag.</li>
+      </ol>
+      <p>A fifth question tells you why it exists: does it <b>smelt</b> ore, <b>melt</b> or <b>refine</b> metal, <b>hold</b> it liquid, <b>reheat</b> it for rolling, or <b>heat-treat</b> solid parts?</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="quick">
+      <h2>Which furnace for my job?</h2>
+      <div class="cx-table-wrap"><table class="cx-table cx-quick">
+        <thead><tr><th scope="col">I want to…</th><th scope="col">Usually</th></tr></thead>
+        <tbody>
+          <tr><td>Anneal, harden or sinter small samples in a lab</td><td>A resistance muffle, box or tube furnace. The heating element decides the top temperature: about 1,200 °C for NiCr wire, up to 1,850 °C for MoSi<sub>2</sub>. <a href="#resistance">Resistance →</a></td></tr>
+          <tr><td>Heat-treat steel without scaling or decarburising it</td><td>A vacuum furnace, or a radiant-tube furnace with a protective gas. <a href="#resistance">Resistance →</a> <a href="#fuel">Fuel →</a></td></tr>
+          <tr><td>Harden only the surface of a gear or shaft</td><td>Induction heating: the frequency sets how deep the heat goes. <a href="#induction">Induction →</a></td></tr>
+          <tr><td>Melt cast iron or steel for castings, from lab trials to 15 t</td><td>A coreless induction furnace; a cupola for large volumes of cast iron. <a href="#induction">Induction →</a></td></tr>
+          <tr><td>Keep molten aluminium, copper or zinc hot until it is poured</td><td>A channel induction furnace. <a href="#induction">Induction →</a></td></tr>
+          <tr><td>Make iron from iron ore</td><td>A blast furnace, then a basic oxygen furnace to turn the iron into steel. <a href="#fuel">Fuel →</a></td></tr>
+          <tr><td>Make new steel from scrap</td><td>An electric arc furnace. <a href="#arc">Arc →</a></td></tr>
+          <tr><td>Make silicon, ferrosilicon or ferromanganese from ore</td><td>A submerged arc furnace. <a href="#arc">Arc →</a></td></tr>
+          <tr><td>Make the cleanest nickel superalloy for a jet-engine disc</td><td>Vacuum induction melting, then electroslag remelting, then vacuum arc remelting (“triple melt”). <a href="#arc">Arc →</a></td></tr>
+          <tr><td>Melt titanium, zirconium or tungsten</td><td>Plasma melting. <a href="#beam">Beam &amp; plasma →</a></td></tr>
+          <tr><td>Bring slabs and billets to rolling temperature</td><td>A walking-beam or pusher reheating furnace, 1,150–1,260 °C. <a href="#fuel">Fuel →</a></td></tr>
+          <tr><td>Study a material above 3,000 °C with nothing touching it</td><td>A solar furnace. <a href="#other">Other →</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- Search and filter: shown only when software.js runs (the same script as the software page). -->
+    <section class="cx-card cx-find" data-flag="data-lab" data-noun="furnace" hidden>
+      <h2>Find a furnace</h2>
+      <div class="cx-controls">
+        <label class="cx-search"><span>Search</span><input type="search" placeholder="e.g. vacuum, titanium, holding, 1,600 °C" autocomplete="off"></label>
+        <label class="cx-free"><input type="checkbox"> Only lab-scale furnaces</label>
+      </div>
+      <p class="cx-count cx-small" aria-live="polite"></p>
+    </section>
+
+    <nav class="cx-card cx-toc" aria-label="Sections on this page">
+      <h2>Jump to a heat source</h2>
+      <ul>
+        <li><a href="#fuel">1. Fuel &amp; chemical heat</a></li>
+        <li><a href="#resistance">2. Electric resistance</a></li>
+        <li><a href="#induction">3. Induction</a></li>
+        <li><a href="#arc">4. Electric arc</a></li>
+        <li><a href="#beam">5. Plasma &amp; electron beam</a></li>
+        <li><a href="#other">6. Microwave, radio, infrared &amp; sun</a></li>
+        <li><a href="#scale">From lab bench to steel plant</a></li>
+        <li><a href="#checks">Sanity checks</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <section class="cx-card cx-analogy">
+      <h2>How to read the tables</h2>
+      <ul>
+        <li><b>Lab</b>, <b>Foundry</b> or <b>Plant</b> under a name tells you the scale it is built at.</li>
+        <li>Every number has a source number in [brackets]; the list is at the bottom. Numbers marked <b>maker's figure</b> come from a furnace or element manufacturer, not from an independent study.</li>
+        <li>“t” is a metric tonne (1,000 kg). The US reports quote short tons; those were converted (1 kWh/short ton = 1.10 kWh/t).</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="fuel" data-tools>
+      <h2>1. Fuel &amp; chemical heat</h2>
+      <p>Burning gas, oil, coal or coke, or (in the oxygen converter) burning the carbon and silicon already dissolved in the iron. Fuel-fired furnaces do most of the heating in heavy industry: fired heaters, mainly the blast furnace and other furnaces, use 81 % of the energy in the US steel industry <a href="#s2">[2]</a>.</p>
+      <div class="cx-table-wrap"><table class="cx-table fx-table">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">Size and numbers</th><th scope="col">How it works and what it is for</th></tr></thead>
+        <tbody>
+          <tr data-lab><td>Crucible furnace<span class="who">Lab to foundry · batch</span></td>
+            <td>No survey of sizes found.</td>
+            <td>The charge sits in a refractory pot that is heated from outside, for melting or calcining <a href="#s1">[1]</a>. The flame never touches the metal.</td></tr>
+          <tr><td>Radiant-tube furnace<span class="who">Plant · batch or continuous · indirect</span></td>
+            <td>Atmosphere can be inert, reducing or oxidising <a href="#s1">[1]</a>.</td>
+            <td>The flame burns inside sealed tubes that radiate heat to the work, so the steel sits in a controlled gas. Used for carburising, hardening, carbonitriding and austempering of iron, steel and aluminium <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Salt-bath furnace<span class="who">Plant · batch</span></td>
+            <td>Heat comes through the pot wall or from radiant tubes in the salt <a href="#s1">[1]</a>.</td>
+            <td>A metal pot of molten salt. Parts heat fast and evenly because the liquid touches every surface. Used for heat-treating metals <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Reverberatory furnace<span class="who">Plant · melting</span></td>
+            <td>No size data collected.</td>
+            <td>Open flames heat the roof (crown); the roof and flame radiate down onto the charge, helped by the hot gas <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Rotary kiln and rotary hearth<span class="who">Plant · continuous</span></td>
+            <td>No size data collected.</td>
+            <td>The charge tumbles down a slowly turning inclined tube (kiln), or rides round on a turning floor (rotary hearth) <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Car-bottom and pit furnaces<span class="who">Plant · batch heat treatment</span></td>
+            <td>No size data collected.</td>
+            <td>Car-bottom: heavy parts are rolled in on a wheeled floor. Pit: parts are lowered vertically into a pit <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Reheating furnace (walking beam, pusher)<span class="who">Plant · continuous</span></td>
+            <td>Slabs and billets go to 1,150–1,260 °C for hot rolling <a href="#s2">[2]</a>. Fuel: 0.81–1.62 GJ per tonne, average 1.28 (1998 survey) <a href="#s2">[2]</a>.</td>
+            <td>Slabs are walked or pushed through a long fired tunnel, then go straight to the rolling mill <a href="#s1">[1]</a> <a href="#s2">[2]</a>. Charging slabs hot from the caster saves fuel <a href="#s2">[2]</a>.</td></tr>
+          <tr><td>Cupola<span class="who">Foundry · continuous shaft</span></td>
+            <td>Producing hot metal in foundries (cupola and induction) takes 500–1,300 kWh/t <a href="#s16">[16]</a>.</td>
+            <td>A small shaft furnace <a href="#s1">[1]</a>: layers of coke, scrap iron and limestone go in at the top, air is blown in at the bottom, and molten cast iron runs out.</td></tr>
+          <tr><td>Basic oxygen furnace (converter)<span class="who">Plant · batch · no fuel</span></td>
+            <td>100–300 t per heat; 1,600–1,650 °C; 30–40 min from charging to tapping, half of it blowing; about 55 Nm³ of oxygen per tonne <a href="#s2">[2]</a>.</td>
+            <td>Pure oxygen is blown onto liquid iron. Burning the dissolved carbon and silicon releases so much heat that scrap is added to stop the temperature running away <a href="#s2">[2]</a>. Turns blast-furnace iron (4–5 % C) into steel.</td></tr>
+          <tr><td>Blast furnace<span class="who">Plant · continuous shaft</span></td>
+            <td>Largest: 6,000 m³ inside (POSCO Gwangyang No. 1) <a href="#s9">[9]</a>. A 5,500 m³ furnace makes 5 million t of iron a year and runs more than 15 years between relinings <a href="#s10">[10]</a>. The smallest make 0.55 million t a year <a href="#s2">[2]</a>. Fuel: about 11.6 GJ per tonne of iron <a href="#s2">[2]</a>.</td>
+            <td>Ore, coke and limestone go in at the top; air preheated to 900–1,350 °C is blown in at the bottom. Coke burns to CO, which reduces the ore on its way up <a href="#s2">[2]</a>. Molten iron and slag (0.25–0.30 t of slag per tonne, about 1,450 °C) collect in the hearth; 1,200–2,000 Nm³ of low-grade gas leaves the top per tonne <a href="#s2">[2]</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cx-small">See also <a href="agglomeration.html">sinter and pellets</a> (what goes into the blast furnace) and <a href="ellingham.html">the Ellingham diagram</a> (why CO can reduce iron oxide but not alumina).</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="resistance" data-tools>
+      <h2>2. Electric resistance</h2>
+      <p>Current through a resistor turns into heat. In <b>indirect</b> heating the resistor is a heating element (NiCr or FeCrAl wire, SiC or MoSi<sub>2</sub> rods, graphite, molybdenum or tungsten) that heats the chamber. In <b>direct</b> heating the current goes through the work itself <a href="#s1">[1]</a>. Converting electricity to heat at the element can be close to 100 % efficient <a href="#s1">[1]</a>; the losses are through the walls and the door.</p>
+      <div class="cx-table-wrap"><table class="cx-table fx-table">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">Size and numbers</th><th scope="col">How it works and what it is for</th></tr></thead>
+        <tbody>
+          <tr data-lab><td>Muffle, box and tube furnaces<span class="who">Lab · batch</span></td>
+            <td>Some are “small enough to fit on a counter top” <a href="#s1">[1]</a>. Top element temperature: NiCr wire 1,150–1,250 °C; FeCrAl wire 1,300–1,425 °C; SiC rods up to 1,625 °C; MoSi<sub>2</sub> elements up to 1,850 °C (maker's figures) <a href="#s3">[3]</a>.</td>
+            <td>Elements in the walls heat an insulated chamber (box), or a ceramic tube that can hold a protective gas (tube). The element must run hotter than the sample, so the sample's top temperature is lower than the element's. MoSi<sub>2</sub> works in air and in reducing, carburising and nitriding gases; SiC in nitrogen only below 1,350 °C <a href="#s3">[3]</a>.</td></tr>
+          <tr><td>Industrial resistance furnaces<span class="who">Plant · batch or continuous</span></td>
+            <td>Up to “as large as a freight car”; temperatures above 1,980 °C (3,600 °F) are possible <a href="#s1">[1]</a>.</td>
+            <td>Below about 680 °C (1,250 °F) fans move hot air over the work (convection); above it the elements radiate directly <a href="#s1">[1]</a>.</td></tr>
+          <tr data-lab><td>Vacuum furnace<span class="who">Lab to plant · batch</span></td>
+            <td>Hot-zone limits (maker's figures): molybdenum 1,750 °C, tantalum 2,200 °C, graphite 2,200 °C, tungsten 3,000 °C in rough vacuum. Pressure: about 10<sup>−2</sup> torr with a rotary-vane pump, 10<sup>−6</sup> with a diffusion pump, 10<sup>−7</sup> with a turbo pump <a href="#s6">[6]</a>.</td>
+            <td>Radiant elements inside a sealed, water-cooled chamber pumped down to vacuum, which can be backfilled with argon <a href="#s6">[6]</a>. No oxygen means no scale and no decarburisation.</td></tr>
+          <tr><td>Direct resistance heating<span class="who">Plant</span></td>
+            <td>No size data collected.</td>
+            <td>The workpiece is part of the circuit, so it heats from the inside. Used in heat treating, forging and glass <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Electroslag remelting (ESR)<span class="who">Plant · specialty steel and superalloys</span></td>
+            <td>Runs on alternating current; can work in air <a href="#s7">[7]</a>.</td>
+            <td>A cast electrode dips into a pool of molten slag. The slag's electrical resistance makes the heat; metal drips from the electrode through the slag, which removes oxides and sulphur, and freezes into a new ingot <a href="#s7">[7]</a>. The slag also stores heat, so ESR ingots are less even in composition than VAR ingots; that is why, in triple melting, ESR always comes before VAR <a href="#s7">[7]</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cx-small">Pick the furnace for the heat treatment you need: see <a href="heat-treatment.html">quench and temper</a> and the <a href="ttt-cct.html">TTT and CCT diagrams</a>.</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="induction" data-tools>
+      <h2>3. Induction</h2>
+      <p>An alternating current in a water-cooled copper coil makes a changing magnetic field, which drives eddy currents in the metal inside; the metal's own resistance turns them into heat <a href="#s1">[1]</a>. Only conductors heat. Magnetic steel also heats by hysteresis until it passes its Curie point <a href="#s1">[1]</a>. The current crowds near the surface: about 80 % of the heating happens in a surface “skin” whose depth falls as the frequency rises <a href="#s1">[1]</a>. That is why large melting furnaces use low frequencies and surface hardening uses high ones.</p>
+      <div class="cx-table-wrap"><table class="cx-table fx-table">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">Size and numbers</th><th scope="col">How it works and what it is for</th></tr></thead>
+        <tbody>
+          <tr data-lab><td>Small coreless induction furnace<span class="who">Lab · batch melting</span></td>
+            <td>Example studied: 40 kW at 3 kHz, melting cast iron, ductile (SG) iron and wrought iron <a href="#s13">[13]</a>.</td>
+            <td>A refractory crucible inside the coil <a href="#s1">[1]</a>. Used for test melts and alloy trials; the eddy currents also stir the melt.</td></tr>
+          <tr><td>Coreless induction furnace<span class="who">Foundry · batch melting</span></td>
+            <td>Furnaces of 1 and 2 t (cast iron) and 10 and 15 t (medium-carbon steel) studied <a href="#s14">[14]</a>. Energy: best practice 538 kWh/t, industry average 796 kWh/t, one Brazilian foundry 708 kWh/t <a href="#s15">[15]</a>. Melting is 70–80 % of a foundry's electricity cost <a href="#s24">[24]</a>.</td>
+            <td>The workhorse of iron and steel foundries <a href="#s1">[1]</a>. Rusty, loose or sandy scrap costs energy <a href="#s15">[15]</a>. Melting with the crucible uncovered can lose about 30 % of the energy; better refractory saves up to 20 % <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Vacuum induction melting (VIM)<span class="who">Plant · specialty alloys</span></td>
+            <td>No size data collected.</td>
+            <td>A coreless furnace inside a vacuum chamber, for refining specialty metals <a href="#s1">[1]</a>. The first step of the superalloy route: its cast ingot becomes the electrode for ESR or VAR <a href="#s7">[7]</a>.</td></tr>
+          <tr><td>Channel induction furnace<span class="who">Plant · holding</span></td>
+            <td>No size data collected.</td>
+            <td>Works like a transformer: the coil is wound on an iron core, and a loop (channel) of molten metal around the core is the secondary winding <a href="#s1">[1]</a>. Mostly holds molten nonferrous metal hot after a cupola, arc or coreless furnace has melted it <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Induction heating and hardening<span class="who">Plant · heat treatment</span></td>
+            <td>Heating depth is set by frequency, power density and time <a href="#s1">[1]</a>; see the table below.</td>
+            <td>Hardens only the surface of gears, shafts, bearings and camshafts while the core stays tough; also used for forging, brazing and tempering <a href="#s1">[1]</a>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="cx-sub">How deep does the heat go? (skin depth in molten cast iron)</h3>
+      <p>Skin depth δ = 503 √(ρ / (μ<sub>r</sub> f)) metres. Inputs: molten Fe–4.3 % C has a resistivity ρ of about 1.5 µΩ·m <a href="#s12">[12]</a>, and μ<sub>r</sub> = 1 above the Curie point. Computed here:</p>
+      <div class="cx-table-wrap"><table class="cx-table cx-quick fx-skin">
+        <thead><tr><th scope="col">Frequency</th><th scope="col">Skin depth δ</th></tr></thead>
+        <tbody>
+          <tr><td>50 Hz (mains)</td><td>87 mm</td></tr>
+          <tr><td>250 Hz</td><td>39 mm</td></tr>
+          <tr><td>1 kHz</td><td>19.5 mm</td></tr>
+          <tr><td>3 kHz (the lab furnace above)</td><td>11.3 mm</td></tr>
+          <tr><td>10 kHz</td><td>6.2 mm</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cx-small">A small crucible at 50 Hz would be thinner than one skin depth, so the field passes through without heating it well. Small furnaces therefore need higher frequencies.</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="arc" data-tools>
+      <h2>4. Electric arc</h2>
+      <p>Current jumps from graphite or carbon electrodes through hot ionised gas to the charge. The charge heats from the arc's radiation and from the current passing through it <a href="#s1">[1]</a>. The electrodes burn away and are screwed together in segments that are added from the top <a href="#s1">[1]</a>.</p>
+      <div class="cx-table-wrap"><table class="cx-table fx-table">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">Size and numbers</th><th scope="col">How it works and what it is for</th></tr></thead>
+        <tbody>
+          <tr><td>Small direct-arc furnace<span class="who">Foundry</span></td>
+            <td>Foundry arc furnaces are typically under 25 tons <a href="#s1">[1]</a>. Indirect-arc furnaces are much smaller still <a href="#s1">[1]</a>.</td>
+            <td>Melts iron, steel, and refractory metals such as tungsten <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Electric arc furnace (EAF)<span class="who">Plant · steelmaking from scrap</span></td>
+            <td>150 t (AC) <a href="#s19">[19]</a>, 220 t <a href="#s20">[20]</a>, up to 300 t of steel per heat <a href="#s21">[21]</a>; a 120 MVA furnace studied <a href="#s17">[17]</a>. Electricity: typically 400–470 kWh per ton <a href="#s17">[17]</a>; 335–579 kWh/t, average 442, in a 1998 survey <a href="#s2">[2]</a>. Bath 1,550–1,700 °C during refining <a href="#s22">[22]</a>. Tap-to-tap about 35 min with scrap preheating <a href="#s2">[2]</a>.</td>
+            <td>Three electrodes for AC, one for DC <a href="#s2">[2]</a>. Scrap (or direct-reduced iron) is charged in baskets; oxygen, carbon and burners add chemical heat <a href="#s2">[2]</a>. Each 10 % more hot metal in the charge saves about 50 kWh/t; each 100 °C of scrap preheating saves about 25 kWh/t; shaft and Consteel furnaces are the most efficient types <a href="#s18">[18]</a>.</td></tr>
+          <tr><td>Submerged arc furnace<span class="who">Plant · continuous smelting</span></td>
+            <td>Silicon needs above 1,800 °C and 11–13 MWh per tonne. A ferrosilicon (FeSi75) furnace of about 5 m inner diameter ran at 17.5 MW <a href="#s8">[8]</a>.</td>
+            <td>The electrodes sit deep in a mix of ore and carbon; the reduction runs continuously at the electrode tips and the metal is tapped at intervals <a href="#s1">[1]</a>. Makes silicon, ferrosilicon, ferromanganese, ferronickel and calcium carbide <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Vacuum arc remelting (VAR)<span class="who">Plant · superalloys</span></td>
+            <td>About 10,000 A at 20–50 V (200–500 kW, computed); melt rate 2–6 kg/min; ingots several metres long and up to 20 tons <a href="#s7">[7]</a>.</td>
+            <td>A DC arc in vacuum melts a cast electrode (the cathode) into a water-cooled copper crucible, where it freezes into a new ingot <a href="#s7">[7]</a>. Remelting removes the shrinkage pipe, segregation and ceramic inclusions left by the first (VIM) casting <a href="#s7">[7]</a>. Triple melting (VIM, then ESR, then VAR) is kept for parts that need the very best fatigue properties <a href="#s7">[7]</a>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="beam" data-tools>
+      <h2>5. Plasma &amp; electron beam</h2>
+      <div class="cx-table-wrap"><table class="cx-table fx-table">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">Size and numbers</th><th scope="col">How it works and what it is for</th></tr></thead>
+        <tbody>
+          <tr><td>Plasma furnace<span class="who">Plant</span></td>
+            <td>The plasma gas can reach about 11,000 °C (20,000 °F) <a href="#s1">[1]</a>.</td>
+            <td>An arc heats a gas into a plasma. In a <b>transferred</b> arc the current goes into the work; in a <b>non-transferred</b> arc it stays inside the torch and the hot gas carries the heat. Common in the titanium industry and for melting high-alloy steels, tungsten and zirconium <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Electron beam<span class="who">Lab to plant</span></td>
+            <td>No reviewed size data found.</td>
+            <td>A beam of electrons hits the work and its energy becomes heat. It can run in high vacuum, partial vacuum or none; high vacuum scatters the beam less, so it stays tighter <a href="#s1">[1]</a>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="other" data-tools>
+      <h2>6. Microwave, radio, infrared &amp; sun</h2>
+      <div class="cx-table-wrap"><table class="cx-table fx-table">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">Size and numbers</th><th scope="col">How it works and what it is for</th></tr></thead>
+        <tbody>
+          <tr data-lab><td>Microwave<span class="who">Lab to plant</span></td>
+            <td>Industrial bands: 915, 2,450 and 5,800 MHz <a href="#s1">[1]</a>.</td>
+            <td>The waves heat the material itself rather than the chamber.</td></tr>
+          <tr><td>Radio frequency<span class="who">Plant</span></td>
+            <td>2–100 MHz, usually 13.56 or 27.12 MHz <a href="#s1">[1]</a>.</td>
+            <td>The same idea as microwave heating, at a lower frequency.</td></tr>
+          <tr><td>Infrared<span class="who">Plant</span></td>
+            <td>Wavelengths 0.8–10 µm <a href="#s1">[1]</a>.</td>
+            <td>Hot emitters radiate onto the surface of the work.</td></tr>
+          <tr data-lab><td>Small solar furnaces<span class="who">Lab</span></td>
+            <td>1.5–6 kW. The 2 kW and 1.5 kW units concentrate sunlight about 15,000 times onto a spot about 1 cm across <a href="#s11">[11]</a>.</td>
+            <td>A parabolic mirror focuses sunlight into a vacuum or controlled-gas chamber. High flux and temperature without contamination, with control of pressure, vacuum and gas <a href="#s11">[11]</a>.</td></tr>
+          <tr><td>1 MW solar furnace (Odeillo, France)<span class="who">Research plant</span></td>
+            <td>63 flat mirrors (heliostats) feed a parabolic mirror of 1,830 m² with an 18 m focal length. 1 MW lands on a spot about 80 cm across, peaking at 10 MW/m²; over 3,000 °C <a href="#s11">[11]</a>.</td>
+            <td>Used for materials synthesis, solar chemistry and studying how materials behave under extreme conditions <a href="#s11">[11]</a>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="scale">
+      <h2>From lab bench to steel plant</h2>
+      <p>The same heat sources, from smallest to largest, using figures from the tables above.</p>
+      <div class="cx-table-wrap"><table class="cx-table cx-quick">
+        <thead><tr><th scope="col">Furnace</th><th scope="col">How big</th></tr></thead>
+        <tbody>
+          <tr><td>Bench-top resistance furnace (lab)</td><td>Fits on a counter top <a href="#s1">[1]</a></td></tr>
+          <tr><td>Small solar furnace (lab)</td><td>1.5–6 kW <a href="#s11">[11]</a></td></tr>
+          <tr><td>Small coreless induction furnace (lab)</td><td>40 kW <a href="#s13">[13]</a></td></tr>
+          <tr><td>Vacuum arc remelting</td><td>200–500 kW, ingots up to 20 t <a href="#s7">[7]</a></td></tr>
+          <tr><td>Odeillo solar furnace</td><td>1 MW <a href="#s11">[11]</a></td></tr>
+          <tr><td>Foundry induction furnace</td><td>1–15 t per melt <a href="#s14">[14]</a></td></tr>
+          <tr><td>Foundry arc furnace</td><td>Under 25 tons <a href="#s1">[1]</a></td></tr>
+          <tr><td>Ferrosilicon submerged arc furnace</td><td>17.5 MW <a href="#s8">[8]</a></td></tr>
+          <tr><td>Steelmaking electric arc furnace</td><td>150–300 t per heat, 120 MVA <a href="#s17">[17]</a> <a href="#s19">[19]</a> <a href="#s21">[21]</a></td></tr>
+          <tr><td>Basic oxygen furnace</td><td>100–300 t per heat <a href="#s2">[2]</a></td></tr>
+          <tr><td>Large blast furnace</td><td>5,500–6,000 m³, about 5 million t a year <a href="#s9">[9]</a> <a href="#s10">[10]</a>; burns fuel at about 1.8 GW (computed: 5 million t × 11.6 GJ/t over a year)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="checks">
+      <h2>Sanity checks</h2>
+      <p>The sources were cross-checked against each other and against physics. The heat needed to warm metal from 25 °C and melt it comes from NASA Glenn thermodynamic data <a href="#s23">[23]</a>. No furnace can beat that floor; a reported figure below it would be an error.</p>
+      <div class="cx-table-wrap"><table class="cx-table fx-checks">
+        <thead><tr><th scope="col">Check</th><th scope="col">The numbers</th><th scope="col">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Induction melting vs the physics floor</td>
+            <td>Pure iron, 25 °C to liquid at 1,600 °C: 376 kWh/t (computed). Best practice 538 kWh/t, average 708–796 kWh/t <a href="#s15">[15]</a>.</td>
+            <td>✔ All above the floor: roughly 47–70 % of the electricity ends up in the metal.</td></tr>
+          <tr><td>Arc furnace vs the floor</td>
+            <td>400–470 kWh/t of electricity <a href="#s17">[17]</a>, against the 376 kWh/t floor.</td>
+            <td>✔ Close to the floor is possible because oxygen, carbon and burners supply extra chemical heat <a href="#s2">[2]</a>.</td></tr>
+          <tr><td>Two EAF sources agree?</td>
+            <td>Finger-shaft furnaces save up to 110 kWh/t, “about 25 %” of the input <a href="#s2">[2]</a>: 110 ÷ 0.25 = 440 kWh/t.</td>
+            <td>✔ Matches the survey average of 442 kWh/t <a href="#s2">[2]</a>.</td></tr>
+          <tr><td>Silicon furnace vs chemistry</td>
+            <td>SiO<sub>2</sub> + 2C → Si + 2CO needs 6.8 MWh per tonne of Si at 25 °C, or 9.0 MWh/t when the silicon leaves liquid and the CO hot at 1,800 °C (computed). Reported: 11–13 MWh/t <a href="#s8">[8]</a>.</td>
+            <td>✔ Above both floors.</td></tr>
+          <tr><td>Vacuum arc remelting energy</td>
+            <td>10 kA × 20–50 V = 200–500 kW; ÷ 2–6 kg/min = 0.56–4.2 MWh/t <a href="#s7">[7]</a>. Floor for nickel to liquid at 1,500 °C: 0.31 MWh/t (computed).</td>
+            <td>✔ Above the floor; most of the heat goes into the water-cooled crucible.</td></tr>
+          <tr><td>Blast furnace output</td>
+            <td>5 million t a year ÷ 365 ÷ 5,500 m³ = 2.49 t of iron per m³ per day <a href="#s10">[10]</a>. POSCO quotes 2.50 for its 6,000 m³ furnace <a href="#s9">[9]</a>.</td>
+            <td>✔ Consistent. The 2010 report's “2–4 million t a year” for top furnaces <a href="#s2">[2]</a> is now exceeded.</td></tr>
+          <tr><td>Induction “80 % in the skin”</td>
+            <td>Induced power falls as e<sup>−2x/δ</sup>, so 1 − e<sup>−2</sup> = 86 % lies within one skin depth of a flat surface.</td>
+            <td>✔ Agrees with the DOE's “about 80 %” <a href="#s1">[1]</a>.</td></tr>
+          <tr><td>Solar furnace spot sizes</td>
+            <td>Taking a bell-shaped spot and 1 sun = 1 kW/m² (an assumption): 1 MW at a 10 MW/m² peak puts 99 % of the power inside 0.77 m; 2 kW at 15,000 suns has a half-height width of 10.8 mm <a href="#s11">[11]</a>.</td>
+            <td>✔ Matches the stated “about 80 cm” and “1 cm”.</td></tr>
+          <tr><td>Heating elements vs their melting points</td>
+            <td>Kanthal APM: up to 1,425 °C, melts at 1,500 °C <a href="#s4">[4]</a>. Nikrothal 80: up to 1,200 °C, melts at 1,400 °C <a href="#s5">[5]</a>.</td>
+            <td>✔ Rated 75–200 °C below melting.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Not independently confirmed:</b> the vacuum hot-zone limits and pump pressures are one maker's figures <a href="#s6">[6]</a>; the heating-element limits are the element maker's <a href="#s3">[3]</a>; the blast-furnace sizes are POSCO's own statements <a href="#s9">[9]</a> <a href="#s10">[10]</a>. The fuel and electricity survey in <a href="#s2">[2]</a> is from 1998, and modern furnaces do better.</p>
+      <p class="cx-small"><b>Not covered for lack of a reviewed source:</b> sizes of crucible, reverberatory, VIM and channel furnaces; lab arc melters; electron-beam melting furnaces; cupola melt rates.</p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <section class="cx-card" id="sources">
+      <h2>Sources</h2>
+      <ol class="cx-small">
+        <li id="s1">US Department of Energy, Advanced Manufacturing Office (2016). <i>Improving Process Heating System Performance: A Sourcebook for Industry</i>, 3rd ed. <a href="https://www.energy.gov/sites/prod/files/2016/04/f30/Improving%20Process%20Heating%20System%20Performance%20A%20Sourcebook%20for%20Industry%20Third%20Edition.pdf" target="_blank" rel="noopener noreferrer">energy.gov (PDF) ↗</a></li>
+        <li id="s2">Worrell, E., Blinde, P., Neelis, M., Blomen, E., Masanet, E. (2010). <i>Energy Efficiency Improvement and Cost Saving Opportunities for the U.S. Iron and Steel Industry</i>. Lawrence Berkeley National Laboratory, LBNL-4779E. <a href="https://digital.library.unt.edu/ark:/67531/metadc840816/m2/1/high_res_d/1026806.pdf" target="_blank" rel="noopener noreferrer">UNT Digital Library (PDF) ↗</a></li>
+        <li id="s3">Kanthal (2025). Heating elements explained. Maker's figures. <a href="https://www.kanthal.com/en/knowledge-hub/inspiring-stories/heating-elements-explained/" target="_blank" rel="noopener noreferrer">kanthal.com ↗</a></li>
+        <li id="s4">Kanthal. Kanthal APM datasheet. <a href="https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/kanthal-apm/" target="_blank" rel="noopener noreferrer">kanthal.com ↗</a></li>
+        <li id="s5">Kanthal. Nikrothal 80 datasheet. <a href="https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-80/" target="_blank" rel="noopener noreferrer">kanthal.com ↗</a></li>
+        <li id="s6">Materials Research Furnaces. Vacuum furnace: chamber and hot zone. Maker's figures. <a href="https://mrf-furnaces.com/vacuum-furnace/" target="_blank" rel="noopener noreferrer">mrf-furnaces.com ↗</a></li>
+        <li id="s7">Reed, R. (2007). Secondary melting processes for superalloys. TMS materials primer. <a href="https://www.tms.org/Communities/FTAttachments/Secondary%20Melting%20for%20Superalloys%20Primer.pdf" target="_blank" rel="noopener noreferrer">tms.org (PDF) ↗</a></li>
+        <li id="s8">Ksiazek, M., Tangstad, M., Ringdalen, E. (2016). Five furnaces five different stories. <i>Silicon for the Chemical and Solar Industry XIII</i>, Kristiansand, pp. 33–34. <a href="https://ntnu.no/trykk/publikasjoner/Silicon%20for%20the%20chemical%20and%20solar%20industry%20XIII/HTML/files/assets/basic-html/page-41.html" target="_blank" rel="noopener noreferrer">NTNU ↗</a></li>
+        <li id="s9">POSCO Newsroom (13 Jun 2013). POSCO renovates world's biggest furnace at Gwangyang Steelworks. <a href="https://newsroom.posco.com/en/posco-renovates-worlds-biggest-furnace-at-gwangyang-steelworks" target="_blank" rel="noopener noreferrer">posco.com ↗</a></li>
+        <li id="s10">POSCO Newsroom (7 Jun 2016). Gwangyang Blast Furnace No. 5 starts second operation with annual production capacity of 5M tons. <a href="https://newsroom.posco.com/en/gwangyang-blast-furnace-no-5-starts-second-operation-annual-production-capacity-5m-tons" target="_blank" rel="noopener noreferrer">posco.com ↗</a></li>
+        <li id="s11">CNRS PROMES laboratory. Solar furnaces and concentrating solar systems. <a href="https://www.promes.cnrs.fr/?p=3895" target="_blank" rel="noopener noreferrer">promes.cnrs.fr ↗</a></li>
+        <li id="s12">Endo, R. et al. (2016). Electrical resistivity of liquid Fe–C alloys. <i>ISIJ International</i> 56(11). <a href="https://www.jstage.jst.go.jp/article/isijinternational/56/11/56_ISIJINT-2016-143/_article/-char/ja" target="_blank" rel="noopener noreferrer">J-STAGE ↗</a></li>
+        <li id="s13">Kulkarni, U. et al. (2020). Power efficiency tracking of induction furnaces. <i>IEEE CONECCT</i>. <a href="https://consensus.app/papers/details/w:46e04c33-9c4a-49c7-b575-230cfd08d641/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s14">Onigbajumo, A. et al. (2021). Melting time prediction model for induction furnace melting using specific thermal consumption from material charge approach. <i>J. Minerals and Materials Characterization and Engineering</i>. <a href="https://consensus.app/papers/details/w:a2f634f6-bc02-4845-9ce8-36f277d80421/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s15">Lessing, D. S. (2026). Analysis of energy efficiency in iron melting furnaces at a foundry in Paraná. Federal University of Technology – Paraná repository. <a href="https://consensus.app/papers/details/w:7954fa6a-5222-40b9-a26e-34137815533d/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s16">Futáš, P. et al. (2020). Possibilities reducing of energy consumption by cast iron production in foundry. <i>Materials Science Forum</i>. <a href="https://consensus.app/papers/details/w:467f8885-0b44-45f8-b398-4f16eba17b77/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s17">Ranjith Raja, B. et al. (2026). Bayesian-optimized predictive modelling of electric arc furnace power consumption for industrial deployment. <i>IEEE Access</i>. <a href="https://consensus.app/papers/details/w:53f44a6c-363f-4fc9-bb91-07ff4b5f7843/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s18">Zhang, H. et al. (2026). Analysis of EAF energy efficiency characteristics based on industrial data and energy balance. <i>Metals</i>. <a href="https://consensus.app/papers/details/w:0b09d40e-d806-40d8-a09b-d86f3d2a8323/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s19">Wang, S. et al. (2024). Computational fluid dynamics simulation of industrial electric arc furnace operation. <i>steel research international</i>. <a href="https://consensus.app/papers/details/w:5e143491-208d-49f2-87ff-623d1d00f8a3/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s20">Hassan, A. I. et al. (2021). Melting characteristics of alternative charging materials in an electric arc furnace steelmaking. <i>Ironmaking &amp; Steelmaking</i>. <a href="https://consensus.app/papers/details/w:f5b70fce-9fad-4b8f-93f3-3c389e0ec493/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s21">Plazzogna, E. (2023). Q-ONE, the digital steelmaking revolution: power electronics for arc control. <i>ABM Proceedings</i>. <a href="https://consensus.app/papers/details/w:4cc0dc51-6070-414a-acce-dc901c7c215f/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s22">Elkoumy, M. M. et al. (2019). Empirical model for predicting process parameters during electric arc furnace refining stage based on real measurements. <i>steel research international</i>. <a href="https://consensus.app/papers/details/w:9f147c80-b425-42e5-8131-f2b08f5d055b/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+        <li id="s23">McBride, B. J., Zehe, M. J., Gordon, S. (2002). NASA Glenn coefficients for calculating thermodynamic properties of individual species. NASA/TP-2002-211556; data file of NASA CEA. <a href="https://github.com/nasa/cea/blob/985fd33368b2334c4162a586c499e0ab41d12bd3/data/thermo.inp" target="_blank" rel="noopener noreferrer">GitHub (NASA) ↗</a></li>
+        <li id="s24">Stawowy, A. et al. (2026). Bootstrapping regression support tool for energy management in induction melting processes: a multi-plant case study. <i>Archives of Foundry Engineering</i>. <a href="https://consensus.app/papers/details/w:3bdc17a1-1990-4a15-8310-a58d19df0161/" target="_blank" rel="noopener noreferrer">Consensus ↗</a></li>
+      </ol>
+    </section>
+
+    <section class="cx-card">
+      <h2>Watch me explain it</h2>
+      <p>I explain this with everyday analogies on my channel.</p>
+      <a class="cx-watch" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">m4metallurgy on YouTube ↗</a>
+    </section>
+
+    <nav class="cx-next" aria-label="More concepts"><a href="heat-treatment.html">← Heat treatment: quench and temper</a><a href="software.html">Software for metallurgy →</a></nav>
+  </main>
+  <script src="concept.js"></script>
+  <script src="software.js"></script>
+</body>
+</html>
