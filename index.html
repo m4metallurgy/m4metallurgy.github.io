@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>m4metallurgy</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224b">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
   <script src="theme.js?v=20261215b"></script>
 </head>
 <body>
@@ -521,19 +521,30 @@
           </div>
         </article>
 
+        <!-- a card that opens: the short text is in <summary>, the detail below it -->
         <article class="card">
-          <div class="card-art art-steel" aria-hidden="true"><span>💧</span></div>
-          <div class="card-body">
-            <h3>Something I'm learning</h3>
-            <p>How dimensionless numbers let a small water model stand in for an industrial caster. When the right number is the same in both, the flow in the model behaves like the flow in the real machine.</p>
-            <ul class="card-nums">
-              <li><b>Froude</b><i>Fr = v² / gL</i><span>inertia against gravity: waves and the steel surface</span></li>
-              <li><b>Reynolds</b><i>Re = ρvL / μ</i><span>inertia against viscosity: how turbulent the flow is</span></li>
-              <li><b>Weber</b><i>We = ρv²L / σ</i><span>inertia against surface tension: bubbles and slag droplets</span></li>
-            </ul>
-            <p class="card-key">v speed, L size, g gravity, ρ density, μ viscosity, σ surface tension</p>
-            <p>The catch: a scaled-down water model can't match Froude and Reynolds at the same time. So you choose the one that matters most for your question, or build the model full size.</p>
-          </div>
+          <details class="card-more">
+            <summary>
+              <span class="card-art art-steel" aria-hidden="true"><span>💧</span></span>
+              <span class="card-body">
+                <h3>Something I'm learning</h3>
+                <span class="card-short">How a small water model can stand in for an industrial caster.</span>
+                <span class="card-toggle"><span class="when-closed">Read more ↓</span><span class="when-open">Show less ↑</span></span>
+              </span>
+            </summary>
+            <div class="card-detail">
+              <p>The trick is <b>dimensionless numbers</b>. Build the model to the same shape as the caster, make the right number equal in both, and the flow behaves in a similar way.</p>
+              <ul class="card-nums">
+                <li><b>Froude</b><i>Fr = v² / gL</i><span>inertia against gravity: waves and the steel surface</span></li>
+                <li><b>Reynolds</b><i>Re = ρvL / μ</i><span>inertia against viscosity: how turbulent the flow is</span></li>
+                <li><b>Weber</b><i>We = ρv²L / σ</i><span>inertia against surface tension: bubbles and slag droplets</span></li>
+              </ul>
+              <p class="card-key">v speed, L size, g gravity, ρ density, μ viscosity, σ surface tension</p>
+              <p><b>Example:</b> in a quarter-size model with the same Froude number, the water moves at half the speed of the steel.</p>
+              <p><b>The catch:</b> a scaled-down water model can't match Froude and Reynolds at the same time. So you choose the one that matters most for your question, or build the model full size.</p>
+              <p class="card-key">Source: <a href="https://doi.org/10.2355/isijinternational.36.1166" target="_blank" rel="noopener noreferrer">Sahai and Emi, ISIJ International, 1996</a></p>
+            </div>
+          </details>
         </article>
       </div>
     </section>
