@@ -301,11 +301,11 @@
            Shapes are in the picture's own pixels (1518 x 1036). data-href opens a page,
            data-scroll jumps down this page, data-pop opens a pop-up. -->
       <svg class="desk-hots" viewBox="0 0 1518 1036">
-        <!-- the stack of books, as one bundle: all the concepts -->
-        <polygon class="hot" tabindex="0" role="button" data-pop="concepts" data-label="Important concepts" aria-label="Stack of books: important concepts"
+        <!-- the stack of books, as one bundle: straight to the full list of concepts -->
+        <polygon class="hot" tabindex="0" role="link" data-href="concepts.html" data-label="Important concepts" aria-label="Stack of books: important concepts"
                  points="88,353 292,352 302,362 302,394 305,410 305,436 308,448 308,470 314,484 314,510 304,518 100,522 60,510 58,480 72,470 70,445 80,438 75,404 92,400 86,370"/>
-        <!-- glass flask: the basics of physics and chemistry -->
-        <rect class="hot" tabindex="0" role="button" data-pop="basics" data-label="Basics" aria-label="Glass flask: basics of physics and chemistry"
+        <!-- glass flask: straight to the full list of basics -->
+        <rect class="hot" tabindex="0" role="link" data-href="basics.html" data-label="Basics" aria-label="Glass flask: basics of physics and chemistry"
               x="328" y="382" width="106" height="144" rx="18"/>
         <!-- notebook: the manuscript summariser -->
         <polygon class="hot" tabindex="0" role="link" data-href="manuscript.html" data-label="Summarise manuscript" aria-label="Notebook: summarise manuscript"
@@ -609,39 +609,6 @@
     <h3>📷 My Instagram</h3>
     <p>Pictures and short clips from the world of metals.</p>
     <a class="pop-btn" href="https://www.instagram.com/m4metallurgy/" target="_blank" rel="noopener noreferrer">Open Instagram ↗</a>
-  </template>
-
-  <template id="pop-concepts" data-wide>
-    <h3>📚 Important concepts</h3>
-    <ul class="pop-list">
-      <li><a href="fe-c.html">The iron–carbon phase diagram</a><span>Phases, reactions, and cooling an alloy step by step</span></li>
-      <li><a href="ttt-cct.html">TTT and CCT diagrams</a><span>When steel cools too fast for the Fe–C diagram: pearlite, bainite or martensite</span></li>
-      <li><a href="ellingham.html">The Ellingham diagram</a><span>Which oxides are stable, and what can reduce them at what temperature</span></li>
-      <li><a href="continuous-casting.html">Continuous casting</a><span>Liquid steel in, solid slab out, without stopping</span></li>
-      <li><a href="agglomeration.html">Agglomeration: sinter and pellets</a><span>Why iron ore fines get baked into lumps</span></li>
-      <li><a href="heat-treatment.html">Heat treatment: quench and temper</a><span>Same steel, very different properties</span></li>
-      <li><a href="furnaces.html">Types of furnaces</a><span>Fuel, resistance, induction, arc, beam and sun: from a lab bench furnace to a blast furnace</span></li>
-      <li><a href="software.html">Software for metallurgy</a><span>Which tool for which job, what each does best, and where it falls short</span></li>
-    </ul>
-    <a class="pop-btn" href="concepts.html">All concepts →</a>
-  </template>
-
-
-  <!-- the glass flask: the basics. Each line links to its section of basics.html -->
-  <template id="pop-basics" data-wide>
-    <h3>🧪 Basics</h3>
-    <p class="pop-note">The physics and chemistry behind everything else on this desk.</p>
-    <ul class="pop-list">
-      <li><a href="basics.html#density">Density</a><span>How much mass fits in a space</span></li>
-      <li><a href="basics.html#melting">Melting and boiling</a><span>Why metals melt at such different temperatures</span></li>
-      <li><a href="basics.html#heat">Heat and energy</a><span>Heat capacity and latent heat</span></li>
-      <li><a href="basics.html#expansion">Thermal expansion</a><span>Why hot steel grows and cold steel shrinks</span></li>
-      <li><a href="basics.html#conductivity">Conductivity</a><span>How heat and electricity move through a metal</span></li>
-      <li><a href="basics.html#crystals">Atoms and crystals</a><span>How atoms stack up into crystals</span></li>
-      <li><a href="basics.html#redox">Oxidation and reduction</a><span>Rust, and taking the oxygen back out</span></li>
-      <li><a href="basics.html#stress">Stress and strain</a><span>Stretching, stiffness, and strength</span></li>
-    </ul>
-    <a class="pop-btn" href="basics.html">All the basics →</a>
   </template>
 
   <template id="pop-news" data-wide>
