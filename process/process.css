@@ -220,3 +220,54 @@
   .pr-xfig-scroll svg { min-width: 600px; }
   .pr-xfig figcaption::before { content: "Swipe the drawing sideways to see all labels. "; font-weight: 600; }
 }
+
+/* "Look closer": findings from the research papers, two columns of short entries */
+.pr-xfig .lbl { fill: var(--text); }
+.pr-closer-note { font: 600 13.5px var(--sans); color: var(--muted); }
+.pr-closer-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.pr-closer-list li { margin: 0; padding: 11px 14px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; font-size: .95em; line-height: 1.5; }
+.pr-closer-list b { display: block; margin-bottom: 3px; font: 700 15px/1.35 var(--sans); }
+.pr-closer-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pr-close-fig { margin: 4px 0 14px; padding: 12px; background: var(--bg); }
+.pr-close-fig figcaption b { color: var(--text); }
+@media (max-width: 720px) { .pr-closer-list { grid-template-columns: 1fr; } }
+
+/* the small drawings in "Look closer" */
+.pr-xfig .pr-mkw { fill: #1f6fb2; }
+.pr-xfig .pr-mkd { fill: #5b2a05; }
+.pr-xfig .pr-mkl { fill: #fff; }
+.pr-xfig .pr-lining { fill: #b98a6b; }
+.pr-xfig .pr-deadman { fill: #8b8078; }
+.pr-xfig .pr-coke-loose { opacity: .75; }
+.pr-xfig .pr-swirl { fill: none; stroke: #c2570c; stroke-width: 2.5; stroke-linecap: round; }
+.pr-xfig .pr-arrow-water { fill: none; stroke: #1f6fb2; stroke-width: 3; stroke-linecap: round; }
+.pr-xfig .pr-axis { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 10 4 2 4; }
+.pr-xfig .pr-drop-edge { stroke: #7a3c06; stroke-width: 1; }
+.pr-xfig .pr-zoom { fill: none; stroke: var(--ink); stroke-width: 2; }
+.pr-xfig .pr-dropbig { fill: #ff9a3c; stroke: #7a3c06; stroke-width: 2.5; }
+.pr-xfig .pr-inbub, .pr-xfig .pr-onhot, .pr-xfig .pr-onlight { fill: #1f1b17; font-weight: 700; }
+.pr-xfig .pr-wall { fill: #8e96a3; }
+.pr-xfig .pr-box { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
+.pr-xfig .pr-hotline { fill: none; stroke: #e8590c; stroke-width: 3.5; stroke-linejoin: round; }
+.pr-xfig .pr-flamelet { fill: #ff9a3c; }
+.pr-xfig .pr-vac { fill: #eef2f6; }
+.pr-xfig .pr-arrow-dark { fill: none; stroke: #5b2a05; stroke-width: 2.5; stroke-linecap: round; }
+.pr-xfig .pr-dim { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.pr-xfig .pr-chan { fill: #8cc3ef; }
+.pr-xfig .pr-powder { fill: #cfc4b2; }
+.pr-xfig .pr-solidslag { fill: #8d8478; }
+.pr-xfig .pr-shell { stroke: #4b525c; stroke-width: 1.2; }
+.pr-xfig .pr-hook { fill: none; stroke: #1f1b17; stroke-width: 3; stroke-linecap: round; }
+.pr-xfig .pr-tri { fill: var(--muted); }
+.pr-xfig .pr-drops { fill: none; stroke: #4dabf7; stroke-width: 2.4; stroke-linecap: round; }
+.pr-xfig .pr-waterfill { fill: #7cc0f5; }
+.pr-xfig .pr-steam { fill: #eef2f6; }
+.pr-xfig .pr-hotsteel { fill: #ffa94d; }
+.pr-xfig .pr-warmsteel { fill: #c9836b; }
+.pr-xfig .pr-dend { fill: none; stroke: #7f8896; stroke-width: 4; stroke-linecap: round; }
+.pr-xfig .pr-chan-dark { fill: #c4631a; }
+.pr-xfig .pr-ox { fill: #2b2622; }
+.pr-xfig .pr-arrow-light { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.pr-xfig .pr-zoombox { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+[data-theme="dark"] .pr-xfig .pr-zoom, [data-theme="dark"] .pr-xfig .pr-box, [data-theme="dark"] .pr-xfig .pr-zoombox { stroke: #e9e1d5; }
+[data-theme="dark"] .pr-xfig .pr-coke-loose { fill: #6f6863; opacity: .9; }

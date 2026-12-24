@@ -1,7 +1,8 @@
 // m4metallurgy: the steel plant in 3D, shown when Jerry suits up.
 //   Left of Jerry:  primary metallurgy. BF–BOF route (raw materials, crushing and screening, sinter strand and
 //                   pellet disc, blast furnace with stoves, torpedo car, oxygen converter) or EAF route (scrap and
-//                   pellets, DRI shaft furnace, HBI briquetting, electric arc furnace). Both end in the ladle furnace.
+//                   pellets, DRI shaft furnace, HBI briquetting, electric arc furnace). Both end in the ladle furnace
+//                   and the vacuum degasser.
 //   Right of Jerry: casting. Continuous casting (ladle turret, tundish, mould, curved strand, sprays, torch cutting)
 //                   or ingot casting.
 // Drawn with three.js (vendor/three.min.js, MIT licence) from simple shapes. Nothing is loaded from the internet.
@@ -956,7 +957,7 @@
   var MAG_H = 0.36;
 
   // ingot casting (the other choice)
-  var TEEM_X = 14.0, INGOT_Z = 1.2;
+  var TEEM_X = 14.0, INGOT_Z = 1.2, TEEM_T0 = 17.8, TEEM_T1 = 25.8, TEEM_STEP = (TEEM_T1 - TEEM_T0) / 4;   // four ingots, one after the other
   rails(G.ingot, V(-2, 0, INGOT_Z), V(60, 0, INGOT_Z));
   var icar = new THREE.Group(); G.ingot.add(icar);
   put(icar, boxM(6.6, 0.45, 2.0, M.dark), 0, 0.6, 0);
@@ -1166,12 +1167,13 @@
 
   var byV = V(0, 0, 0), byW = V(0, 0, 0);
   function ramp(t, a, b, up, down) { return t < a || t > b ? 0 : Math.min(1, (t - a) / up, (b - t) / down); }
-  function updateByproducts(time, t, bfRoute, lfOn) {
+  function updateByproducts(time, t, bfRoute, lfOn, rhOn) {
     lfFume.level = lfOn ? 1 : 0;
     var recOn = t >= 24.0 && t < 26.6;
     for (var gi = 0; gi < gasFlows.length; gi++) {
       var gf = gasFlows[gi];
       if (gf.g === 'bofrec' && !recOn) continue;
+      if (gf.g === 'rh' && !rhOn) continue;
       gf.t.offset.y = -frac(time * 0.9);
     }
     if (bfRoute) {
@@ -1218,6 +1220,64 @@
     }
   }
 
+  // ---- vacuum degasser (both routes): an RH plant. The crane sets the ladle on a car, the car rolls under the vessel and
+  // lifts it until the two legs (snorkels) dip into the steel; the vacuum draws steel up into the vessel, argon in one leg
+  // keeps it going round. The vessel is cut open towards the viewer, so the steel inside can be seen. ----
+  var RH_X = -3.1, RH_ZB = 4.2, RH_ZF = 7.7, RH_LIFT = 0.9, RH_BOT = 4.15;
+  rails(G.both, V(RH_X, 0, 2.7), V(RH_X, 0, 9.0));
+  var rhCar = new THREE.Group(); G.both.add(rhCar);
+  put(rhCar, boxM(2.5, 0.36, 2.5, M.yellow), 0, 0.45, 0);
+  [-0.85, 0.85].forEach(function (z) { [-0.6, 0.6].forEach(function (x) { var wh = cylM(0.24, 0.24, 0.14, M.steel, 12); wh.rotation.z = Math.PI / 2; put(rhCar, wh, x, 0.24, z); }); });
+  var rhRam = cylM(0.55, 0.55, 1, M.steel, 16); rhCar.add(rhRam);
+  var rh = new THREE.Group(); put(G.both, rh, RH_X, 0, RH_ZB);
+  [[-1.65, -1.3], [1.65, -1.3], [-1.65, 1.3], [1.65, 1.3]].forEach(function (c) { put(rh, boxM(0.28, 7.7, 0.28, M.blue), c[0], 3.85, c[1]); });
+  beam(rh, V(-1.65, 5.9, -1.3), V(1.65, 5.9, -1.3), 0.2, M.blue);
+  [-1.65, 1.65].forEach(function (x) { beam(rh, V(x, 5.9, -1.3), V(x, 5.9, 1.3), 0.2, M.blue); });
+  put(rh, boxM(4.0, 0.16, 3.2, M.chequer), 0, 7.75, 0);
+  railing(rh, V(-1.95, 7.83, 1.55), V(1.95, 7.83, 1.55), 0.75);
+  var RH_CUT = 0.72;                                                             // half the opening angle, seen from the front
+  var rhWall = new THREE.LatheGeometry([[1.16, RH_BOT + 0.25], [1.16, 7.4], [0.88, 7.4], [0.88, RH_BOT + 0.25], [1.16, RH_BOT + 0.25]].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 40, RH_CUT, Math.PI * 2 - RH_CUT * 2);
+  var RH_LINING = std(0x7a4433, 0.9, 0.02); RH_LINING.side = THREE.DoubleSide;
+  rh.add(mesh(rhWall, RH_LINING));                                               // brick lining, visible in the cut
+  var rhSkin = new THREE.CylinderGeometry(1.2, 1.2, 7.4 - RH_BOT - 0.25, 40, 1, true, RH_CUT, Math.PI * 2 - RH_CUT * 2);
+  put(rh, mesh(rhSkin, M.teal), 0, (7.4 + RH_BOT + 0.25) / 2, 0);                // steel shell around it
+  put(rh, cylM(1.2, 1.05, 0.3, M.teal, 36), 0, RH_BOT + 0.12, 0);                // vessel bottom
+  put(rh, lathe([[0, 7.35], [1.2, 7.35], [1.2, 9.2], [1.0, 9.65], [0.5, 9.95], [0, 10.0]], M.teal, 36), 0, 0, 0);
+  [4.5, 7.4, 9.1].forEach(function (y) { var b = mesh(new THREE.TorusGeometry(1.22, 0.05, 6, 40), M.dark); b.rotation.x = Math.PI / 2; put(rh, b, 0, y, 0); });
+  var rhLegs = [-0.52, 0.52].map(function (x) {                                  // the two legs, refractory outside
+    put(rh, cylM(0.3, 0.27, 1.0, M.ceramic, 18), x, RH_BOT - 0.5, 0);
+    put(rh, cylM(0.34, 0.34, 0.1, M.dark, 18), x, RH_BOT - 0.06, 0);
+    return x;
+  });
+  pipe(rh, V(-1.65, 3.75, 0.5), V(rhLegs[0], 3.75, 0.2), 0.05, M.copper);        // argon into the up-leg
+  pipe(rh, V(-1.65, 0.3, 0.5), V(-1.65, 3.75, 0.5), 0.05, M.copper);
+  var rhSteel = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 1, 36), hot(1.5, 0xff8a2a)); rh.add(rhSteel);
+  var rhGlow = sprite('#ff9a40', 2.8, 0.55); put(rh, rhGlow, 0, 5.2, 0.7);
+  var rhSplash = sparks(G.both, 46, { origin: V(RH_X - 0.4, RH_BOT + 0.7, RH_ZB + 0.15), dir: V(0.12, 1, 0.05), spread: 0.22, speed: 6.2, life: 0.95, size: 0.24, gravity: 9 });
+  // the off-gas (hydrogen, nitrogen, carbon monoxide) goes to the vacuum pumps
+  pipe(rh, V(0, 9.8, 0), V(0, 10.55, 0), 0.4, M.teal);
+  gasPipe(G.both, V(RH_X, 10.55, RH_ZB), V(-5.3, 10.55, -2.9), 0.34, '#d9dcde', '#8a6fd0', 'rh');
+  gasPipe(G.both, V(-5.3, 10.55, -2.9), V(-5.3, 7.6, -2.9), 0.34, '#d9dcde', '#8a6fd0', 'rh');
+  put(G.both, cylM(0.34, 0.85, 0.9, M.light, 24), -5.3, 7.4, -2.9);
+  put(G.both, cylM(0.85, 0.85, 5.6, M.light, 24), -5.3, 4.15, -2.9);
+  put(G.both, cylM(0.85, 0.4, 0.9, M.light, 24), -5.3, 0.95, -2.9);
+  [0, 1, 2, 3].forEach(function (i) { var a = i * Math.PI / 2 + 0.78; beam(G.both, V(-5.3 + Math.cos(a) * 0.95, 0, -2.9 + Math.sin(a) * 0.95), V(-5.3 + Math.cos(a) * 0.8, 2.2, -2.9 + Math.sin(a) * 0.8), 0.13, M.dark); });
+  pipe(G.both, V(-4.45, 5.8, -2.9), V(-3.5, 5.8, -2.9), 0.16, M.grey);             // steam ejector to a second, smaller condenser
+  put(G.both, cylM(0.5, 0.5, 5.0, M.light, 20), -3.2, 3.6, -2.9);
+  put(G.both, boxM(1.1, 1.1, 1.1, M.dark), -3.2, 0.55, -2.9);
+  var rhSteam = smoke(G.both, V(-3.2, 6.3, -2.9), { n: 6, life: 4, rise: 4, spread: 0.8, size: 1.8, opacity: 0.4, windX: 0.7, color: '#eef2f5' });
+  function updateDegasser(time, t) {
+    var out = track1([[7.8, 1], [8.8, 0], [13.5, 0], [14.5, 1]], t), up = track1([[8.8, 0], [9.4, 1], [13.0, 1], [13.5, 0]], t) * RH_LIFT;
+    rhCar.position.set(RH_X, 0, lerp(RH_ZB, RH_ZF, out));
+    rhRam.visible = up > 0.02; rhRam.scale.y = Math.max(0.01, up); rhRam.position.y = 0.63 + up / 2;
+    var lv = Math.min(seg(t, 9.4, 10.2), 1 - seg(t, 12.6, 13.0)), on = lv > 0.02;
+    rhSteel.visible = on; rhSteel.scale.y = Math.max(0.01, 0.62 * lv + 0.03 * Math.sin(time * 9) * lv); rhSteel.position.y = RH_BOT + 0.25 + rhSteel.scale.y / 2;
+    setGlow(rhGlow, lv * (0.75 + 0.25 * flick(time, 41)));
+    rhSplash.level = lv > 0.6 ? 1 : 0;
+    rhSteam.level = 0.25 + 0.75 * lv;
+    return on;
+  }
+
   // lights from the hot things
   var lightFurnace = new THREE.PointLight(0xff8a3a, 0, 24, 2); world.add(lightFurnace);
   var lightLF = new THREE.PointLight(0xbfd6ff, 0, 12, 2); world.add(lightLF);
@@ -1229,9 +1289,13 @@
      ====================================================================== */
   var LIFT_Y = 11.6;                      // ladles travel at this height
   // the ladle car: under the converter's taphole (0), at the ladle furnace (1), where the crane picks the ladle up (1.5)
-  function carAt(t, out) { var p = track1([[0, 1], [5.6, 1], [6.8, 1.5], [8.2, 1.5], [11.2, 0], [33.5, 0], [36.5, 1]], t); return out.set(lerp(TAP_X, LF_X, p), 0.63, lerp(0, LF_Z, p)); }
-  function turretAngle(n, t) { return Math.PI * (n + seg(t, 14, 18)); }
+  function carAt(t, out) { var p = track1([[0, 1], [3.6, 1], [4.7, 1.5], [6.4, 1.5], [11.2, 0], [33.5, 0], [36.5, 1]], t); return out.set(lerp(TAP_X, LF_X, p), 0.63, lerp(0, LF_Z, p)); }
+  function turretAngle(n, t) { return Math.PI * (n + seg(t, 18.2, 22.2)); }
   function armPos(k, ang, out) { var a = ang + k * Math.PI; return out.set(TUR.x + Math.cos(a) * ARM, ARM_Y, TUR.z - Math.sin(a) * ARM); }
+  // from the ladle furnace to the vacuum degasser and out again (4.8 s to 14.6 s): crane, degasser car, lift, car, crane
+  var DEGAS = [[4.8, PICK_X, 0.63, PICK_Z], [5.7, PICK_X, LIFT_Y, PICK_Z], [6.9, RH_X, LIFT_Y, RH_ZF], [7.7, RH_X, 0.63, RH_ZF], [7.8, RH_X, 0.63, RH_ZF],
+               [8.8, RH_X, 0.63, RH_ZB], [9.4, RH_X, 0.63 + RH_LIFT, RH_ZB], [13.0, RH_X, 0.63 + RH_LIFT, RH_ZB], [13.5, RH_X, 0.63, RH_ZB],
+               [14.5, RH_X, 0.63, RH_ZF], [14.6, RH_X, 0.63, RH_ZF]];
   // where steel ladle j is at time t of cycle n; returns {hooked, casting, fill}
   var LS = { hooked: false, casting: false, teeming: false, fill: 0 };
   function ladleState(j, n, t, out) {
@@ -1239,37 +1303,43 @@
     if (cast === 'ingot') {
       if (j === 1) { LS.hide = true; return out.set(0, -50, 0); }
       LS.hide = false;
-      var keys = [[6, PICK_X, 0.63, PICK_Z], [7, PICK_X, 0.63, PICK_Z], [8, PICK_X, LIFT_Y, PICK_Z], [10.8, TEEM_X, LIFT_Y, INGOT_Z], [12, TEEM_X, 5.0, INGOT_Z],
-                  [22, TEEM_X, 5.0, INGOT_Z], [23, TEEM_X, LIFT_Y, INGOT_Z], [25.4, TAP_X, LIFT_Y, 0], [26.4, TAP_X, 0.63, 0]];
-      if (t < 7) { carAt(t, out); LS.fill = 0.95; }
-      else if (t < 26.4) { track(keys, t, out); LS.hooked = t < 26.4; LS.teeming = t >= 12 && t < 22; LS.fill = t < 12 ? 0.95 : t < 22 ? lerp(0.95, 0.06, (t - 12) / 10) : 0.06; }
-      else { carAt(t, out); LS.fill = t < 30 ? 0.06 : t < 33 ? lerp(0.06, 0.95, (t - 30) / 3) : 0.95; }
+      if (t < 4.8) { carAt(t, out); LS.fill = 0.95; }
+      else if (t < 14.6) { track(DEGAS, t, out); LS.hooked = t < 7.8; LS.fill = 0.95; }
+      else if (t < 29.5) {
+        track([[14.6, RH_X, 0.63, RH_ZF], [15.4, RH_X, LIFT_Y, RH_ZF], [17.0, TEEM_X, LIFT_Y, INGOT_Z], [TEEM_T0, TEEM_X, 5.0, INGOT_Z],
+               [TEEM_T1, TEEM_X, 5.0, INGOT_Z], [26.5, TEEM_X, LIFT_Y, INGOT_Z], [28.7, TAP_X, LIFT_Y, 0], [29.5, TAP_X, 0.63, 0]], t, out);
+        LS.hooked = true; LS.teeming = t >= TEEM_T0 && t < TEEM_T1;
+        LS.fill = t < TEEM_T0 ? 0.95 : t < TEEM_T1 ? lerp(0.95, 0.06, (t - TEEM_T0) / (TEEM_T1 - TEEM_T0)) : 0.06;
+      } else { carAt(t, out); LS.fill = t < 30 ? 0.06 : t < 33 ? lerp(0.06, 0.95, (t - 30) / 3) : 0.95; }
       return out;
     }
     LS.hide = false;
     var phaseA = (n % 2) === j;
     if (phaseA) {
-      if (t < 18.8) { armPos(j, turretAngle(n, t), out); LS.casting = t < 14; LS.fill = t < 14 ? lerp(0.42, 0.04, t / 14) : 0.04; }
-      else if (t < 26) {
-        track([[18.8, LOAD.x, ARM_Y, LOAD.z], [19.8, LOAD.x, LIFT_Y, LOAD.z], [24.4, TAP_X, LIFT_Y, 0], [25.6, TAP_X, 0.63, 0]], t, out);
+      if (t < 22.8) { armPos(j, turretAngle(n, t), out); LS.casting = t < 18.2; LS.fill = t < 18.2 ? lerp(0.5, 0.04, t / 18.2) : 0.04; }
+      else if (t < 29.2) {
+        track([[22.8, LOAD.x, ARM_Y, LOAD.z], [23.6, LOAD.x, LIFT_Y, LOAD.z], [28.2, TAP_X, LIFT_Y, 0], [29.2, TAP_X, 0.63, 0]], t, out);
         LS.hooked = true; LS.fill = 0.04;
       } else { carAt(t, out); LS.fill = t < 30 ? 0.04 : t < 33 ? lerp(0.04, 0.96, (t - 30) / 3) : 0.96; }
     } else {
-      if (t < 7) { carAt(t, out); LS.fill = 0.96; }
-      else if (t < 13.9) {
-        track([[7, PICK_X, 0.63, PICK_Z], [8, PICK_X, LIFT_Y, PICK_Z], [12.4, LOAD.x, LIFT_Y, LOAD.z], [13.4, LOAD.x, ARM_Y, LOAD.z]], t, out);
+      if (t < 4.8) { carAt(t, out); LS.fill = 0.96; }
+      else if (t < 14.6) { track(DEGAS, t, out); LS.hooked = t < 7.8; LS.fill = 0.96; }
+      else if (t < 18) {
+        track([[14.6, RH_X, 0.63, RH_ZF], [15.4, RH_X, LIFT_Y, RH_ZF], [17.3, LOAD.x, LIFT_Y, LOAD.z], [17.9, LOAD.x, ARM_Y, LOAD.z]], t, out);
         LS.hooked = true; LS.fill = 0.96;
-      } else { armPos(j, turretAngle(n, t), out); LS.casting = t >= 18; LS.fill = t < 18 ? 0.96 : lerp(0.96, 0.42, (t - 18) / 22); }
+      } else { armPos(j, turretAngle(n, t), out); LS.casting = t >= 22.2; LS.fill = t < 22.2 ? 0.96 : lerp(0.96, 0.5, (t - 22.2) / 17.8); }
     }
     return out;
   }
   // the ladle crane: where it is when it isn't carrying a ladle
   function craneIdle(t, out) {
     var HOOK = 0.63 + 1.75, HI = 6.5;
-    if (t < 7) return out.set(PICK_X, HOOK, PICK_Z);
-    if (cast === 'ingot') return track([[26.4, TAP_X, HOOK, 0], [27.4, TAP_X, HI, 0], [29, PICK_X, HI, PICK_Z], [39, PICK_X, HI, PICK_Z], [40, PICK_X, HOOK, PICK_Z]], t, out);
-    if (t >= 13.9 && t < 18.8) return track([[13.9, LOAD.x, ARM_Y + 1.75 * 1.0, LOAD.z], [14.4, LOAD.x, 13.0, LOAD.z], [18.3, LOAD.x, 13.0, LOAD.z], [18.8, LOAD.x, ARM_Y + 1.75, LOAD.z]], t, out);
-    return track([[25.6, TAP_X, HOOK, 0], [26.6, TAP_X, HI, 0], [28, PICK_X, HI, PICK_Z], [39, PICK_X, HI, PICK_Z], [40, PICK_X, HOOK, PICK_Z]], t, out);
+    if (t < 4.8) return out.set(PICK_X, HOOK, PICK_Z);
+    // while the ladle is under vacuum the hook waits to the left, out of the way
+    if (t < 14.6) return track([[7.8, RH_X, HOOK, RH_ZF], [8.5, RH_X, 9.5, RH_ZF], [9.3, PICK_X, 12.4, PICK_Z], [13.2, PICK_X, 12.4, PICK_Z], [13.9, RH_X, 9.5, RH_ZF], [14.6, RH_X, HOOK, RH_ZF]], t, out);
+    if (cast === 'ingot') return track([[29.5, TAP_X, HOOK, 0], [30.2, TAP_X, HI, 0], [31.7, PICK_X, HI, PICK_Z], [39, PICK_X, HI, PICK_Z], [40, PICK_X, HOOK, PICK_Z]], t, out);
+    if (t >= 18 && t < 22.8) return track([[18, LOAD.x, ARM_Y + 1.75, LOAD.z], [18.5, LOAD.x, 13.0, LOAD.z], [22.3, LOAD.x, 13.0, LOAD.z], [22.8, LOAD.x, ARM_Y + 1.75, LOAD.z]], t, out);
+    return track([[29.2, TAP_X, HOOK, 0], [30, TAP_X, HI, 0], [31.4, PICK_X, HI, PICK_Z], [39, PICK_X, HI, PICK_Z], [40, PICK_X, HOOK, PICK_Z]], t, out);
   }
 
   var ladlePos = [V(0, 0, 0), V(0, 0, 0)], hmPos = V(0, 0, 0), aV = V(0, 0, 0), bV = V(0, 0, 0);
@@ -1426,8 +1496,8 @@
 
     // ladle car, ladle furnace
     carAt(t, car.position).setY(0);
-    var lfOn = (t >= 37.2 || t < 5.2);
-    var lfDown = track1([[0, 0], [4.9, 0], [5.5, 1], [36.6, 1], [37.2, 0]], t);
+    var lfOn = (t >= 37.2 || t < 3.2);
+    var lfDown = track1([[0, 0], [3.0, 0], [3.6, 1], [36.6, 1], [37.2, 0]], t);
     lfHead.position.y = 3.25 + lfDown * 1.3;
     var lfLv = lfOn ? 1 : 0;
     setGlow(lfGlow, lfLv * (0.6 + 0.4 * flick(time * 2.0, 3)));
@@ -1504,9 +1574,9 @@
       lightCast.intensity = 0; lightCut.intensity = 0; cutSparks.level = 0;
       spraySteam.forEach(function (e) { e.level = 0; });
       // ingot casting: the car brings empty moulds, they are teemed one by one, the car leaves
-      var cx2 = track1([[0, -1.0], [10, 11.75], [12, 11.75]], t);
-      if (t >= 12 && t < 22) { var step = Math.min(3, Math.floor((t - 12) / 2.5)), within = (t - 12) - step * 2.5; cx2 = 11.75 + step * 1.5 + (within > 2.0 ? ss((within - 2.0) / 0.5) * 1.5 : 0); if (step === 3) cx2 = 16.25; }
-      else if (t >= 22) cx2 = track1([[22, 16.25], [34, 60]], t);
+      var cx2 = track1([[0, -1.0], [14, 11.75], [TEEM_T0, 11.75]], t);
+      if (t >= TEEM_T0 && t < TEEM_T1) { var step = Math.min(3, Math.floor((t - TEEM_T0) / TEEM_STEP)), within = (t - TEEM_T0) - step * TEEM_STEP; cx2 = 11.75 + step * 1.5 + (within > TEEM_STEP - 0.4 ? ss((within - TEEM_STEP + 0.4) / 0.4) * 1.5 : 0); if (step === 3) cx2 = 16.25; }
+      else if (t >= TEEM_T1) cx2 = track1([[TEEM_T1, 16.25], [37.8, 60]], t);
       icar.position.set(cx2, 0, INGOT_Z);
       // soaking pit 1 opens, the tong crane lifts a hot ingot onto the buggy, the buggy takes it to the mill
       var lidOpen = Math.min(seg(t, 0, 2), 1 - seg(t, 6.5, 8));
@@ -1530,19 +1600,18 @@
       buggyIngot.visible = t >= 12.8 && t < 23;
       var teemL = ladles[0];
       ingots.forEach(function (ig, m) {
-        var st = 12 + m * 2.5, fill = t < st ? 0 : t < st + 2 ? (t - st) / 2 : 1;
-        if (t < 10) fill = 0;
+        var st = TEEM_T0 + m * TEEM_STEP, fill = clamp01((t - st) / (TEEM_STEP - 0.4));
         ig.top.visible = fill > 0.02; ig.top.position.y = 0.2 + fill * 2.25;
-        var heat = t >= 22 ? Math.max(0.25, 1 - (t - 22) / 14) : 1;
+        var heat = t >= TEEM_T1 ? Math.max(0.25, 1 - (t - TEEM_T1) / 14) : 1;
         ig.top.material.emissiveIntensity = 2.2 * heat;
         ig.glow.position.y = ig.top.position.y + 0.5; setGlow(ig.glow, ig.top.visible ? 0.8 * heat : 0);
       });
       var teeming = teemL.teeming;
       if (teeming) {
-        var mIdx = Math.min(3, Math.floor((t - 12) / 2.5)), within2 = (t - 12) - mIdx * 2.5;
+        var mIdx = Math.min(3, Math.floor((t - TEEM_T0) / TEEM_STEP)), within2 = (t - TEEM_T0) - mIdx * TEEM_STEP;
         aV.copy(ladlePos[0]).add(tmpV.set(0.35, -0.2, 0));
-        bV.set(TEEM_X + 0.35, 0.82 + 0.2 + clamp01(within2 / 2) * 2.25 + 0.4, INGOT_Z);
-        setStream(teemStream, aV, bV, within2 < 2.0);
+        bV.set(TEEM_X + 0.35, 0.82 + 0.2 + clamp01(within2 / (TEEM_STEP - 0.4)) * 2.25 + 0.4, INGOT_Z);
+        setStream(teemStream, aV, bV, within2 < TEEM_STEP - 0.4);
       } else setStream(teemStream, aV, bV, false);
       lightCast.position.set(TEEM_X, 4, 3); lightCast.intensity = teeming ? 1.4 : 0.4;
     }
@@ -1553,7 +1622,7 @@
       ladleStream.mesh.visible = false;           // shrouded: the stream is inside the ceramic tube
     } else setStream(ladleStream, aV, bV, false);
     shroud.position.set(CASTP.x, 8.6, TUR.z);
-    updateByproducts(time, t, bfRoute, lfOn);
+    updateByproducts(time, t, bfRoute, lfOn, updateDegasser(time, t));
 
     smokes.forEach(function (e) { updateSmoke(e, time); });   // last, after every level is set
     sparkSets.forEach(function (e) { updateSparks(e, time); });
@@ -1572,6 +1641,7 @@
     torpedo: { box: { bof: [[-25.4, 0, 5.9], [-14.8, 3.0, 7.9]], eaf: [[-20.6, 0, 0.6], [-18.2, 3.4, 2.6]] }, name: { bof: 'Torpedo car', eaf: 'Briquetting (HBI)' }, label: { bof: 'Hot metal to the converter', eaf: 'Hot DRI pressed into HBI' }, pop: { bof: 'p3-torpedo', eaf: 'p3-hbi' } },
     conv:    { box: { bof: [[-15.2, 1.6, -2.4], [-10.6, 9.6, 2.4]], eaf: [[-16.2, 3.0, -2.6], [-10.2, 8.2, 2.6]] }, name: { bof: 'Oxygen converter (BOF)', eaf: 'Electric arc furnace' }, label: { bof: 'Oxygen burns out the carbon', eaf: 'Arcs melt scrap and DRI' }, pop: { bof: 'p3-bof', eaf: 'p3-eaf' } },
     lf:      { box: [[-9.4, 0, 3.6], [-6.2, 4.8, 6.8]], name: 'Ladle furnace', label: 'Temperature and chemistry, fine-tuned', pop: 'p3-lf' },
+    rh:      { box: [[-6.1, 0, 2.4], [-1.3, 11.0, 5.7]], name: 'Vacuum degasser', label: 'Draws hydrogen and nitrogen out of the steel', pop: 'p3-rh' },
     turret:  { box: [[7.0, 0, -2.0], [11.4, 12.2, 1.0]], name: 'Ladle turret', label: 'Swaps full and empty ladles', pop: 'p3-turret', cast: 'cc' },
     tundish: { box: [[14.2, 7.0, -1.6], [19.6, 8.6, 0.6]], name: 'Tundish', label: 'Keeps the flow steady', pop: 'tundish', cast: 'cc' },
     mould:   { box: [[17.2, 4.9, -1.6], [19.2, 6.4, 1.6]], name: 'Mould', label: 'The first solid shell forms here', pop: 'mould', cast: 'cc' },
@@ -1641,6 +1711,8 @@
       tg.el.style.setProperty('top', minY.toFixed(1) + 'px');
       tg.el.style.setProperty('width', Math.max(16, maxX - minX).toFixed(1) + 'px');
       tg.el.style.setProperty('height', Math.max(16, maxY - minY).toFixed(1) + 'px');
+      // where two boxes overlap, the smaller machine wins the click (else the crusher hides behind the sinter strand)
+      tg.el.style.setProperty('z-index', String(Math.max(1, 60 - Math.round(Math.sqrt((maxX - minX) * (maxY - minY)) / w * 120))));
       var sz = chipSize[key]; if (!sz || !tg.nameEl) return;
       var cw = sz[0], ch = sz[1], down = !!BELOW[key];
       var cx = Math.max(6, Math.min(w - cw - 6, (minX + maxX) / 2 - cw / 2));

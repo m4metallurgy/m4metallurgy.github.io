@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>m4metallurgy</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <link rel="stylesheet" href="styles.css?v=20261224d">
   <script src="theme.js?v=20261215b"></script>
 </head>
 <body>
@@ -44,6 +44,7 @@
           <button type="button" class="hot p3-tag" data-p3="torpedo" data-pop="" data-label=""><span class="p3-name">Torpedo car</span></button>
           <button type="button" class="hot p3-tag" data-p3="conv" data-pop="" data-label=""><span class="p3-name">Oxygen converter (BOF)</span></button>
           <button type="button" class="hot p3-tag" data-p3="lf" data-pop="" data-label=""><span class="p3-name">Ladle furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="rh" data-pop="" data-label=""><span class="p3-name">Vacuum degasser</span></button>
           <button type="button" class="hot p3-tag" data-p3="turret" data-pop="" data-label=""><span class="p3-name">Ladle turret</span></button>
           <button type="button" class="hot p3-tag" data-p3="tundish" data-pop="" data-label=""><span class="p3-name">Tundish</span></button>
           <button type="button" class="hot p3-tag" data-p3="mould" data-pop="" data-label=""><span class="p3-name">Mould</span></button>
@@ -679,7 +680,7 @@
   </template>
   <template id="pop-p3-torpedo">
     <h3>🚃 Torpedo car</h3>
-    <p>A refractory-lined rail car that carries hot metal from the blast furnace to the steel shop. Sulphur is often removed on the way. At the converter the hot metal is poured into a charging ladle.</p>
+    <p>A refractory-lined rail car that carries hot metal from the blast furnace to the steel shop. Sulphur used to be removed in the car itself; today it is more often done in a ladle at a station. At the converter the hot metal is poured into a charging ladle.</p>
     <a class="pop-btn" href="process/torpedo-car.html">Full explanation →</a>
   </template>
   <template id="pop-p3-bof">
@@ -704,8 +705,13 @@
   </template>
   <template id="pop-p3-lf">
     <h3>🧪 Ladle furnace: conditioning the steel</h3>
-    <p>Secondary metallurgy. Electrodes reheat the steel, alloys and wire bring the chemistry into spec, argon bubbled through the bottom stirs it, and a synthetic slag picks up sulphur and inclusions. Some grades also go through a vacuum degasser to remove hydrogen and nitrogen.</p>
+    <p>Secondary metallurgy. Electrodes reheat the steel, alloys and wire bring the chemistry into spec, argon bubbled through the bottom stirs it, and a synthetic slag picks up sulphur and inclusions. Many grades then go through the vacuum degasser next to it to remove hydrogen and nitrogen.</p>
     <a class="pop-btn" href="process/ladle-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-rh">
+    <h3>🫧 Vacuum degasser</h3>
+    <p>The ladle is lifted until two legs of a vacuum chamber dip into the steel. Air pressure pushes the steel up into the chamber, and argon in one leg keeps it going round. Hydrogen and nitrogen bubble out, and carbon can leave as CO. Usual target for hydrogen: under 2 parts per million, because more can crack thick steel from inside. This is the RH type; the chamber is cut open so you can look in.</p>
+    <a class="pop-btn" href="process/vacuum-degasser.html">Full explanation →</a>
   </template>
   <!-- the 3D plant: what comes out besides iron and steel (slag, gas, dust) -->
   <template id="pop-p3-slag-bf">
@@ -790,6 +796,6 @@
   <script src="world-map.js?v=20261215b"></script>
   <script src="world.js?v=20261224"></script>
   <script src="script.js?v=20261224b"></script>
-  <script src="plant3d-loader.js?v=20261215b"></script>
+  <script src="plant3d-loader.js?v=20261224c"></script>
 </body>
 </html>

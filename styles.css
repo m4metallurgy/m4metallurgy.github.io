@@ -1018,6 +1018,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
 .plant3d.p3-switching .p3-stage canvas { opacity: .25; transition: opacity .18s ease; }
 
 /* a box over each machine: hover for the hand-written label, click for the pop-up */
+.p3-tags { isolation: isolate; }   /* plant3d.js stacks the boxes (small ones on top); keep that below the switches */
 .p3-tag {
   position: absolute; left: 0; top: 0; width: 0; height: 0;
   padding: 0; margin: 0;
@@ -1098,6 +1099,9 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
   top: auto; bottom: calc(var(--u) * -3);
   width: var(--jw);
 }
+/* the empty frame around Jerry must not catch clicks meant for the machines behind it (only his picture does) */
+.scene.has-3d[data-mode="plant"] .portal-wrap, .scene.has-3d[data-mode="plant"] .portal,
+.scene.has-3d[data-mode="plant"] .glow, .scene.has-3d[data-mode="plant"] .embers { pointer-events: none; }
 .scene.has-3d[data-mode="plant"] .bubble {
   left: calc(50% + var(--jx) + var(--jw) * .3);
   top: auto; bottom: calc(var(--jh) - var(--u) * 3 - 12px);
