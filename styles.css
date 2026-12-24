@@ -381,6 +381,21 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
 .hover-label.below { flex-direction: column-reverse; }
 .hover-label.below .hl-arrow { transform: scaleY(-1); }
 [data-theme="dark"] { --hl: #7cb8ff; }
+/* at the desk each name has its own free spot (data-note in index.html), with an arrow to the item */
+.hover-label.note { display: block; text-align: center; white-space: normal; text-wrap: balance; width: max-content; text-shadow: none; }
+.hover-label.note .hl-text { display: block; padding: 0 2px; background: none; }
+.hover-label.note.beside { text-align: left; }
+.hover-label.note .hl-arrow { display: none; }
+.note-arrow {
+  z-index: 6;
+  left: 0; top: 0; width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none; stroke: var(--hl); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.note-arrow.show { opacity: 1; }
 
 .pop {
   z-index: 7;
@@ -605,6 +620,7 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: 26px 64px;
   max-width: 760px;
   margin: 0 auto;
@@ -658,17 +674,14 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
 .card h3 { margin: 0 0 4px; font: 700 17px/1.3 var(--sans); }
 .card p  { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
 
-.card.placeholder { background: transparent; box-shadow: none; outline: 2px dashed var(--line); outline-offset: -2px; }
-.card.placeholder .card-art { opacity: .55; }
-.card.placeholder::after {
-  content: "edit me";
-  position: absolute; top: 10px; right: 10px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.85);
-  color: #6b5f53;
-  font: 700 11px/1.6 var(--sans);
-}
+.card p + .card-nums, .card-key + p { margin-top: 10px; }
+.card-nums { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+.card-nums li { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+.card-nums li:last-child { border-bottom: 1px dashed var(--line); }
+.card-nums b { font-weight: 700; }
+.card-nums i { font-family: var(--serif); font-size: 15px; justify-self: end; white-space: nowrap; }
+.card-nums span { grid-column: 1 / -1; color: var(--muted); }
+.card p.card-key { margin-top: 6px; font-size: 13px; }
 
 /* fade-in as you scroll (script.js adds .ready to <html>) */
 .ready .card { opacity: 0; translate: 0 24px; }

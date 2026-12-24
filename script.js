@@ -95,6 +95,7 @@
   function say(text) {
     bubbleText.textContent = text;
     bubble.classList.add('show');
+    clearBubble();
     clearTimeout(hideTimer);
     hideTimer = setTimeout(function () { bubble.classList.remove('show'); }, 3400);
   }
@@ -153,6 +154,11 @@
     if (!text) return;
     labelText.textContent = text;
     var s = scene.getBoundingClientRect();
+    var note = mode() === 'office' && el.getAttribute('data-note');
+    label.classList.toggle('note', !!note);
+    noteArrow.classList.remove('show');
+    if (note) { placeNote(el, note, s); return; }
+    label.style.removeProperty('max-width');
     var r = (el === btn ? (wrap.querySelector('.outfit.is-on .hit-a') || wrap.querySelector('.outfit.is-on .outfit-img')) : (el.querySelector('.label-anchor') || el)).getBoundingClientRect();
     label.classList.remove('below');
     label.classList.add('show');
@@ -168,7 +174,65 @@
     label.style.setProperty('left', left + 'px');
     label.style.setProperty('top', top + 'px');
   }
-  function hideLabel() { label.classList.remove('show'); }
+  function hideLabel() { label.classList.remove('show'); noteArrow.classList.remove('show'); }
+
+  // At the desk the name is written in a free spot on the wall, beside the desk or just under it,
+  // so it never covers the picture. The spots are the data-note values in index.html.
+  var noteArrow = scene.querySelector('.note-arrow');
+  var noteLine = noteArrow.querySelector('.na-line');
+  var noteHead = noteArrow.querySelector('.na-head');
+  var DESK_RIGHT = 700, DESK_BOTTOM = 462, SHOE_BOTTOM = 475; // edges of the picture in the 720 x 480 drawing
+  function drawArrow(d) {
+    noteLine.setAttribute('d', d);
+    var len = noteLine.getTotalLength();
+    var tip = noteLine.getPointAtLength(len), back = noteLine.getPointAtLength(Math.max(0, len - 8));
+    var a = Math.atan2(tip.y - back.y, tip.x - back.x);
+    function side(turn) { return (tip.x - 9 * Math.cos(a + turn)).toFixed(1) + ' ' + (tip.y - 9 * Math.sin(a + turn)).toFixed(1); }
+    noteHead.setAttribute('d', 'M' + side(0.6) + ' L' + tip.x.toFixed(1) + ' ' + tip.y.toFixed(1) + ' L' + side(-0.6));
+    noteArrow.classList.add('show');
+  }
+  function placeNote(el, note, s) {
+    var k = s.width / 720;                       // how big the scene is drawn
+    var r = el.getBoundingClientRect();
+    var mid = { x: (r.left + r.width / 2 - s.left) / k, y: (r.top + r.height / 2 - s.top) / k };
+    var full = k > 0.95;                         // on small screens the wall is too small for words
+    var beside = note === 'right';
+    var left, top, w;
+    label.classList.remove('below', 'beside');
+    if (full && beside) {
+      label.style.setProperty('max-width', '165px');
+      w = label.offsetWidth;
+      if (root.clientWidth - s.right >= w + 16) {
+        label.classList.add('beside');
+        left = (DESK_RIGHT + 32) * k;
+        top = mid.y * k - label.offsetHeight / 2;
+        drawArrow('M' + (DESK_RIGHT + 27) + ' ' + mid.y + ' q -11 -7 -23 0');
+      }
+    } else if (full) {
+      var spot = note.split(' ').map(Number);
+      label.style.setProperty('max-width', spot[2] + 'px');
+      left = spot[0] * k - label.offsetWidth / 2;
+      top = spot[1] * k - label.offsetHeight / 2;
+      drawArrow(el.getAttribute('data-arrow'));
+    }
+    if (left === undefined) {                    // no free wall: one line in the strip under the desk
+      label.style.setProperty('max-width', 'none');
+      w = label.offsetWidth;
+      left = Math.max(0, Math.min(s.width - w, mid.x * k - w / 2));
+      top = full ? DESK_BOTTOM * k + 18 : SHOE_BOTTOM * k + 2;
+      if (full) drawArrow('M' + mid.x + ' ' + (DESK_BOTTOM + 17) + ' q 5 -7 0 -14');
+    }
+    label.style.setProperty('left', left + 'px');
+    label.style.setProperty('top', top + 'px');
+    label.classList.add('show');
+    clearBubble();
+  }
+  // a name and Jerry's speech bubble never sit on top of each other
+  function clearBubble() {
+    if (!label.classList.contains('note') || !label.classList.contains('show')) return;
+    var a = label.getBoundingClientRect(), b = bubble.getBoundingClientRect();
+    if (a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 8 && b.top < a.bottom + 8) bubble.classList.remove('show');
+  }
   // the 3D plant (plant3d.js) is wider than the scene: labels and pop-ups may use all of it
   function stageBounds(s) {
     var wide = mode() === 'plant' && scene.querySelector('.plant3d.is-ready');
@@ -188,8 +252,13 @@
     openHot = null;
   }
   function openPop(el) {
-    var href = el.getAttribute('data-href');      // a book: open its concept page
-    if (href) { location.href = href; return; }
+    var href = el.getAttribute('data-href');      // opens a page: another site gets its own tab
+    if (href) {
+      hideLabel();
+      if (/^https:/.test(href)) window.open(href, '_blank', 'noopener,noreferrer');
+      else location.href = href;
+      return;
+    }
     var jump = el.getAttribute('data-scroll');    // a shelf icon: jump down this page
     if (jump) {
       var w = document.getElementById(jump);

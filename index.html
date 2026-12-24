@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>m4metallurgy</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261215b">
+  <link rel="stylesheet" href="styles.css?v=20261224b">
   <script src="theme.js?v=20261215b"></script>
 </head>
 <body>
@@ -78,7 +78,7 @@
 
       <!-- office wall: a clock with your real local time (click: the steel timeline) and a hanging lamp (click: light / dark) -->
       <div class="office-wall">
-        <div class="clock hot" tabindex="0" role="button" data-pop="timeline" data-label="Steel through the ages" aria-label="Clock with your local time. Click for the timeline of steel.">
+        <div class="clock hot" tabindex="0" role="button" data-pop="timeline" data-label="Steel through the ages" data-note="230 0 145" data-arrow="M196 26 C 188 36, 178 42, 165 45" aria-label="Clock with your local time. Click for the timeline of steel.">
           <svg viewBox="0 0 120 144" aria-hidden="true">
             <path class="clock-chain" d="M50 114 L44 126 M70 114 L76 126"/>
             <rect class="clock-tag" x="24" y="124" width="72" height="19" rx="6"/>
@@ -98,7 +98,7 @@
           </svg>
         </div>
 
-        <div class="lamp hot" tabindex="0" role="button" data-pop="theme" data-label="Lights on / off" aria-label="Hanging lamp: switch light and dark mode">
+        <div class="lamp hot" tabindex="0" role="button" data-pop="theme" data-label="Lights on / off" data-note="488 48 170" data-arrow="M565 52 C 577 55, 588 61, 597 71" aria-label="Hanging lamp: switch light and dark mode">
           <svg viewBox="0 0 100 210" aria-hidden="true">
             <defs>
               <linearGradient id="lamp-beam" x1="0" y1="0" x2="0" y2="1">
@@ -280,7 +280,7 @@
           <span class="rim"></span>
         </div>
         <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
-        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the steel plant." data-label="Suit me up!" data-label-plant="Back to my desk">
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the steel plant." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
           <span class="me" aria-hidden="true">
             <span class="outfit outfit-casual is-on">
               <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
@@ -299,33 +299,36 @@
 
       <!-- ===== office mode: the clickable things in the desk picture (img/me-desk.webp) =====
            Shapes are in the picture's own pixels (1518 x 1036). data-href opens a page,
-           data-scroll jumps down this page, data-pop opens a pop-up. -->
+           data-scroll jumps down this page, data-pop opens a pop-up.
+           data-note says where the name is written when you hover, so it never covers the picture:
+           "x y w" = middle of the words and how wide they may be, "right" = beside the desk.
+           data-arrow is the arrow from the name to the item. Both use the scene's own 720 x 480 units. -->
       <svg class="desk-hots" viewBox="0 0 1518 1036">
         <!-- the stack of books, as one bundle: straight to the full list of concepts -->
-        <polygon class="hot" tabindex="0" role="link" data-href="concepts.html" data-label="Important concepts" aria-label="Stack of books: important concepts"
+        <polygon class="hot" tabindex="0" role="link" data-href="concepts.html" data-label="Important concepts" data-note="228 20 125" data-arrow="M212 46 C 206 95, 192 140, 163 170" aria-label="Stack of books: important concepts"
                  points="88,353 292,352 302,362 302,394 305,410 305,436 308,448 308,470 314,484 314,510 304,518 100,522 60,510 58,480 72,470 70,445 80,438 75,404 92,400 86,370"/>
         <!-- glass flask: straight to the full list of basics -->
-        <rect class="hot" tabindex="0" role="link" data-href="basics.html" data-label="Basics" aria-label="Glass flask: basics of physics and chemistry"
+        <rect class="hot" tabindex="0" role="link" data-href="basics.html" data-label="Basics" data-note="200 100 90" data-arrow="M200 115 C 206 132, 200 152, 193 174" aria-label="Glass flask: basics of physics and chemistry"
               x="328" y="382" width="106" height="144" rx="18"/>
         <!-- notebook: the manuscript summariser -->
-        <polygon class="hot" tabindex="0" role="link" data-href="manuscript.html" data-label="Summarise manuscript" aria-label="Notebook: summarise manuscript"
+        <polygon class="hot" tabindex="0" role="link" data-href="manuscript.html" data-label="Summarise manuscript" data-note="223 20 135" data-arrow="M225 46 C 214 90, 206 150, 212 195 S 228 228, 243 235" aria-label="Notebook: summarise manuscript"
                  points="508,492 600,476 724,506 720,534 612,546 504,520"/>
-        <!-- laptop: YouTube -->
-        <polygon class="hot" tabindex="0" role="button" data-pop="youtube" data-label="My YouTube channel" aria-label="Laptop: my YouTube channel"
+        <!-- laptop: straight to YouTube -->
+        <polygon class="hot" tabindex="0" role="link" data-href="https://www.youtube.com/@m4metallurgy" data-label="My YouTube channel" data-note="485 56 220" data-arrow="M480 71 C 492 92, 494 116, 485 139" aria-label="Laptop: my YouTube channel (opens in a new tab)"
                  points="722,480 868,474 922,305 1144,305 1112,515 920,522 725,500"/>
         <!-- metal cube and iron ore: into the plant -->
-        <rect class="hot" tabindex="0" role="button" data-pop="plant" data-label="Ore to steel: into the plant!" aria-label="Iron ore and a steel cube: go into the plant"
+        <rect class="hot" tabindex="0" role="button" data-pop="plant" data-label="Ore to steel: into the plant!" data-note="478 50 160" data-arrow="M541 76 C 558 104, 558 160, 543 201" aria-label="Iron ore and a steel cube: go into the plant"
               x="1098" y="442" width="210" height="92" rx="12"/>
         <!-- software box and CD: the software page (the small icons above them are just part of the picture) -->
-        <rect class="hot" tabindex="0" role="link" data-href="software.html" data-label="Softwares" aria-label="Software box and CD: softwares"
+        <rect class="hot" tabindex="0" role="link" data-href="software.html" data-label="Softwares" data-note="right" aria-label="Software box and CD: softwares"
               x="1068" y="650" width="162" height="92" rx="10"/>
-        <!-- camera: Instagram -->
-        <rect class="hot" tabindex="0" role="button" data-pop="instagram" data-label="My Instagram" aria-label="Camera: my Instagram"
+        <!-- camera: straight to Instagram. Change the address here if your handle is different. -->
+        <rect class="hot" tabindex="0" role="link" data-href="https://www.instagram.com/m4metallurgy/" data-label="My Instagram" data-note="right" aria-label="Camera: my Instagram (opens in a new tab)"
               x="1236" y="650" width="100" height="84" rx="12"/>
-        <rect class="hot" tabindex="0" role="button" data-pop="world" data-label="World metal making figures" aria-label="Globe: world metal making figures"
+        <rect class="hot" tabindex="0" role="button" data-pop="world" data-label="World metal making figures" data-note="right" aria-label="Globe: world metal making figures"
               x="1336" y="578" width="112" height="158" rx="16"/>
         <!-- newspaper: news -->
-        <rect class="hot" tabindex="0" role="button" data-pop="news" data-label="Daily news" aria-label="Newspaper: daily news"
+        <rect class="hot" tabindex="0" role="button" data-pop="news" data-label="Daily news" data-note="right" aria-label="Newspaper: daily news"
               x="1056" y="760" width="222" height="144" rx="10"/>
       </svg>
 
@@ -363,6 +366,7 @@
       </svg>
 
       <!-- hand-written hover label (gkoberger style) and the pop-up card -->
+      <svg class="note-arrow" viewBox="0 0 720 480" aria-hidden="true"><path class="na-line"/><path class="na-head"/></svg>
       <div class="hover-label" aria-hidden="true">
         <span class="hl-text"></span>
         <svg class="hl-arrow" viewBox="0 0 40 44"><path d="M8 4 C 22 10, 28 22, 21 38"/><path d="M13 31 L21 39 L29 31"/></svg>
@@ -503,8 +507,7 @@
     </section>
 
     <!-- ============ PROJECTS / TIMELINE ============
-         To add a project: copy one <article class="card"> block and change the text.
-         Remove class "placeholder" once a card has real content. -->
+         To add a project: copy one <article class="card"> block and change the text. -->
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 id="work-title" class="section-title">Stuff I'm working on</h2>
       <div class="timeline">
@@ -518,27 +521,18 @@
           </div>
         </article>
 
-        <article class="card placeholder">
-          <div class="card-art art-steel" aria-hidden="true"><span>🔬</span></div>
-          <div class="card-body">
-            <h3>Your next project</h3>
-            <p>Replace this card with a casting study, a lab report, a failure analysis or a tool you built.</p>
-          </div>
-        </article>
-
-        <article class="card placeholder">
-          <div class="card-art art-copper" aria-hidden="true"><span>⚙️</span></div>
+        <article class="card">
+          <div class="card-art art-steel" aria-hidden="true"><span>💧</span></div>
           <div class="card-body">
             <h3>Something I'm learning</h3>
-            <p>Heat treatment? Microstructures? Write a line about what you're digging into right now.</p>
-          </div>
-        </article>
-
-        <article class="card placeholder">
-          <div class="card-art art-gold" aria-hidden="true"><span>🏆</span></div>
-          <div class="card-body">
-            <h3>A win worth remembering</h3>
-            <p>A course, a certificate, a part that finally passed inspection. Put it here.</p>
+            <p>How dimensionless numbers let a small water model stand in for an industrial caster. When the right number is the same in both, the flow in the model behaves like the flow in the real machine.</p>
+            <ul class="card-nums">
+              <li><b>Froude</b><i>Fr = v² / gL</i><span>inertia against gravity: waves and the steel surface</span></li>
+              <li><b>Reynolds</b><i>Re = ρvL / μ</i><span>inertia against viscosity: how turbulent the flow is</span></li>
+              <li><b>Weber</b><i>We = ρv²L / σ</i><span>inertia against surface tension: bubbles and slag droplets</span></li>
+            </ul>
+            <p class="card-key">v speed, L size, g gravity, ρ density, μ viscosity, σ surface tension</p>
+            <p>The catch: a scaled-down water model can't match Froude and Reynolds at the same time. So you choose the one that matters most for your question, or build the model full size.</p>
           </div>
         </article>
       </div>
@@ -570,10 +564,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path class="pill-play" d="M10 9 L10 15 L15.5 12 Z"/></svg>
         YouTube: m4metallurgy
       </a>
-      <a class="pill" href="https://github.com/m4metallurgy-glitch" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        m4metallurgy-glitch
-      </a>
     </section>
   </main>
 
@@ -597,20 +587,6 @@
   </ul>
 
   <!-- ============ POP-UP TEXTS (edit freely) ============ -->
-  <template id="pop-youtube">
-    <h3>📺 My YouTube channel</h3>
-    <p>Metallurgy explained with everyday analogies: steelmaking, continuous casting, heat treatment, recycling and more.</p>
-    <a class="pop-btn" href="https://www.youtube.com/@m4metallurgy" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
-  </template>
-
-
-  <!-- the camera on the shelf. Change the address below if your Instagram handle is different. -->
-  <template id="pop-instagram">
-    <h3>📷 My Instagram</h3>
-    <p>Pictures and short clips from the world of metals.</p>
-    <a class="pop-btn" href="https://www.instagram.com/m4metallurgy/" target="_blank" rel="noopener noreferrer">Open Instagram ↗</a>
-  </template>
-
   <template id="pop-news" data-wide>
     <h3>📰 Daily news</h3>
     <ul class="pop-list">
@@ -806,7 +782,7 @@
 
   <script src="world-map.js?v=20261215b"></script>
   <script src="world.js?v=20261224"></script>
-  <script src="script.js?v=20261215b"></script>
+  <script src="script.js?v=20261224b"></script>
   <script src="plant3d-loader.js?v=20261215b"></script>
 </body>
 </html>
