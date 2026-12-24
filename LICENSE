@@ -1,0 +1,14 @@
+Copyright (c) 2026 m4metallurgy. All rights reserved.
+
+This website is public so that people can read and use it online. It is not
+open source. Without written permission from m4metallurgy you may not copy,
+republish, change, sell or redistribute its texts, pictures, cartoons, 3D
+plant, diagrams, page design or code, in whole or in part. Linking to the
+website and short quotations that name m4metallurgy as the source are welcome.
+
+Not covered by this notice, because they belong to others and keep their own
+terms:
+- the libraries in vendor/ (three.js: MIT, pdf.js: Apache License 2.0,
+  meSpeak: GNU GPL v3)
+- the country outlines in world-map.js (Natural Earth, public domain)
+- data, figures and quotations credited to other sources on the pages
