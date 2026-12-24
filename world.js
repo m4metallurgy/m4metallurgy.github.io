@@ -395,13 +395,24 @@
       history.replaceState(null, '', S.country ? '#world/profile/' + encodeURIComponent(S.country) : '#world/' + S.metal + '/' + S.view);
     } catch (e) { /* some browsers refuse this on file:// pages; links still work */ }
   }
+  // The address bar can hold anything (a stranger can send a prepared link), so only a country
+  // that is in the lists or on the map is accepted; everything else is ignored.
+  function knownCountry(text) {
+    var name;
+    try { name = decodeURIComponent(text); } catch (e) { return null; }
+    var M = window.WORLD_MAP;
+    if (M && Object.prototype.hasOwnProperty.call(M.paths, name)) return name;
+    return Object.keys(D).some(function (k) { return VIEWS.some(function (v) { return D[k][v].groups.some(function (g) {
+      return g.geo && g.rows.some(function (r) { return !isRest(r[0]) && base(r[0]) === name; });
+    }); }); }) ? name : null;
+  }
   function fromHash() {
     var p = location.hash.split('/');
     if (p[0] !== '#world') return false;
-    if (p[1] === 'profile' && p[2]) S.country = decodeURIComponent(p[2]);
+    if (p[1] === 'profile' && p[2]) S.country = knownCountry(p[2]);
     else {
       S.country = null;
-      if (D[p[1]]) S.metal = p[1];
+      if (Object.prototype.hasOwnProperty.call(D, p[1])) S.metal = p[1];
       if (VIEWS.indexOf(p[2]) >= 0) S.view = p[2];
     }
     return true;
