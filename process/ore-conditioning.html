@@ -11,7 +11,8 @@
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=20261224c">
   <link rel="stylesheet" href="../concept.css?v=20261224c">
-  <link rel="stylesheet" href="process.css?v=20261224c">
+  <link rel="stylesheet" href="process.css?v=20261225c">
+  <link rel="stylesheet" href="deep.css?v=20261225c">
   <script src="../theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -71,6 +72,40 @@
 <li><b>How a magnet catches weakly magnetic hematite</b>Hematite is barely magnetic, so a strong field alone is not enough. Fine steel wires or rods in the separator bend the field and create steep field gradients right at their surface; these gradients pull the particles in<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>.</li>
 </ul>
 </section>
+<section class="cx-card pr-deeper" id="deeper" aria-labelledby="h-deeper">
+<h2 id="h-deeper"><span class="pr-emo" aria-hidden="true">🔬</span>Go deeper</h2>
+<p class="pr-closer-note">The research behind this step in more detail, with numbers, formulas and small calculations. Click a line to open it.</p>
+<details class="pr-dive"><summary><b>Why grinding costs so much energy</b><span>Bond's law, and a small calculation</span></summary><div class="pr-dive-in">
+<p>Most ores have to be ground until each grain is either iron oxide or waste rock. That takes electricity: comminution (crushing and grinding) can use up to half of the energy of a whole mine site<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>. The finer you grind, the faster the bill grows. The engineer Fred Bond put this into a rule that is still used to size mills:</p>
+<p class="pr-eqn">W = 10 · Wᵢ · (1/√P − 1/√F)<small>W: energy in kWh per tonne. Wᵢ: work index, a measured property of the ore in kWh/t. F and P: the sieve sizes, in µm, that 80% of the feed and of the product pass.</small></p>
+<p class="dp-calc"><b>Try it.</b> Take a work index of 12 kWh/t, a round number for the example. Grinding from 2 mm (2000 µm) to 100 µm takes 10 × 12 × (0.1 − 0.0224) = 9.3 kWh/t. Going on to 40 µm takes 10 × 12 × (0.158 − 0.0224) = 16.3 kWh/t. The last step, from 100 to 40 µm, costs three quarters as much as everything before it.</p>
+<p>Bond based his rule on a small laboratory ball mill. A thesis that measured the energy again with a digital meter found about 91 joules per turn of the mill, very close to the 93 joules Bond had given in 1949<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Squeezing instead of tumbling</b><span>how high pressure grinding rolls save power</span></summary><div class="pr-dive-in">
+<p>In a ball mill most of the energy ends up as heat and noise, because the balls often hit each other instead of the ore. High pressure grinding rolls (HPGR) work differently. Two heavy rolls press a bed of ore between them, and the grains crush each other.</p>
+<ul><li>Installations and pilot tests from 2020 to 2026 show 30 to 40% less energy in the first grinding steps of hard rock<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>.</li><li>Seen for the whole mining industry, circuits with such rolls could save up to 34.5 million tonnes of CO₂ a year, 43.5% of what the usual mill circuits cause<sup class="pr-cite">[<a href="#s-8">8</a>]</sup>.</li><li>The rolls also leave fine cracks in the grains, and the next mill has less to do. In one iron ore test, one minute in a ball mill brought rolled ore down to 0.76 mm (80% passing), but normally crushed ore only to 1.27 mm<sup class="pr-cite">[<a href="#s-9">9</a>]</sup>.</li></ul>
+<figure class="dp-fig"><p class="dp-h">Grain size after 60 seconds in the same ball mill</p><svg class="dp-chart" viewBox="0 0 480 80" role="img" aria-label="Grain size after 60 seconds in the same ball mill. Pressed in rolls 0.76; Normal crusher 1.267"><line class="dp-axis" x1="164" x2="164" y1="6" y2="74"/><g><title>Pressed in rolls: 0.76 mm</title><text class="dp-lab" x="156" y="27.0" text-anchor="end">Pressed in rolls</text><path class="dp-b dp-s1" d="M164 11.0h138.8a4.0 4.0 0 0 1 4.0 4.0v15.0a4.0 4.0 0 0 1 -4.0 4.0h-138.8z"/><text class="dp-val" x="313.8" y="27.0">0.76 mm</text></g><g><title>Normal crusher: 1.27 mm</title><text class="dp-lab" x="156" y="61.0" text-anchor="end">Normal crusher</text><path class="dp-b dp-s1" d="M164 45.0h234.0a4.0 4.0 0 0 1 4.0 4.0v15.0a4.0 4.0 0 0 1 -4.0 4.0h-234.0z"/><text class="dp-val" x="409.0" y="61.0">1.27 mm</text></g></svg><figcaption>80% passing size in mm. Both samples started at about 3.3 mm<sup class="pr-cite">[<a href="#s-9">9</a>]</sup>.</figcaption></figure>
+</div></details>
+<details class="pr-dive"><summary><b>Magnets and roasting</b><span>how weakly magnetic ore can be turned into strongly magnetic ore</span></summary><div class="pr-dive-in">
+<p>Magnetite (Fe₃O₄) sticks to a magnet, so it is easy to separate from quartz once it is ground. Hematite (Fe₂O₃) hardly reacts to a magnet. One way out is to roast it gently with a little coal, just enough to turn hematite into magnetite:</p>
+<p class="pr-eqn">3Fe₂O₃ + CO → 2Fe₃O₄ + CO₂</p>
+<p>A test with poor hematite fines (53.2% iron, 10.7% silica, 4.5% alumina) worked best at 800 °C for 45 minutes with 4.4% coal. After magnetic separation the concentrate had 65.25% iron, and about 72% of all the iron was recovered<sup class="pr-cite">[<a href="#s-10">10</a>]</sup>.</p>
+<p>Very fine magnetite has the opposite problem: the grains are magnetic but too light to be pulled out of the water. Adding starch makes them clump into flocs. In one study this raised the iron content of the concentrate by 1.3 points to 62.8%, and the recovery by 5 points to 79.1%<sup class="pr-cite">[<a href="#s-11">11</a>]</sup>.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Floating the sand away</b><span>reverse flotation, where the waste rises and the ore stays down</span></summary><div class="pr-dive-in">
+<p>In reverse flotation the quartz floats and the iron oxide sinks. A soap-like molecule, an amine, sticks to the quartz and makes it water-repellent. Air bubbles then carry the quartz up into a froth that is skimmed off. Starch is often added to cover the iron oxide and keep it down.</p>
+<ul><li>In tests with grains finer than 20 µm, two biodegradable ether amines floated 96 to 98% of the quartz and hardly touched the magnetite<sup class="pr-cite">[<a href="#s-12">12</a>]</sup>.</li><li>With an amide-amine, concentrates with more than 65% iron and less than 5% silica were reached at pH 8 even without starch<sup class="pr-cite">[<a href="#s-13">13</a>]</sup>.</li><li>Replacing more than a tenth of the expensive amine by a simple frother improved both the iron content and the recovery in another study<sup class="pr-cite">[<a href="#s-14">14</a>]</sup>.</li></ul>
+<p>Flotation runs fast at first and then slows down, like many first-order processes:</p>
+<p class="pr-eqn">R(t) = R<sub>max</sub> · (1 − e<sup>−k·t</sup>)<small>R: share of the quartz floated after the time t. k: rate constant. For the two amines above, k was 0.63 to 0.67 per minute<sup class="pr-cite">[<a href="#s-12">12</a>]</sup>.</small></p>
+<p class="dp-calc"><b>Try it.</b> With k = 0.65 per minute, half of the quartz has floated after ln 2 / 0.65 = 1.1 minutes, and 95% after about 4.6 minutes.</p>
+</div></details>
+<details class="pr-dive"><summary><b>What happens to the waste</b><span>tailings: the part of the mountain that is not iron</span></summary><div class="pr-dive-in">
+<p>Every tonne of concentrate leaves wet, fine waste behind, called tailings. They are usually pumped behind a dam. How much there is follows from a simple balance of the iron:</p>
+<p class="pr-eqn">tonnes of ore per tonne of concentrate = (c − t) / (f − t)<small>f, c, t: iron content of the feed ore, the concentrate and the tailings</small></p>
+<p class="dp-calc"><b>Try it.</b> Ore with 35% iron, concentrate with 66%, tailings with 12% (round numbers for the example): (66 − 12) / (35 − 12) = 2.35 tonnes of ore per tonne of concentrate. So 1.35 tonnes of tailings are left for every tonne sold.</p>
+<p>Researchers look for ways to use them. A review of 74 studies found iron ore tailings in bricks, blocks, ceramics and plastics, from less than 10% of the mix up to full replacement of the sand. The results vary a lot: ceramic products took up between 0.4 and 49% water, depending on the recipe<sup class="pr-cite">[<a href="#s-15">15</a>]</sup>.</p>
+</div></details>
+</section>
 <section class="cx-card" aria-labelledby="h-why">
 <h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
 <p>Everything that isn't iron has to be melted and carried away as slag later, and melting it costs coke or electricity. High alumina makes the slag thick and sticky and needs more coke<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>. Uniform size keeps gaps open between the pieces, so gas can flow evenly through the furnace.</p>
@@ -90,13 +125,23 @@
 </section>
 <section class="cx-card pr-sources" aria-labelledby="h-src">
 <h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
-<p class="cx-small">First checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. The papers behind "Look closer" were added on 24 December 2026; those with a DOI were also looked up in OpenAlex, and none is marked as retracted. Links open outside this computer, in your browser.</p>
+<p class="cx-small">First checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. The papers behind "Look closer" were added on 24 December 2026 and those behind "Go deeper" on 25 December 2026; the papers with a DOI were also looked up in Crossref and OpenAlex, and none is marked as retracted. Links open outside this computer, in your browser.</p>
 <ol class="pr-src">
-<li id="s-1">Sarma et al. (2022). Beneficiation of iron ores for blast furnace feed. Journal of Chemistry. <a href="https://doi.org/10.1155/2022/6451187" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
-<li id="s-2">Rezvanipour et al. (2018). Froth flotation and magnetic separation of iron ore. steel research international 89(7). <a href="https://doi.org/10.1002/srin.201700568" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
-<li id="s-3">Jiang et al. (2013). Mass and energy balance of a blast furnace. International Journal of Energy Research 37(15). <a href="https://doi.org/10.1002/er.3103" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-1">Sarma et al. (2022). Upgradation of Iron Ore Fines and Slime by Selective Flocculation Using Surface-Active Agents, Settling Study, and Characterization of the Beneficiation Waste for Value Addition. Journal of Chemistry, 2022, 1. <a href="https://doi.org/10.1155/2022/6451187" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Rezvanipour et al. (2018). Desulfurization of Iron Ores: Processes and Challenges. steel research international, 89, 1700568. <a href="https://doi.org/10.1002/srin.201700568" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-3">Jiang et al. (2013). Energy-saving potential and process optimization of iron and steel manufacturing system. International Journal of Energy Research. <a href="https://doi.org/10.1002/er.3103" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 <li id="s-4">Nghipulile et al. (2023). The Effect of HPGR and Conventional Crushing on the Extent of Micro-Cracks, Milling Energy Requirements and the Degree of Liberation: A Case Study of UG2 Platinum Ore. Minerals, 13, 1309. <a href="https://doi.org/10.3390/min13101309" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 <li id="s-5">Ge et al. (2017). Magnetic matrices used in high gradient magnetic separation (HGMS): A review. Results in Physics, 7, 4278. <a href="https://doi.org/10.1016/j.rinp.2017.10.055" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-6">Todorović et al. (2026). High - pressure grinding Rolls (HPGR) and Vertical Roller Mills (VRM) in contemporary mineral processing: A comparative review of characteristics and performance. Rudarstvo 2026 - zbornik radova, 89. <a href="https://doi.org/10.5937/rudarstvo26058t" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-7">Daniel (2007). Energy efficient mineral liberation using HPGR technology. The University of Queensland. <a href="https://doi.org/10.14264/158693" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-8">Morrell (2022). Helping to reduce mining industry carbon emissions: A step-by-step guide to sizing and selection of energy efficient high pressure grinding rolls circuits. Minerals Engineering, 179, 107431. <a href="https://doi.org/10.1016/j.mineng.2022.107431" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-9">Barani &amp; Balochi (2016). A comparative study on the effect of using conventional and high pressure grinding rolls crushing on the ball mill grinding kinetics of an iron ore. Physicochemical Problems of Mineral Processing, 52, 920. <a href="https://doi.org/10.5277/ppmp160231" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-10">Kukkala et al. (2024). Beneficiation of Low-Grade Hematite Iron Ore Fines by Magnetizing Roasting and Magnetic Separation. ACS Omega, 9, acsomega.3c06802. <a href="https://doi.org/10.1021/acsomega.3c06802" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-11">Su et al. (2016). Selective Flocculation Enhanced Magnetic Separation of Ultrafine Disseminated Magnetite Ores. Minerals, 6, 86. <a href="https://doi.org/10.3390/min6030086" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-12">Gouvêa Junior et al. (2023). Biodegradable ether amines for reverse cationic flotation separation of ultrafine quartz from magnetite. Scientific Reports, 13, 20550. <a href="https://doi.org/10.1038/s41598-023-47807-0" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-13">Rocha et al. (2022). Reverse cationic flotation of iron ore by amide-amine: bench studies. Journal of Materials Research and Technology, 18, 223. <a href="https://doi.org/10.1016/j.jmrt.2022.02.039" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-14">Kapiamba &amp; Kimpiab (2021). The effects of partially replacing amine collectors by a commercial frother in a reverse cationic hematite flotation. Heliyon, 7, e06559. <a href="https://doi.org/10.1016/j.heliyon.2021.e06559" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-15">Silva et al. (2026). Iron Ore Tailings in Construction Materials: A Systematic Review of Composition and Water Absorption Performance. Materials, 19, 4385. <a href="https://doi.org/10.3390/ma19204385" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 </ol>
 </section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="raw-materials.html">← Raw materials</a><a href="sintering.html">Sintering →</a></nav>
   </main>

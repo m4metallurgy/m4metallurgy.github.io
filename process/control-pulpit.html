@@ -11,7 +11,8 @@
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=20261224c">
   <link rel="stylesheet" href="../concept.css?v=20261224c">
-  <link rel="stylesheet" href="process.css?v=20261224c">
+  <link rel="stylesheet" href="process.css?v=20261225c">
+  <link rel="stylesheet" href="deep.css?v=20261225c">
   <script src="../theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -70,6 +71,35 @@
 <li><b>A level that swings</b>If the mould level swings at a steady beat that matches the roll spacing, the strand is bulging between the rolls<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>. New mathematical models aim to help the level control suppress this swing<sup class="pr-cite">[<a href="#s-8">8</a>]</sup>.</li>
 </ul>
 </section>
+<section class="cx-card pr-deeper" id="deeper" aria-labelledby="h-deeper">
+<h2 id="h-deeper"><span class="pr-emo" aria-hidden="true">🔬</span>Go deeper</h2>
+<p class="pr-closer-note">The research behind this step in more detail, with numbers, formulas and small calculations. Click a line to open it.</p>
+<details class="pr-dive"><summary><b>Teaching a computer to see a breakout</b><span>rules and neural networks</span></summary><div class="pr-dive-in">
+<p>Older alarms use fixed rules, such as “this thermocouple rose, then the one below it”. Newer ones learn from thousands of recorded curves.</p>
+<ul><li>A neural network for a slab caster in India looked at casting speed, mould level and temperatures together. It caught all breakouts in the test, with 0.113% false alarms<sup class="pr-cite">[<a href="#s-9">9</a>]</sup>.</li><li>A deep-learning system reached an accuracy of 99.5% and missed no breakout<sup class="pr-cite">[<a href="#s-10">10</a>]</sup>.</li><li>An alarm needs time to be useful. At a round caster the system had already warned 280 seconds before the breakout in one case<sup class="pr-cite">[<a href="#s-11">11</a>]</sup>, and the shell still broke.</li></ul>
+<p class="dp-calc"><b>How much time does slowing down give?</b> The torn spot moves down with the strand. At 1.2 m/min it needs 0.6 / 1.2 = 30 seconds for the last 60 cm of the mould. At 0.3 m/min it needs 2 minutes. In four times the time the new skin grows about twice as thick (square root of time). This is why the first answer to an alarm is always to slow down.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Holding the level to a few millimetres</b><span>stopper rod and feedback</span></summary><div class="pr-dive-in">
+<p>A sensor measures the steel level in the mould many times a second, and a stopper rod or slide gate corrects the flow. Three things make this hard:</p>
+<ul><li><b>The valve changes.</b> Alumina grows on it or steel wears it away, so the same movement gives another flow. Self-learning control can correct for that<sup class="pr-cite">[<a href="#s-12">12</a>]</sup>.</li><li><b>The strand pumps.</b> Bulging between the rolls pushes steel up and down. A study of the whole loop showed that the controller itself can become unstable at just this beat<sup class="pr-cite">[<a href="#s-8">8</a>]</sup>. A new controller built on this idea is now in permanent use at industrial casters and has made the level clearly calmer<sup class="pr-cite">[<a href="#s-13">13</a>]</sup>.</li><li><b>The flow is hidden.</b> In laboratories the flow in a small model caster is made visible with magnetic fields twice a second, and the magnetic brake reacts to it<sup class="pr-cite">[<a href="#s-14">14</a>]</sup>. A similar set-up steers the brake and the stopper rod together<sup class="pr-cite">[<a href="#s-15">15</a>]</sup>.</li></ul>
+</div></details>
+<details class="pr-dive"><summary><b>A twin in the computer</b><span>seeing inside the strand</span></summary><div class="pr-dive-in">
+<p>No one can measure the inside of a strand. Instead a computer copy, a digital twin, runs beside the real caster and works out the temperature of each slice.</p>
+<ul><li>A normal model is too slow for live use. A trained network gives the whole 3D temperature field within milliseconds, with an average error of 4 °C against the slow model<sup class="pr-cite">[<a href="#s-16">16</a>]</sup>.</li><li>At one bloom caster a digital twin steers cooling and stirring together. It keeps the surface within 4 °C of the target. Blooms with strong segregation fell from 11 to 3.3%<sup class="pr-cite">[<a href="#s-17">17</a>]</sup>.</li><li>Another project warns when the steel surface in the mould is about to freeze<sup class="pr-cite">[<a href="#s-18">18</a>]</sup>.</li></ul>
+</div></details>
+<details class="pr-dive"><summary><b>Finding bad slabs before they are rolled</b><span>prediction instead of inspection</span></summary><div class="pr-dive-in">
+<div class="pr-tab-wrap"><table class="pr-tab"><caption>What published systems reach</caption><thead><tr><th scope="col">Task</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Inner cracks in slabs, used in a steel mill<sup class="pr-cite">[<a href="#s-19">19</a>]</sup></td><td>87% right</td></tr><tr><td>Inner cracks in high-strength steel<sup class="pr-cite">[<a href="#s-20">20</a>]</sup></td><td>92% right</td></tr><tr><td>Surface faults on camera pictures<sup class="pr-cite">[<a href="#s-21">21</a>]</sup></td><td>90% right</td></tr></tbody></table></div>
+<p>These numbers come from the authors’ own data. One caster, one steel and one camera are not the whole world, so such programs must be trained again at each plant. A review of cameras in steelmaking names the quality of the data and the question “why did it decide so?” as the main open points<sup class="pr-cite">[<a href="#s-22">22</a>]</sup>.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Guiding the furnaces</b><span>the end point and the timetable</span></summary><div class="pr-dive-in">
+<p>The pulpit in our picture watches the caster. But the same ideas run the whole plant:</p>
+<ul><li><b>When to stop blowing.</b> With data from a large converter shop, machine learning hit the target for temperature in 88%, for carbon in 92% and for phosphorus in 89% of the heats<sup class="pr-cite">[<a href="#s-23">23</a>]</sup>. Before, this depended much on the feeling of the operators.</li><li><b>A twin of the converter.</b> One plant reports that wasted material fell from 34 to 7.8%<sup class="pr-cite">[<a href="#s-24">24</a>]</sup>.</li><li><b>The timetable.</b> Ladles, furnaces and casters must fit together. In a simulation a better plan cut the waiting time of the ladles by 45 minutes (weighted)<sup class="pr-cite">[<a href="#s-25">25</a>]</sup>. Less waiting means less heat lost.</li></ul>
+</div></details>
+<details class="pr-dive"><summary><b>The people in front of the screens</b><span>the human side</span></summary><div class="pr-dive-in">
+<p>Automation does not make the job easy. For one study 15 operators of control rooms in three process industries were interviewed. What they spoke about most was workload, then risks to their health and the design of their workplace<sup class="pr-cite">[<a href="#s-26">26</a>]</sup>.</p>
+<p>Too many alarms are part of this. An alarm that is wrong nine times out of ten will be ignored the tenth time. This is why false alarms are counted as carefully as missed breakouts.</p>
+</div></details>
+</section>
 <section class="cx-card" aria-labelledby="h-why">
 <h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
 <p>A breakout, where liquid steel escapes from a torn shell, destroys rolls and stops the caster for many hours, and it is dangerous. Good sensing also keeps quality steady: a stable mould level means fewer surface defects.</p>
@@ -89,16 +119,34 @@
 </section>
 <section class="cx-card pr-sources" aria-labelledby="h-src">
 <h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
-<p class="cx-small">First checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. The papers behind "Look closer" were added on 24 December 2026; those with a DOI were also looked up in OpenAlex, and none is marked as retracted. Links open outside this computer, in your browser.</p>
+<p class="cx-small">First checked on 14 December 2026 against peer-reviewed papers found with Consensus, SciSpace and Wiley Scholar Gateway, and against worldsteel's yearly figures. The papers behind "Look closer" were added on 24 December 2026 and those behind "Go deeper" on 25 December 2026; the papers with a DOI were also looked up in Crossref and OpenAlex, and none is marked as retracted. Links open outside this computer, in your browser.</p>
 <ol class="pr-src">
-<li id="s-1">He et al. (2015). Mould thermocouples detect stickers. Journal of Process Control. <a href="https://consensus.app/papers/details/w:69d47af0-35f6-4101-af9c-8cd467cf9958/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
-<li id="s-2">Ansari et al. (2022). Breakout prediction from casting data. Micromachines. <a href="https://consensus.app/papers/details/w:9a878695-ad83-4d8b-9b3d-22018c412184/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
-<li id="s-3">Wang et al. (2024). The V-shaped sticking region before a breakout. Journal of Iron and Steel Research International. <a href="https://consensus.app/papers/details/w:b13247d0-1f7e-477e-87f0-9b4dfbfb7b92/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
-<li id="s-4">He et al. (2014). Online thermal map of the mould. Ironmaking &amp; Steelmaking. <a href="https://consensus.app/papers/details/w:c0463a80-eeca-47cf-ab96-ed12b84fb857/" target="_blank" rel="noopener noreferrer">consensus.app ↗</a></li>
-<li id="s-5">Roman et al. (2021). Thermal Mapping of Metal Casting Mold Using High-Resolution Distributed Fiber-Optic Sensors. IEEE Transactions on Instrumentation and Measurement, 70. <a href="https://doi.org/10.1109/tim.2021.3121500" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-1">He et al. (2015). Novel mold breakout prediction and control technology in slab continuous casting. Journal of Process Control, 29, 1. <a href="https://doi.org/10.1016/j.jprocont.2015.03.003" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Ansari et al. (2022). An Intelligent Logic-Based Mold Breakout Prediction System Algorithm for the Continuous Casting Process of Steel: A Novel Study. Micromachines, 13, 2148. <a href="https://doi.org/10.3390/mi13122148" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-3">Wang et al. (2024). Mold breakout prediction based on computer vision and machine learning. Journal of Iron and Steel Research International, 31, 1947. <a href="https://doi.org/10.1007/s42243-024-01198-2" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-4">He et al. (2014). Development and application of mould breakout prediction system with online thermal map for steel continuous casting. Ironmaking &amp; Steelmaking, 42, 194. <a href="https://doi.org/10.1179/1743281214y.0000000220" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-5">Roman et al. (2021). Thermal Mapping of Metal Casting Mold Using High-Resolution Distributed Fiber-Optic Sensors. IEEE Transactions on Instrumentation and Measurement, 70, 1. <a href="https://doi.org/10.1109/tim.2021.3121500" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 <li id="s-6">Liu et al. (2020). Influence of processing parameters on slab stickers during continuous casting. High Temperature Materials and Processes, 39, 228. <a href="https://doi.org/10.1515/htmp-2020-0065" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 <li id="s-7">Yoon et al. (2002). Analysis of Mold Level Hunching by Unsteady Bulging during Thin Slab Casting. ISIJ International, 42, 1103. <a href="https://doi.org/10.2355/isijinternational.42.1103" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 <li id="s-8">Landauer et al. (2024). Mathematical modeling and system analysis for preventing unsteady bulging in continuous slab casting machines. Journal of Process Control, 139, 103232. <a href="https://doi.org/10.1016/j.jprocont.2024.103232" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-9">Ansari et al. (2022). Productivity Enhancement by Prediction of Liquid Steel Breakout during Continuous Casting Process in Manufacturing of Steel Slabs in Steel Plant Using Artificial Neural Network with Backpropagation Algorithms. Materials, 15, 670. <a href="https://doi.org/10.3390/ma15020670" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-10">Zhang et al. (2025). Application of deep learning and attention mechanisms in continuous casting breakout prediction. Metallurgical Research &amp; Technology, 122, 307. <a href="https://doi.org/10.1051/metal/2025020" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-11">Velička et al. (2023). Research on Solid Shell Growth during Continuous Steel Casting. Materials, 16, 5302. <a href="https://doi.org/10.3390/ma16155302" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-12">González-Yero et al. (2020). Neuro-Fuzzy System for Compensating Slow Disturbances in Adaptive Mold Level Control. Metals, 11, 56. <a href="https://doi.org/10.3390/met11010056" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-13">Landauer et al. (2026). Robust control design to prevent unsteady bulging in continuous slab casters. Control Engineering Practice, 169, 106768. <a href="https://doi.org/10.1016/j.conengprac.2026.106768" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-14">Glavinić et al. (2022). Laboratory Investigation of Tomography-Controlled Continuous Steel Casting. Sensors, 22, 2195. <a href="https://doi.org/10.3390/s22062195" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-15">Abouelazayem et al. (2020). Flow Control Based on Feature Extraction in Continuous Casting Process. Sensors, 20, 6880. <a href="https://doi.org/10.3390/s20236880" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-16">Lu et al. (2023). Real-time prediction and adaptive adjustment of continuous casting based on deep learning. Communications Engineering, 2, 34. <a href="https://doi.org/10.1038/s44172-023-00084-1" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-17">Yang et al. (2023). Digital-Twin-Based Coordinated Optimal Control for Steel Continuous Casting Process. Metals, 13, 816. <a href="https://doi.org/10.3390/met13040816" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-18">Marx et al. (2025). Embedded real-time analysis of continuous casting for machine-supported quality optimisation. Open Research Europe, 5, 233. <a href="https://doi.org/10.12688/openreseurope.20547.2" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-19">Kong et al. (2019). A Prediction Model for Internal Cracks during Slab Continuous Casting. Metals, 9, 587. <a href="https://doi.org/10.3390/met9050587" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-20">Geng et al. (2025). A Data-Driven Approach for Internal Crack Prediction in Continuous Casting of HSLA Steels Using CTGAN and CatBoost. Materials, 18, 3599. <a href="https://doi.org/10.3390/ma18153599" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-21">Ma et al. (2025). Surface Defect Detection of Continuous Casting Slabs Based on Deep Learning. ISIJ International, 65, 542. <a href="https://doi.org/10.2355/isijinternational.isijint-2024-198" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-22">Wang et al. (2025). Advances in the Application of Machine Vision in Steelmaking Processes. steel research international, 97, 1813. <a href="https://doi.org/10.1002/srin.202500769" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-23">Bae et al. (2020). Using Machine Learning for Robust Target Prediction in a Basic Oxygen Furnace System. Metallurgical and Materials Transactions B, 51, 1632. <a href="https://doi.org/10.1007/s11663-020-01853-5" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-24">Fu et al. (2024). Digital twin-driven smelting process management method for converter steelmaking. Journal of Intelligent Manufacturing, 36, 2749. <a href="https://doi.org/10.1007/s10845-024-02366-7" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-25">Shao et al. (2024). Simulation Model of a Steelmaking–Continuous Casting Process Based on Dynamic-Operation Rules. Materials, 17, 4352. <a href="https://doi.org/10.3390/ma17174352" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-26">Janizadeh et al. (2025). A qualitative study of safety and human factors challenges in process control rooms operators. Scientific Reports, 15, 27363. <a href="https://doi.org/10.1038/s41598-025-08335-1" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
 </ol>
 </section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="torch-cutting.html">← Torch cutting</a><a href="slab-yard.html">Slab yard →</a></nav>
   </main>

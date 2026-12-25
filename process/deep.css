@@ -1,0 +1,27 @@
+/* charts and small extras in the "Go deeper" parts of the steel pages (process.css holds the rest) */
+.dp-fig { margin: 10px 0 14px; padding: 12px 12px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.dp-fig figcaption { margin-top: 6px; font: 13px/1.5 var(--sans); color: var(--muted); }
+.dp-fig figcaption b { color: var(--text); }
+.dp-h { margin: 0 0 6px !important; font: 700 14px/1.4 var(--sans); }
+.dp-chart { display: block; width: 100%; max-width: 560px; height: auto; font-family: var(--sans); }
+.dp-chart text { font-size: 13px; fill: var(--muted); }
+.dp-chart .dp-lab, .dp-chart .dp-val { fill: var(--text); font-weight: 600; }
+.dp-chart .dp-val { font-weight: 700; }
+.dp-chart .dp-grid { stroke: var(--line); stroke-width: 1; }
+.dp-chart .dp-axis { stroke: var(--muted); stroke-width: 1.2; }
+.dp-chart .dp-l { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.dp-chart .dp-m { stroke: var(--card); stroke-width: 2; }
+.dp-chart .dp-hit { fill: transparent; }
+.dp-s1 { --dp: #257de0; } .dp-s2 { --dp: #f47230; } .dp-s3 { --dp: #00b894; }
+[data-theme="dark"] .dp-s1 { --dp: #338ced; } [data-theme="dark"] .dp-s2 { --dp: #e76624; } [data-theme="dark"] .dp-s3 { --dp: #00a888; }
+.dp-chart .dp-l.dp-s1, .dp-chart .dp-l.dp-s2, .dp-chart .dp-l.dp-s3 { stroke: var(--dp); }
+.dp-chart .dp-m, .dp-chart .dp-b { fill: var(--dp); }
+.dp-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px !important; padding: 0 !important; list-style: none; font: 13px/1.5 var(--sans); }
+.dp-legend li { margin: 0; }
+.dp-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--dp); }
+.dp-calc { margin: 10px 0 12px !important; padding: 10px 14px 11px; background: var(--card); border: 1px dashed var(--line); border-radius: 10px; }
+.dp-calc b:first-child { display: block; }
+@media (max-width: 720px) {
+  .dp-chart text { font-size: 17px; }
+  .dp-chart .dp-tick { font-size: 15px; }
+}
