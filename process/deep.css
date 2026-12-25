@@ -25,3 +25,38 @@
   .dp-chart text { font-size: 17px; }
   .dp-chart .dp-tick { font-size: 15px; }
 }
+/* second round, 25 Dec: labels on glowing steel or slag, long route strips */
+.pr-xfig svg text.pr-inhot { fill: #331700; font-weight: 600; font-size: 13px; }
+.pr-route ol { flex-wrap: wrap; }
+.pr-wire { fill: none; stroke: #7a4fb5; stroke-width: 2.5; }
+[data-theme="dark"] .pr-wire { stroke: #c3a6f0; }
+.pr-arm { fill: none; stroke: #67707c; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .pr-arm { stroke: #8b95a2; }
+.pr-st1, .pr-st2, .pr-st3, .pr-st4 { fill: none; stroke-linejoin: round; }
+.pr-st1 { stroke: #c96a3a; stroke-width: 22; } .pr-st2 { stroke: #ffa84a; stroke-width: 9; stroke-linecap: round; }
+.pr-st3 { stroke: #d97a3c; stroke-width: 12; } .pr-st4 { stroke: #e2813d; stroke-width: 4; }
+.pr-inkdot { fill: #7a4fb5; }
+[data-theme="dark"] .pr-inkdot { fill: #7a4fb5; }
+/* where the by-products go */
+.bp-slag, .bp-gas, .bp-dust, .bp-zinc { fill: none; }
+.bp-slag { stroke: #f47230; } .bp-gas { stroke: #257de0; } .bp-dust { stroke: #00a37f; } .bp-zinc { stroke: #8a5cd0; }
+.bp-kslag { fill: #f47230; } .bp-kgas { fill: #257de0; } .bp-kdust { fill: #00a37f; } .bp-kzinc { fill: #8a5cd0; }
+.pr-xfig svg text.pr-inlight { fill: #fff; font-weight: 600; }
+/* the overview page: route map, wide chart */
+.ov-map svg { min-width: 760px; }
+.ov-line { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ov-line.ov-feed { stroke: var(--muted); stroke-width: 2.4; stroke-dasharray: 6 5; opacity: .75; }
+.ov-line.ov-bf { stroke: #f47230; } .ov-line.ov-eaf { stroke: #257de0; } .ov-line.ov-cc { stroke: #00a37f; } .ov-line.ov-in { stroke: #8a5cd0; }
+.ov-tip.ov-bf { fill: #f47230; } .ov-tip.ov-eaf { fill: #257de0; } .ov-tip.ov-cc { fill: #00a37f; } .ov-tip.ov-in { fill: #8a5cd0; }
+.ov-st { cursor: pointer; }
+.ov-st circle { fill: var(--card); stroke: var(--text); stroke-width: 3; }
+.ov-st .ov-hit { fill: transparent; }
+.pr-xfig .ov-st text { font-size: 15px; font-weight: 600; }
+.pr-xfig .ov-lb { font-size: 14px; font-weight: 700; fill: var(--muted); }
+.ov-st:hover circle, .ov-st:focus-visible circle { fill: #ffd43b; }
+.ov-st:hover text, .ov-st:focus-visible text { text-decoration: underline; }
+.ov-st:focus-visible { outline: none; } .ov-st:focus-visible .ov-hit { stroke: var(--text); stroke-width: 2; }
+.ov-by circle { stroke-dasharray: 5 4; }
+.dp-chart.ov-wide { max-width: none; }
+@media (max-width: 720px) { .dp-chart.ov-wide { min-width: 760px; } .dp-chart.ov-wide text, .dp-chart.ov-wide .dp-tick { font-size: 13px; } }
+.dp-chart .ov-in-b { fill: #10131a; font-weight: 700; }

@@ -40,10 +40,16 @@
         <div class="p3-tags">
           <button type="button" class="hot p3-tag" data-p3="yard" data-pop="" data-label=""><span class="p3-name">Raw materials</span></button>
           <button type="button" class="hot p3-tag" data-p3="crush" data-pop="" data-label=""><span class="p3-name">Ore conditioning</span></button>
+          <button type="button" class="hot p3-tag" data-p3="coke" data-pop="" data-label=""><span class="p3-name">Coke ovens</span></button>
+          <button type="button" class="hot p3-tag" data-p3="lime" data-pop="" data-label=""><span class="p3-name">Lime kiln</span></button>
+          <button type="button" class="hot p3-tag" data-p3="gasred" data-pop="" data-label=""><span class="p3-name">Reducing gas</span></button>
           <button type="button" class="hot p3-tag" data-p3="agglo" data-pop="" data-label=""><span class="p3-name">Agglomeration</span></button>
           <button type="button" class="hot p3-tag" data-p3="furnace" data-pop="" data-label=""><span class="p3-name">Blast furnace</span></button>
           <button type="button" class="hot p3-tag" data-p3="stoves" data-pop="" data-label=""><span class="p3-name">Hot blast stoves</span></button>
           <button type="button" class="hot p3-tag" data-p3="torpedo" data-pop="" data-label=""><span class="p3-name">Torpedo car</span></button>
+          <button type="button" class="hot p3-tag" data-p3="desulph" data-pop="" data-label=""><span class="p3-name">Desulphurisation</span></button>
+          <button type="button" class="hot p3-tag" data-p3="scrap" data-pop="" data-label=""><span class="p3-name">Scrap yard</span></button>
+          <button type="button" class="hot p3-tag" data-p3="oxygen" data-pop="" data-label=""><span class="p3-name">Oxygen plant</span></button>
           <button type="button" class="hot p3-tag" data-p3="conv" data-pop="" data-label=""><span class="p3-name">Oxygen converter (BOF)</span></button>
           <button type="button" class="hot p3-tag" data-p3="lf" data-pop="" data-label=""><span class="p3-name">Ladle furnace</span></button>
           <button type="button" class="hot p3-tag" data-p3="rh" data-pop="" data-label=""><span class="p3-name">Vacuum degasser</span></button>
@@ -55,6 +61,9 @@
           <button type="button" class="hot p3-tag" data-p3="pulpit" data-pop="" data-label=""><span class="p3-name">Control pulpit</span></button>
           <button type="button" class="hot p3-tag" data-p3="slabyard" data-pop="" data-label=""><span class="p3-name">Slab yard</span></button>
           <button type="button" class="hot p3-tag" data-p3="ingot" data-pop="" data-label=""><span class="p3-name">Ingot casting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="forge" data-pop="" data-label=""><span class="p3-name">Forging press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="reheat" data-pop="" data-label=""><span class="p3-name">Reheating furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="mill" data-pop="" data-label=""><span class="p3-name">Hot rolling mill</span></button>
           <button type="button" class="hot p3-tag" data-p3="soak" data-pop="" data-label=""><span class="p3-name">Soaking pits</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="slagbf" data-pop="" data-label=""><span class="p3-name">BF slag</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="gasbf" data-pop="" data-label=""><span class="p3-name">BF gas cleaning</span></button>
@@ -697,6 +706,36 @@
     <p>Steel scrap is the main feed. Pellets from high-grade ore are turned into direct reduced iron (DRI), which dilutes the impurities that come with scrap or replaces scrap altogether. Lime builds the slag.</p>
     <a class="pop-btn" href="process/raw-materials.html#eaf">Full explanation →</a>
   </template>
+  <template id="pop-p3-coke">
+    <h3>⬛ Coke ovens</h3>
+    <p>Coal is shut into narrow brick ovens without air and heated from the sides to about 1000 to 1100 °C, for about 18 hours in one plant. The gas and tar leave, and strong, porous coke stays behind: the only solid that still holds the blast furnace open when everything else softens and melts. A ram pushes the glowing coke into a car, and water or nitrogen cools it. The gas is cleaned and burned all over the steelworks.</p>
+    <a class="pop-btn" href="process/coke-ovens.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-lime">
+    <h3>⚪ Lime kiln</h3>
+    <p>Every slag needs lime, and nature only offers limestone. Above about 900 °C it splits into lime and CO₂. This kiln has two shafts that swap jobs: one burns while the other uses its waste heat to warm the next stone. Most of the CO₂ comes out of the stone itself, so it stays even with a clean fuel.</p>
+    <a class="pop-btn" href="process/lime-kiln.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-gasred">
+    <h3>💧 Reducing gas</h3>
+    <p>The shaft furnace needs hot gas that takes oxygen out of the ore. In the box on the left, natural gas reacts with CO₂ and steam in tubes full of nickel catalyst and becomes hydrogen and carbon monoxide. In the hall beside it, electrolysers split water into hydrogen and oxygen. How clean that hydrogen is depends on the power that made it.</p>
+    <a class="pop-btn" href="process/reducing-gas.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-desulph">
+    <h3>🌀 Hot metal desulphurisation</h3>
+    <p>Sulphur makes steel brittle, and the converter hardly removes it. So a ceramic paddle stirs lime into the hot metal first, or a lance blows in magnesium. The sulphur goes into the slag on top, and the slag is raked off before the iron is charged.</p>
+    <a class="pop-btn" href="process/hot-metal-desulphurisation.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-scrap">
+    <h3>🧲 Scrap yard</h3>
+    <p>Old cars, bridges and machines are cut or shredded, sorted into grades and checked for radioactive sources. A crane with a magnet fills the basket for the arc furnace. Copper is the problem: the furnace can’t take it out again, so it has to be found here.</p>
+    <a class="pop-btn" href="process/scrap-yard.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-oxygen">
+    <h3>❄️ Oxygen plant</h3>
+    <p>Air is cleaned, squeezed and cooled until it turns liquid. Oxygen boils at −183 °C and nitrogen already at −196 °C, so a tall column inside the white cold box can part them. Pipes and round pressure tanks feed the converter, the arc furnace and the blast furnace.</p>
+    <a class="pop-btn" href="process/oxygen-plant.html">Full explanation →</a>
+  </template>
   <template id="pop-p3-crush">
     <h3>⚙️ Ore conditioning</h3>
     <p>Crushers break the ore down and vibrating screens sort it by size: lumps can go straight to the furnace, fines go to sintering or pelletizing. Blending beds even out the chemistry, so the furnace gets a steady feed.</p>
@@ -810,6 +849,21 @@
     <h3>Slab yard</h3>
     <p>Cut slabs are stacked here to cool slowly, so they don't crack. Each slab carries its heat number, which ties it to the chemistry measured in the ladle. Slabs with surface defects are scarfed or ground. Then a crane with a lifting magnet loads them for the reheating furnace and the hot strip mill.</p>
     <a class="pop-btn" href="process/slab-yard.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-reheat">
+    <h3>🔆 Reheating furnace</h3>
+    <p>Slabs walk through this furnace step by step and leave it at about 1200 to 1250 °C, soft enough to roll. The core has to be nearly as hot as the skin. Iron burns to scale on the way: about 1 to 2% of the steel is lost.</p>
+    <a class="pop-btn" href="process/reheating-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-mill">
+    <h3>🧻 Hot rolling mill</h3>
+    <p>Pairs of rolls squeeze the glowing slab thinner, stand after stand, until a slab about 230 mm thick has become a strip of a few millimetres that is more than a kilometre long. Between the passes the crystals in the steel form anew and get smaller. Water then sets the final structure, and the strip is wound into a coil.</p>
+    <a class="pop-btn" href="process/hot-rolling.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-forge">
+    <h3>🔨 Forging press</h3>
+    <p>Pieces that are too big for any rolling mill are pressed into shape bite by bite: the shaft of a power station, the wall of a reactor, the axle of a wind turbine. A manipulator holds the block and turns it between the strokes. The pressing also closes the small holes that stay inside a big ingot when it freezes.</p>
+    <a class="pop-btn" href="process/forging-press.html">Full explanation →</a>
   </template>
   <template id="pop-p3-soak">
     <h3>Soaking pits</h3>
@@ -977,6 +1031,6 @@
   <script src="world-map.js?v=20261215b"></script>
   <script src="world.js?v=20261225a"></script>
   <script src="script.js?v=20261225a"></script>
-  <script src="plant3d-loader.js?v=20261225b"></script>
+  <script src="plant3d-loader.js?v=20261225f"></script>
 </body>
 </html>
