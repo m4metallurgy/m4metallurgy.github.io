@@ -3,6 +3,9 @@
 
 .pr-page { max-width: 920px; }
 .pr-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* keep the links at the top clear of the light/dark button in the corner */
+@media (max-width: 1010px) { .pr-top { padding-right: 46px; } }
+@media (max-width: 1150px) { .pr-index .pr-top { padding-right: 46px; } }
 .pr-head h1 { display: flex; align-items: center; gap: 12px; }
 .pr-ico { font-size: .9em; line-height: 1; }
 .pr-emo { margin-right: 8px; font-size: 20px; }
@@ -207,7 +210,7 @@
   .pr-glance { grid-template-columns: 1fr 1fr; }
   .pr-glance b { font-size: 19px; }
   .pr-flow { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
-  .pr-top { padding-right: 46px; }
+  .pr-head .cx-kicker { padding-right: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-flow a { transition: none; }
