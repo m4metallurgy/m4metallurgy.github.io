@@ -101,3 +101,48 @@
 [data-theme="dark"] .al-fig .pr-mkd { fill: #ffc9a3; }
 /* two ranges in one table cell, wide first column for minerals and alloys */
 .al-page .pr-rx .pr-dhv small { font-weight: 400; color: var(--muted); }
+
+/* small charts in the "Go deeper" parts */
+.al-fig .al-axis { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.al-fig .al-tick { fill: none; stroke: var(--muted); stroke-width: 1; }
+.al-fig .al-dot { stroke: var(--card); stroke-width: 2; }
+.al-fig .al-dot1 { fill: #c2410c; }
+.al-fig .al-dot2 { fill: #1f6fb2; }
+.al-fig .al-dot3 { fill: #2f9e44; }
+.al-fig .al-band { fill: #f1e6d6; }
+.al-fig .al-band2 { fill: #e2edf6; }
+[data-theme="dark"] .al-fig .al-w1 { stroke: #e8703a; }
+[data-theme="dark"] .al-fig .al-w2 { stroke: #4a94dd; }
+[data-theme="dark"] .al-fig .al-w3 { stroke: #3fa556; }
+[data-theme="dark"] .al-fig .al-dot1 { fill: #e8703a; }
+[data-theme="dark"] .al-fig .al-dot2 { fill: #4a94dd; }
+[data-theme="dark"] .al-fig .al-dot3 { fill: #3fa556; }
+[data-theme="dark"] .al-fig .al-band { fill: #3a3027; }
+[data-theme="dark"] .al-fig .al-band2 { fill: #263441; }
+[data-theme="dark"] .al-fig .al-barfill { fill: #6a9fd4; }
+.pr-dive-in .al-fig { margin: 12px 0 14px; }
+.al-fig .al-barfill2 { fill: #c2410c; }
+[data-theme="dark"] .al-fig .al-barfill2 { fill: #e8703a; }
+.pr-tab td.num + td:not(.num), .pr-tab th.num + th:not(.num) { padding-left: 28px; }
+@media (max-width: 560px) { .pr-tab td.num + td:not(.num), .pr-tab th.num + th:not(.num) { padding-left: 16px; } }
+@media (max-width: 560px) {
+  .pr-tab { font-size: 12.8px; }
+  .pr-tab th, .pr-tab td { padding-right: 5px; }
+  .pr-tab td.num, .pr-tab th.num { white-space: normal; overflow-wrap: normal; }
+}
+.al-bars { margin: 2px 0 10px; font: 14px/1.4 var(--sans); }
+.al-row { display: grid; grid-template-columns: minmax(110px, 30%) 1fr; column-gap: 12px; align-items: center; }
+.al-rn { text-align: right; }
+.al-rv { display: none; }
+.al-row .al-rb { display: block; box-sizing: content-box; width: 100%; height: 24px; min-width: 0; padding: 9px 0; border-left: 1.5px solid var(--muted); overflow: visible; }
+.al-rb text { fill: var(--text); font: 14px var(--sans); }
+.al-rb .al-rt { font-weight: 700; }
+.al-rnote { margin: 4px 0 0; color: var(--muted); font: 13px/1.45 var(--sans); }
+@media (max-width: 560px) {
+  .al-row { grid-template-columns: 1fr auto; row-gap: 2px; padding: 5px 0; }
+  .al-rn { text-align: left; }
+  .al-rv { display: block; }
+  .al-row .al-rb { grid-column: 1 / -1; height: 14px; padding: 0; }
+  .al-rb rect { height: 12px; }
+  .al-rb text { display: none; }
+}
