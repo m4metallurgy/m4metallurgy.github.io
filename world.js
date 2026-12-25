@@ -81,6 +81,7 @@
       },
       method: {
         lead: 'Every tonne of primary aluminium is made the same way: Hall–Héroult electrolysis, using about 13–15 MWh of electricity.',
+        link: ['aluminium/index.html', 'From bauxite to billet: every step explained, with sources'],
         groups: [
           { title: 'From bauxite to metal', facts: [
             '<strong>Bayer process:</strong> bauxite is digested in hot caustic soda to make alumina; about 2 t of alumina per tonne of aluminium.',
@@ -91,6 +92,7 @@
       },
       casting: {
         lead: 'Most wrought aluminium starts life as a direct-chill cast slab or billet; car and engine parts are shape-cast.',
+        link: ['aluminium/dc-casting.html', 'Direct-chill casting, cut open and explained'],
         groups: [
           { title: 'Casting routes', facts: [
             '<strong>Direct-chill (DC) casting:</strong> semi-continuous, water-sprayed moulds make rolling slabs (sheet, can stock, plate) and extrusion billets (profiles, window frames).',

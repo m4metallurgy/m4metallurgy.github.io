@@ -134,8 +134,8 @@
     say(nextLine(outfit));
     if (next === 'plant') startReadouts(); else stopReadouts();
   }
-  // the process pages link back with index.html#plant: open straight into plant mode
-  if (location.hash === '#plant') setTimeout(function () { setMode('plant', true); }, 0);
+  // the explanation pages link back with index.html#plant (steel) or #aluminium: open straight into plant mode
+  if (location.hash === '#plant' || location.hash === '#aluminium') setTimeout(function () { setMode('plant', true); }, 0);
   btn.addEventListener('click', function () {
     setMode(mode() === 'plant' ? 'office' : 'plant');
     // re-label once the new outfit is showing

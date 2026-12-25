@@ -10,7 +10,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>m4metallurgy</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261224d">
+  <link rel="stylesheet" href="styles.css?v=20261225a">
   <script src="theme.js?v=20261215b"></script>
 </head>
 <body>
@@ -22,18 +22,20 @@
   </button>
 
   <main>
-    <!-- ============ HERO: Jerry's desk, and the steel plant (click Jerry to switch) ============
+    <!-- ============ HERO: Jerry's desk, and the plant (click Jerry to switch) ============
          Hover an item to see its label, click it for a pop-up.
          Pop-up texts live in the <template> blocks further down: edit them freely. -->
-    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the steel plant.">
+    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel or aluminium is made.">
 
       <!-- plant mode: a steel-blue wall panel -->
       <div class="plant-wall" aria-hidden="true"></div>
 
-      <!-- ===== plant mode in 3D (plant3d.js): primary metallurgy left of Jerry, casting right of him =====
-           The machines are drawn in plant3d.js. These buttons sit over them: hover for a label, click for a pop-up.
-           Their labels and pop-ups change with the route (data-label and data-pop are set by plant3d.js). -->
-      <div class="plant3d" data-route="bof" data-cast="cc">
+      <!-- ===== plant mode in 3D: primary metallurgy left of Jerry, casting right of him =====
+           Two plants share this stage: steel (plant3d.js) and aluminium (plant3d-al.js). The switch in the middle picks one.
+           The buttons below sit over the machines: hover for a label, click for a pop-up.
+           Their labels and pop-ups change with the route (data-label and data-pop are set by the two scripts).
+           data-for="steel" or "al": shown only while that metal is chosen. -->
+      <div class="plant3d" data-metal="steel">
         <div class="p3-stage"></div>
         <div class="p3-tags">
           <button type="button" class="hot p3-tag" data-p3="yard" data-pop="" data-label=""><span class="p3-name">Raw materials</span></button>
@@ -60,19 +62,61 @@
           <button type="button" class="hot p3-tag p3-by" data-p3="gasbof" data-pop="" data-label=""><span class="p3-name">Converter gas</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="slageaf" data-pop="" data-label=""><span class="p3-name">EAF slag</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="dusteaf" data-pop="" data-label=""><span class="p3-name">Fume &amp; dust</span></button>
+          <!-- the aluminium plant -->
+          <button type="button" class="hot p3-tag" data-p3="a_yard" data-pop="" data-label="" hidden><span class="p3-name">Bauxite</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_mill" data-pop="" data-label="" hidden><span class="p3-name">Grinding mill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_dig" data-pop="" data-label="" hidden><span class="p3-name">Digesters</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_settle" data-pop="" data-label="" hidden><span class="p3-name">Settlers &amp; washers</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_precip" data-pop="" data-label="" hidden><span class="p3-name">Precipitators</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_calc" data-pop="" data-label="" hidden><span class="p3-name">Calciner</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_anode" data-pop="" data-label="" hidden><span class="p3-name">Anode plant</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_power" data-pop="" data-label="" hidden><span class="p3-name">Power supply</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_cell" data-pop="" data-label="" hidden><span class="p3-name">Electrolysis cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_tap" data-pop="" data-label="" hidden><span class="p3-name">Metal tapping</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_scrap" data-pop="" data-label="" hidden><span class="p3-name">Scrap yard</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_sort" data-pop="" data-label="" hidden><span class="p3-name">Shredding &amp; sorting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_decoat" data-pop="" data-label="" hidden><span class="p3-name">Decoater</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_rotary" data-pop="" data-label="" hidden><span class="p3-name">Rotary furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_twin" data-pop="" data-label="" hidden><span class="p3-name">Twin-chamber furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_hold" data-pop="" data-label="" hidden><span class="p3-name">Holding furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_degas" data-pop="" data-label="" hidden><span class="p3-name">Degasser &amp; filter</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_dc" data-pop="" data-label="" hidden><span class="p3-name">Direct-chill casting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_homog" data-pop="" data-label="" hidden><span class="p3-name">Homogenising furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_billet" data-pop="" data-label="" hidden><span class="p3-name">Billet yard</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_trc" data-pop="" data-label="" hidden><span class="p3-name">Twin-roll caster</span></button>
+          <button type="button" class="hot p3-tag" data-p3="a_coil" data-pop="" data-label="" hidden><span class="p3-name">Coiler</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="a_mud" data-pop="" data-label="" hidden><span class="p3-name">Bauxite residue</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="a_gtc" data-pop="" data-label="" hidden><span class="p3-name">Pot gas treatment</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="a_slag" data-pop="" data-label="" hidden><span class="p3-name">Salt slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="a_fume" data-pop="" data-label="" hidden><span class="p3-name">Fume filter</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="a_dross" data-pop="" data-label="" hidden><span class="p3-name">Dross</span></button>
+        </div>
+        <div class="p3-bar p3-bar-m">
+          <span class="p3-switch p3-metal" role="radiogroup" aria-label="Which metal the plant makes">
+            <button type="button" role="radio" aria-checked="true" data-metal="steel">Steelmaking</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="al">Aluminium making</button>
+          </span>
         </div>
         <div class="p3-bar p3-bar-l">
           <span class="p3-title">Primary metallurgy</span>
-          <span class="p3-switch" role="radiogroup" aria-label="Steelmaking route">
+          <span class="p3-switch" role="radiogroup" aria-label="Steelmaking route" data-for="steel">
             <button type="button" role="radio" aria-checked="true" data-route="bof">BF–BOF</button>
             <button type="button" role="radio" aria-checked="false" data-route="eaf">EAF</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Aluminium route" data-for="al">
+            <button type="button" role="radio" aria-checked="true" data-al-route="primary">From bauxite</button>
+            <button type="button" role="radio" aria-checked="false" data-al-route="recycled">From scrap</button>
           </span>
         </div>
         <div class="p3-bar p3-bar-r">
           <span class="p3-title">Casting</span>
-          <span class="p3-switch" role="radiogroup" aria-label="Casting">
+          <span class="p3-switch" role="radiogroup" aria-label="Casting" data-for="steel">
             <button type="button" role="radio" aria-checked="true" data-cast="cc">Continuous</button>
             <button type="button" role="radio" aria-checked="false" data-cast="ingot">Ingot</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Aluminium casting" data-for="al">
+            <button type="button" role="radio" aria-checked="true" data-al-cast="dc">Direct-chill</button>
+            <button type="button" role="radio" aria-checked="false" data-al-cast="trc">Twin-roll</button>
           </span>
         </div>
       </div>
@@ -281,7 +325,7 @@
           <span class="rim"></span>
         </div>
         <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
-        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the steel plant." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel or aluminium is made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
           <span class="me" aria-hidden="true">
             <span class="outfit outfit-casual is-on">
               <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
@@ -589,9 +633,10 @@
   </ul>
   <ul class="lines lines-safety" hidden>
     <li>Safety first! ⛑️ Welcome to the plant.</li>
-    <li>Hard hat on. Let's cast some steel. 🔥</li>
+    <li>Hard hat on. Let's cast some metal. 🔥</li>
     <li>Hover over the machines to learn what they do.</li>
-    <li>Iron and steel are made on the left. They are cast on the right.</li>
+    <li>The metal is made on the left. It is cast on the right.</li>
+    <li>Steel or aluminium? Pick one with the switch at the top.</li>
   </ul>
 
   <!-- ============ POP-UP TEXTS (edit freely) ============ -->
@@ -776,6 +821,142 @@
     <p>The ladle teems steel into cast-iron moulds on a rail car. Each ingot freezes from the outside in and is stripped from its mould once solid. Today ingots are mainly used for very large forgings and special steels; almost all other steel is cast continuously.</p>
     <a class="pop-btn" href="process/ingot-casting.html">Full explanation →</a>
   </template>
+  <!-- the 3D plant: aluminium -->
+  <template id="pop-al-bauxite">
+    <h3>⛏️ Bauxite</h3>
+    <p>Red, clay-like ore from warm, wet countries. It holds aluminium as hydroxide, mixed with iron oxide, which gives the colour, and some clay. It takes 4 to 6 kg of bauxite to make 1 kg of aluminium. The loader mixes the ore, so that the refinery always gets the same quality.</p>
+    <a class="pop-btn" href="aluminium/bauxite.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-grinding">
+    <h3>⚙️ Grinding mill</h3>
+    <p>Steel balls tumble in a turning drum and crush the ore to fine sand. It is ground wet, in the caustic soda that will dissolve it next. After the mill the slurry waits for some hours in warm tanks, so that the clay cannot cover the hot pipes with scale later.</p>
+    <a class="pop-btn" href="aluminium/grinding.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-digestion">
+    <h3>♨️ Digesters</h3>
+    <p>Bayer’s trick: hot caustic soda dissolves the aluminium minerals and leaves the iron oxide alone. Some ores need about 145 °C, others up to 280 °C, always under pressure so that nothing boils. Behind them the flash tank lets the pressure off, and its steam heats the next slurry.</p>
+    <a class="pop-btn" href="aluminium/digestion.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-clarification">
+    <h3>🏺 Settlers and washers</h3>
+    <p>The dissolved aluminium is invisible, the rest is red mud. In wide, quiet tanks the mud sinks, helped by a pinch of polymer, and clear liquor runs over the edge. The mud is then washed several times to win back the caustic soda.</p>
+    <a class="pop-btn" href="aluminium/clarification.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-redmud">
+    <h3>🟥 Bauxite residue (red mud)</h3>
+    <p>What is left of the ore: iron oxide, titanium oxide, sand and a little caustic soda. There are 1 to 1.5 tonnes of it for every tonne of alumina. A filter press squeezes the water out, and the mud is stacked. Only 2 to 3% is used so far, mostly for cement and iron.</p>
+    <a class="pop-btn" href="aluminium/by-products.html#red-mud">Full explanation →</a>
+  </template>
+  <template id="pop-al-precipitation">
+    <h3>❄️ Precipitators</h3>
+    <p>The clear liquor is cooled and stirred with fine seed crystals. Over many hours the aluminium settles on them as white hydrate. The caustic soda is free again and goes back to the mill. This round trip is the heart of the Bayer process.</p>
+    <a class="pop-btn" href="aluminium/precipitation.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-calcination">
+    <h3>🔥 Calciner</h3>
+    <p>The white hydrate is one third water, locked inside the crystal. Hot gas at about 1,000 °C carries the powder through a tower of cyclones and drives the water out. What is left is alumina, a fine white powder that goes into the silo for the cell.</p>
+    <a class="pop-btn" href="aluminium/calcination.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-anodes">
+    <h3>⬛ Anode plant</h3>
+    <p>The cells eat carbon. Petroleum coke, pitch and old anode ends are pressed into big blocks and baked for weeks at more than 1,100 °C. A steel yoke and a rod are fixed on top. Each anode hangs in the bath for 25 to 30 days until only a stump is left.</p>
+    <a class="pop-btn" href="aluminium/anode-plant.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-power">
+    <h3>⚡ Power supply</h3>
+    <p>A transformer and a rectifier turn the alternating current of the grid into direct current: 300,000 to 600,000 amperes for a modern line. The cells are connected one after the other, so the same current runs through all of them. One kilogram of aluminium takes about 13 kWh.</p>
+    <a class="pop-btn" href="aluminium/power-supply.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-cell">
+    <h3>🔋 Electrolysis cell</h3>
+    <p>Alumina dissolves in molten cryolite at about 960 °C. The current pulls it apart: liquid aluminium collects at the bottom, and the oxygen burns the carbon anodes to CO₂. Each cell needs only 4 to 4.5 volts. The cell is cut open here, so that you can look in. Hall and Héroult both found this way in 1886.</p>
+    <a class="pop-btn" href="aluminium/electrolysis.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-tapping">
+    <h3>🫗 Metal tapping</h3>
+    <p>The metal lies under the bath, so it is sucked out through a pipe, like a drink through a straw. A pump takes the air out of the closed crucible, and the air pressure in the hall pushes the metal up. One crucible collects the metal of three or four cells.</p>
+    <a class="pop-btn" href="aluminium/metal-tapping.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-potgas">
+    <h3>💨 Pot gas treatment</h3>
+    <p>The gas from the cell carries fluoride, which must not get out. It is blown through fresh alumina, and the fluoride sticks to the powder. Filter bags catch the powder, and it goes into the cell. More than 98% of the fluoride is used again this way.</p>
+    <a class="pop-btn" href="aluminium/by-products.html#pot-gas">Full explanation →</a>
+  </template>
+  <template id="pop-al-scrap">
+    <h3>🏗️ Scrap yard</h3>
+    <p>Bales of drinks cans, old window profiles and shredded cars. They are all aluminium, but not the same alloy. Clean scrap of one known alloy can go straight to the furnace. Mixed scrap has to be sorted first, because a furnace cannot take most other metals out again.</p>
+    <a class="pop-btn" href="aluminium/scrap-sorting.html#yard">Full explanation →</a>
+  </template>
+  <template id="pop-al-sorting">
+    <h3>🧲 Shredding and sorting</h3>
+    <p>Hammers tear the scrap into pieces the size of a hand. Then a magnet lifts out the steel, X-rays find copper and zinc, and an eddy current drum throws the aluminium away from plastic and rubber. No magnet can lift aluminium, but a fast changing magnetic field can push it.</p>
+    <a class="pop-btn" href="aluminium/scrap-sorting.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-decoating">
+    <h3>♻️ Decoater</h3>
+    <p>Paint and lacquer would burn in the furnace and take metal with them. So the scrap first rolls through a drum with hot gas and very little oxygen. At about 500 to 550 °C the coating turns into fumes. They burn in the tower next to it, and that heat keeps the drum hot.</p>
+    <a class="pop-btn" href="aluminium/decoating.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-rotary">
+    <h3>🌀 Rotary furnace</h3>
+    <p>For dirty scrap, turnings and dross. Molten salt covers the metal, keeps the air away and strips off the oxide skins, so that small drops can join. The drum turns to mix everything, then it tilts and pours. The used salt stays behind as salt slag.</p>
+    <a class="pop-btn" href="aluminium/melting-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-twin">
+    <h3>🚪 Twin-chamber furnace</h3>
+    <p>Two rooms share one lake of metal. In the first, coated scrap gets hot and gives off its fumes. In the second, these fumes burn and heat the metal. The scrap is pushed under the surface, where there is no air. So it needs no salt.</p>
+    <a class="pop-btn" href="aluminium/melting-furnace.html#twin">Full explanation →</a>
+  </template>
+  <template id="pop-al-saltslag">
+    <h3>🧂 Salt slag</h3>
+    <p>The used salt from the rotary furnace, with aluminium oxide and 5 to 7% trapped metal: 200 to 500 kg for every tonne of recycled aluminium. It must stay dry, because with water it gives off ammonia and hydrogen. Special plants take it apart and use the metal and the salt again.</p>
+    <a class="pop-btn" href="aluminium/by-products.html#salt-slag">Full explanation →</a>
+  </template>
+  <template id="pop-al-fume">
+    <h3>🌫️ Fume filter</h3>
+    <p>Smoke, fine dust and acid gas from the decoater and the furnaces end up here. Everything that can burn is burned first. Then the gas is cooled, lime binds the acid, and filter bags catch the dust. Only cleaned gas goes up the stack.</p>
+    <a class="pop-btn" href="aluminium/by-products.html#fume">Full explanation →</a>
+  </template>
+  <template id="pop-al-holding">
+    <h3>🥄 Holding furnace</h3>
+    <p>Metal from the cells or from the scrap furnaces gets its recipe here: magnesium, silicon, manganese or copper. Then it rests, so that heavy dirt can sink, and the oxide skin is pulled off. For casting the whole furnace tilts slowly, so that the metal flows without splashing.</p>
+    <a class="pop-btn" href="aluminium/holding-furnace.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-dross">
+    <h3>⚪ Dross</h3>
+    <p>The skin that forms on liquid aluminium: thin layers of oxide with good metal trapped between them. It has to be cooled fast, or it goes on burning. Then the metal is pressed or melted out and used again.</p>
+    <a class="pop-btn" href="aluminium/by-products.html#dross">Full explanation →</a>
+  </template>
+  <template id="pop-al-degassing">
+    <h3>🫧 Degasser and filter</h3>
+    <p>Liquid aluminium drinks up hydrogen from moist air, and that makes pores. A spinning rotor blows tiny argon bubbles into the metal, and they carry the hydrogen out. Then the metal sinks through a plate of ceramic foam that holds back oxide skins. Both boxes are cut open here.</p>
+    <a class="pop-btn" href="aluminium/degassing-filtration.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-dc">
+    <h3>💧 Direct-chill casting</h3>
+    <p>Metal flows into short, water-cooled rings and gets a thin skin. The table sinks, and water jets hit the billet directly. They take up to 95% of the heat. In a real casthouse all this happens in a deep pit in the floor. Here it stands above the floor, so that you can see it.</p>
+    <a class="pop-btn" href="aluminium/dc-casting.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-homog">
+    <h3>⏲️ Homogenising furnace</h3>
+    <p>A fresh billet is uneven inside. Some hours at about 580 °C, just below melting, let the atoms wander until magnesium and silicon are spread evenly and sharp iron-rich plates have turned into round grains. After that the billet can be pressed fast without tearing.</p>
+    <a class="pop-btn" href="aluminium/homogenising.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-billets">
+    <h3>🪵 Billet yard</h3>
+    <p>The billets are checked, sawn to length and stacked. An extrusion press will push them through a steel die, like toothpaste out of a tube, and turn them into window frames, ladders or car parts. The chips and ends from the saw go back into the furnace.</p>
+    <a class="pop-btn" href="aluminium/homogenising.html#yard">Full explanation →</a>
+  </template>
+  <template id="pop-al-trc">
+    <h3>🗞️ Twin-roll caster</h3>
+    <p>Liquid metal runs between two water-cooled rolls and comes out as a sheet 3 to 8 mm thick, about a second later. That saves a whole hot rolling mill. It works best with alloys that freeze quickly, such as those for foil and for the fins of air conditioners.</p>
+    <a class="pop-btn" href="aluminium/twin-roll-casting.html">Full explanation →</a>
+  </template>
+  <template id="pop-al-coil">
+    <h3>🌀 Coiler</h3>
+    <p>The cast strip is wound up under tension. When the coil is full, a shear cuts the strip, the coil is taken away and the next one starts. The caster does not have to stop for this. The coils then go to the cold rolling mill.</p>
+    <a class="pop-btn" href="aluminium/twin-roll-casting.html#coil">Full explanation →</a>
+  </template>
 
   <template id="pop-sensors">
     <h3>📡 Sensors</h3>
@@ -794,8 +975,8 @@
   </template>
 
   <script src="world-map.js?v=20261215b"></script>
-  <script src="world.js?v=20261224"></script>
-  <script src="script.js?v=20261224b"></script>
-  <script src="plant3d-loader.js?v=20261224c"></script>
+  <script src="world.js?v=20261225a"></script>
+  <script src="script.js?v=20261225a"></script>
+  <script src="plant3d-loader.js?v=20261225a"></script>
 </body>
 </html>

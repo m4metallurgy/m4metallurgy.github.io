@@ -1,4 +1,4 @@
-// Loads the 3D steel plant (three.js + plant3d.js) the first time Jerry suits up.
+// Loads the 3D plant (three.js, plant3d-al.js for aluminium, plant3d.js for steel and the rest) the first time Jerry suits up.
 // Everything comes from this folder. If the browser can't do 3D, the drawn plant stays instead.
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
     box.remove();
   }
   window.addEventListener('m4-plant3d-failed', fail);
-  var V = '?v=20261224c'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
+  var V = '?v=20261225a'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
   function load(src, next) {
     var s = document.createElement('script');
     s.src = src + V;
@@ -30,11 +30,13 @@
       // and the desk has faded, so the switch doesn't freeze half-way with the desk still showing
       setTimeout(function () { load('vendor/three.min.js', function () {
         load('vendor/three-room-environment.js', function () {
-          load('plant3d.js', function () {
-            if (state === 'failed') return;
-            if (!window.M4Plant3D) { fail(); return; }
-            state = 'ready';
-            sync();
+          load('plant3d-al.js', function () {
+            load('plant3d.js', function () {
+              if (state === 'failed') return;
+              if (!window.M4Plant3D) { fail(); return; }
+              state = 'ready';
+              sync();
+            });
           });
         });
       }); }, 360);

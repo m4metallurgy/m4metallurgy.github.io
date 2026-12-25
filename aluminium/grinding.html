@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Grinding · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261225a">
+  <link rel="stylesheet" href="../concept.css?v=20261224c">
+  <link rel="stylesheet" href="../process/process.css?v=20261225a">
+  <link rel="stylesheet" href="aluminium.css?v=20261225a">
+  <script src="../theme.js?v=20261224c"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (aluminium step). Edit here freely if you like. -->
+  <main class="cx-page pr-page al-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="../index.html#aluminium">← Back to the 3D plant</a><a class="cx-back" href="index.html">All steps</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Step 2 · from bauxite (alumina refinery)</p>
+<h1><span class="pr-ico" aria-hidden="true">⚙️</span>Grinding</h1>
+<p class="cx-lede">A lump of ore dissolves only from its skin. Grind it and there is far more skin. So the bauxite is crushed and then milled, and it is milled wet, in the same caustic liquor that will dissolve it a moment later.</p>
+</header>
+<nav class="pr-routes" aria-label="Where this step sits">
+<div class="pr-route pr-r-bf"><span class="pr-route-name">From bauxite</span><ol><li><a href="bauxite.html">Bauxite</a></li><li><a href="grinding.html" aria-current="page">Grinding</a></li><li><a href="digestion.html">Digestion</a></li><li><a href="clarification.html">Clarification</a></li><li><a href="precipitation.html">Precipitation</a></li><li><a href="calcination.html">Calcination</a></li><li><a href="anode-plant.html">Anode plant</a></li><li><a href="power-supply.html">Power supply</a></li><li><a href="electrolysis.html">Electrolysis</a></li><li><a href="metal-tapping.html">Metal tapping</a></li><li><a href="holding-furnace.html">Holding furnace</a></li><li><a href="degassing-filtration.html">Degassing and filtration</a></li></ol></div>
+</nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/grinding.webp" width="1200" height="600" alt="Red grinding mill with feed hopper in the 3D aluminium plant"></div><figcaption>From the 3D plant: ore drops into the mill, caustic liquor goes in with it, and a pipe carries the red slurry to the digesters.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>0.5 mm</b><span>grain size after the mill in one refinery model<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>&gt; 170 g/L</b><span>caustic soda in the liquor<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>90 °C</b><span>pre-desilication, same model<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>10–16 kWh/t</b><span>grinding index of Indian bauxites<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+</ul></section>
+<section class="cx-card pr-io-card" aria-labelledby="h-io">
+<h2 id="h-io"><span class="pr-emo" aria-hidden="true">🔁</span>What goes in, what comes out</h2>
+<div class="pr-io">
+<div class="pr-io-side"><p class="pr-io-h">In</p><ul><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Bauxite</b><span class="pr-note">from the pile</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Caustic liquor</b><span class="pr-note">comes back from precipitation</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>A little lime</b><span class="pr-note">helps to bind silica</span></li><li class="pr-chip k-energy"><span class="pr-k"><i aria-hidden="true"></i>energy</span><b>Electricity</b><span class="pr-note">turns the mill</span></li></ul></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-core"><span class="pr-io-ico" aria-hidden="true">⚙️</span><b>Grinding</b></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-side"><p class="pr-io-h">Out</p><ul><li class="pr-chip k-product"><span class="pr-k"><i aria-hidden="true"></i>product</span><b>Red slurry</b><span class="pr-note">fine ore in caustic liquor</span></li><li class="pr-chip k-heat"><span class="pr-k"><i aria-hidden="true"></i>heat</span><b>Heat</b><span class="pr-note">the slurry leaves warm</span></li></ul></div>
+</div>
+<ul class="pr-key" aria-label="Key"><li class="k-raw"><i aria-hidden="true"></i>raw material</li><li class="k-energy"><i aria-hidden="true"></i>energy</li><li class="k-product"><i aria-hidden="true"></i>product</li><li class="k-heat"><i aria-hidden="true"></i>heat</li></ul>
+</section>
+<section class="cx-card" aria-labelledby="h-phys">
+<h2 id="h-phys"><span class="pr-emo" aria-hidden="true">⚙️</span>What it does, physically</h2>
+<p>First crushers break the lumps. Then the ore goes into a big turning drum, a rod, ball or SAG mill<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>. Steel rods or balls inside are lifted by the wall and tumble down again. The ore between them is cracked and rubbed until it is a fine sand.</p>
+<p>Grinding wet has two gains. There is no dust, and the ore starts to meet the liquor at once. The slurry then waits for some hours in heated, stirred tanks. This stop has a long name, <b>pre-desilication</b>, and it is there for the clay.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-chem">
+<h2 id="h-chem"><span class="pr-emo" aria-hidden="true">⚗️</span>What it does, chemically</h2>
+<p>The clay in bauxite causes trouble later. It dissolves, and then it grows back as a hard scale on every hot pipe. So the refinery lets this happen early, in a tank where it does no harm.</p>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Reaction</th><th scope="col">ΔH° (kJ)</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">Al<sub>2</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub> + 6NaOH → 2NaAl(OH)<sub>4</sub> + 2Na<sub>2</sub>SiO<sub>3</sub> + H<sub>2</sub>O</td><td class="pr-dh"><span class="pr-dhv">—</span></td><td class="pr-what">Clay (kaolinite) dissolves in the caustic liquor.</td></tr>
+<tr><td class="pr-eq">6NaAl(OH)<sub>4</sub> + 6Na<sub>2</sub>SiO<sub>3</sub> + Na<sub>2</sub>X → Na<sub>6</sub>[Al<sub>6</sub>Si<sub>6</sub>O<sub>24</sub>]·Na<sub>2</sub>X + 12NaOH + 6H<sub>2</sub>O</td><td class="pr-dh"><span class="pr-dhv">—</span></td><td class="pr-what">Then sodalite grows, the “desilication product”. It is solid, so the silica is out of the liquor. But it keeps sodium and alumina for itself, and they leave with the red mud<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>. X stands for salts such as carbonate or sulphate.</td></tr>
+</tbody></table></div>
+
+<p class="cx-small">No heats are given here, because sodalite has no fixed composition.</p>
+</section>
+<section class="cx-card pr-closer" id="closer" aria-labelledby="h-closer">
+<h2 id="h-closer"><span class="pr-emo" aria-hidden="true">🔍</span>Look closer</h2>
+<p class="pr-closer-note">Details from research papers on this step. Many come from one plant, one alloy or one computer model, and the text says so.</p>
+<figure class="cx-fig pr-xfig pr-close-fig al-fig"><div class="pr-xfig-scroll"><svg viewBox="0 0 720 338" role="img" aria-label="Section through a ball mill. The turning drum lifts steel balls, which tumble back and crush the ore in a wet slurry with caustic liquor.">
+<defs><marker id="a2d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-mkd"/></marker></defs>
+<circle class="al-shell" cx="190" cy="172" r="132"/><circle class="al-refr" cx="190" cy="172" r="125"/><circle class="al-inside" cx="190" cy="172" r="118"/><clipPath id="a2c"><circle cx="190" cy="172" r="118"/></clipPath><g clip-path="url(#a2c)"><rect class="al-slurry" x="-10" y="178" width="400" height="260" transform="rotate(-28 190 172)"/></g><circle class="al-ball" cx="275.5" cy="155.4" r="8.7"/><circle class="al-ball" cx="294.5" cy="155.4" r="8.7"/><circle class="al-ball" cx="247.0" cy="172.0" r="8.7"/><circle class="al-ball" cx="266.0" cy="172.0" r="8.7"/><circle class="al-ball" cx="285.0" cy="172.0" r="8.7"/><circle class="al-ball" cx="218.5" cy="188.6" r="8.7"/><circle class="al-ball" cx="237.5" cy="188.6" r="8.7"/><circle class="al-ball" cx="256.5" cy="188.6" r="8.7"/><circle class="al-ball" cx="275.5" cy="188.6" r="8.7"/><circle class="al-ball" cx="294.5" cy="188.6" r="8.7"/><circle class="al-ball" cx="190.0" cy="205.2" r="8.7"/><circle class="al-ball" cx="209.0" cy="205.2" r="8.7"/><circle class="al-ball" cx="228.0" cy="205.2" r="8.7"/><circle class="al-ball" cx="247.0" cy="205.2" r="8.7"/><circle class="al-ball" cx="266.0" cy="205.2" r="8.7"/><circle class="al-ball" cx="285.0" cy="205.2" r="8.7"/><circle class="al-ball" cx="161.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="180.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="199.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="218.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="237.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="256.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="275.5" cy="221.9" r="8.7"/><circle class="al-ball" cx="114.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="133.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="152.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="171.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="190.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="209.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="228.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="247.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="266.0" cy="238.5" r="8.7"/><circle class="al-ball" cx="123.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="142.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="161.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="180.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="199.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="218.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="237.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="256.5" cy="255.1" r="8.7"/><circle class="al-ball" cx="152.0" cy="271.8" r="8.7"/><circle class="al-ball" cx="171.0" cy="271.8" r="8.7"/><circle class="al-ball" cx="190.0" cy="271.8" r="8.7"/><circle class="al-ball" cx="209.0" cy="271.8" r="8.7"/><circle class="al-ball" cx="228.0" cy="271.8" r="8.7"/><circle class="al-ball" cx="282.0" cy="116.0" r="8.7"/><circle class="al-ball" cx="262.0" cy="106.0" r="8.7"/><circle class="al-ball" cx="238.0" cy="104.0" r="8.7"/><circle class="al-ball" cx="212.0" cy="112.0" r="8.7"/><circle class="al-ball" cx="188.0" cy="128.0" r="8.7"/><circle class="al-ball" cx="164.0" cy="152.0" r="8.7"/><circle class="al-ball" cx="142.0" cy="182.0" r="8.7"/><path class="pr-arrow-dark" d="M334 216 A152 152 0 0 0 306 92" marker-end="url(#a2d)"/><text x="190" y="326" class="pr-small" text-anchor="middle">The drum turns and lifts the balls until they tumble back</text><path class="pr-lead" d="M262 236 L382 250"/><text x="390" y="246"><tspan class="lbl">Steel balls</tspan> roll and drop,</text><text x="390" y="262" class="pr-small">the ore between them breaks</text><path class="pr-lead" d="M262 108 L382 72"/><text x="390" y="68"><tspan class="lbl">Falling zone</tspan>: hard blows</text><text x="390" y="84" class="pr-small">crack the bigger pieces</text><path class="pr-lead" d="M286 200 L382 158"/><text x="390" y="154"><tspan class="lbl">Wet slurry</tspan>: ore and warm</text><text x="390" y="170" class="pr-small">caustic liquor, so no dust</text><rect class="al-line" x="390" y="290" width="300" height="1.5"/><text x="390" y="312" class="pr-small">In one refinery model the ore leaves at 0.5 mm</text>
+</svg></div><figcaption><b>Inside a ball mill.</b> Not to scale. In the 3D plant you see the same drum from outside.</figcaption></figure>
+<ul class="pr-closer-list">
+<li><b>Clay cares about heat, not size</b>In laboratory tests the clay dissolved much faster when it was hotter, but grain size made little difference<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>. From the measured activation energy of 93 kJ/mol, ten degrees more, from 90 to 100 °C, make it about 2.3 times as fast.</li>
+<li><b>Hammering breaks the crystal</b>Very long, hard milling is something else. After 60 minutes in a laboratory mill the clay crystal itself was so damaged that it dissolved almost at once in 95 °C liquor<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>.</li>
+<li><b>Lime swaps the prison</b>With lime, part of the sodalite turns into hydrogarnet, a solid that holds calcium instead of sodium. More silica leaves the liquor<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>.</li>
+</ul>
+</section>
+<section class="cx-card" aria-labelledby="h-why">
+<h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
+<p>Without grinding, the core of each lump would leave the digester untouched and go out as waste. Without pre-desilication, the pipes and heaters would grow shut with scale and the refinery would have to stop and clean them far more often.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-out">
+<h2 id="h-out"><span class="pr-emo" aria-hidden="true">♻️</span>What comes out</h2>
+<p>The slurry goes to the <a href="digestion.html">digesters</a>. Nothing else leaves this step. The silica that has turned into sodalite stays in the slurry as fine grains and ends in the <a href="by-products.html#red-mud">red mud</a>.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-today">
+<h2 id="h-today"><span class="pr-emo" aria-hidden="true">🌍</span>Why it matters today</h2>
+<p>The best ores go first. As the remaining bauxite holds more clay, sorting and washing before the mill become more interesting, for example for the high-silica ores of India<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>.</p>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page agree with each other?</p>
+<p><b>Is grinding a big energy user?</b> Bond’s textbook formula, W = 10 × index × (1/√80%-size after − 1/√80%-size before, both in µm), gives for 25 mm ore ground to 0.5 mm: 100 × (0.045 − 0.006) ≈ 3.8 kWh per tonne with the index of 10<sup class="pr-cite">[<a href="#s-3">3</a>]</sup>, and 6.1 kWh with 16. The whole refinery needs about 8.6 GJ, or 2,400 kWh, per tonne of alumina in one model<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>. So the mill costs well under 1% of the energy. Grinding too coarse and losing alumina would cost far more.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 24 December 2026 against Crossref and OpenAlex, with papers found through SciSpace, Consensus, Wiley Scholar Gateway and OpenAlex. None is marked as retracted. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">Sáez-Guinoa et al. (2024). The effects of energy consumption of alumina production in the environmental impacts using life cycle assessment. The International Journal of Life Cycle Assessment, 29, 380. <a href="https://doi.org/10.1007/s11367-023-02257-8" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Donoghue et al. (2014). Bauxite Mining and Alumina Refining. Journal of Occupational &amp; Environmental Medicine, 56, S12. <a href="https://doi.org/10.1097/jom.0000000000000001" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-3">Bhukte et al. (2023). Effect of Geological, Mineralogical Characteristics on Grindability of Bauxite: A Case Study of Indian Lateritic Bauxite Deposits. Journal of the Geological Society of India, 99, 55. <a href="https://doi.org/10.1007/s12594-023-2266-4" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-4">Kumar et al. (2016). Beneficiation of High Silica Bauxite Ores of India an Innovative Approach. The Minerals, Metals &amp; Materials Series, p. 187. <a href="https://doi.org/10.1007/978-3-319-65136-1_33" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-5">Roach &amp; White (2016). Dissolution Kinetics of Kaolin in Caustic Liquors. Essential Readings in Light Metals, p. 240. <a href="https://doi.org/10.1007/978-3-319-48176-0_32" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-6">Kása et al. (2021). The dissolution kinetics of raw and mechanochemically treated kaolinites in industrial spent liquor – The effect of the physico-chemical properties of the solids. Applied Clay Science, 203, 105994. <a href="https://doi.org/10.1016/j.clay.2021.105994" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-7">Pan et al. (2012). Pre-desilication and digestion of gibbsitic bauxite with lime in sodium aluminate liquor. International Journal of Minerals, Metallurgy, and Materials, 19, 973. <a href="https://doi.org/10.1007/s12613-012-0657-4" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+</ol>
+</section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="bauxite.html">← Bauxite</a><a href="digestion.html">Digestion →</a></nav>
+  </main>
+  <script src="../concept.js?v=20261224c"></script>
+  <script src="aluminium.js?v=20261225a"></script>
+</body>
+</html>

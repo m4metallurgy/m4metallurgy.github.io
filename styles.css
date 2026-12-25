@@ -1046,7 +1046,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
 .p3-tag.p3-by .p3-name { background: rgba(255,236,220,.92); color: #8a3b12; border: 1px solid rgba(200,90,30,.55); }
 [data-theme="dark"] .p3-tag.p3-by .p3-name { background: rgba(60,30,15,.85); color: #ffc58f; border-color: rgba(255,150,80,.45); }
 
-/* the two switches: steelmaking route (left) and casting (right) */
+/* the switches: which metal (middle), its route (left) and casting (right) */
 .p3-bar {
   position: absolute; top: 12px;
   display: flex; align-items: center; gap: 8px;
@@ -1054,6 +1054,8 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
 }
 .p3-bar-l { left: 16px; }
 .p3-bar-r { right: 16px; }
+.p3-bar-m { left: 50%; translate: -50% 0; width: max-content; }
+.plant3d[data-metal="steel"] [data-for="al"], .plant3d[data-metal="al"] [data-for="steel"] { display: none; }
 .p3-title {
   padding: 4px 10px; border-radius: 999px;
   background: rgba(255,255,255,.8); color: #2b2622;
@@ -1064,12 +1066,15 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
 .p3-switch button {
   padding: 4px 11px; border: 0; border-radius: 999px;
   background: transparent; color: #f3ede4;
-  font: 700 12.5px/1.2 var(--sans); cursor: pointer;
+  font: 700 12.5px/1.2 var(--sans); cursor: pointer; white-space: nowrap;
   transition: background-color .15s ease, color .15s ease;
 }
 .p3-switch button:hover { color: #fff; background: rgba(255,255,255,.14); }
 .p3-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
 .p3-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.p3-switch.p3-metal { background: rgba(43,38,34,.86); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.p3-switch.p3-metal button { padding: 6px 16px; font-size: 14px; }
+@media (max-width: 1240px) { .p3-bar-l .p3-title, .p3-bar-r .p3-title { display: none; } }
 
 @media (max-width: 700px) {
   .plant3d { border-radius: 18px; }
@@ -1077,6 +1082,8 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
   .p3-bar-l { left: 6px; } .p3-bar-r { right: 6px; }
   .p3-title { display: none; }
   .p3-switch button { padding: 3px 7px; font-size: 11px; }
+  .p3-switch.p3-metal button { padding: 4px 10px; font-size: 12px; }
+  .p3-bar-l, .p3-bar-r { top: 38px; }              /* the metal on top, its two switches in the row below */
   .p3-name { font-size: 9px; padding: 0 4px; }
 }
 @media (max-width: 700px) {

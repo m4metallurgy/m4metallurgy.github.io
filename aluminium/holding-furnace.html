@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Holding furnace · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261225a">
+  <link rel="stylesheet" href="../concept.css?v=20261224c">
+  <link rel="stylesheet" href="../process/process.css?v=20261225a">
+  <link rel="stylesheet" href="aluminium.css?v=20261225a">
+  <script src="../theme.js?v=20261224c"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (aluminium step). Edit here freely if you like. -->
+  <main class="cx-page pr-page al-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="../index.html#aluminium">← Back to the 3D plant</a><a class="cx-back" href="index.html">All steps</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Both routes · the casthouse begins</p>
+<h1><span class="pr-ico" aria-hidden="true">🥄</span>Holding furnace</h1>
+<p class="cx-lede">From here on it does not matter where the metal came from. In the holding furnace new and recycled aluminium become an alloy with a name and a recipe. The furnace gives it three things: the right elements, the right temperature and some peace and quiet.</p>
+</header>
+<nav class="pr-routes" aria-label="Where this step sits">
+<div class="pr-route pr-r-bf"><span class="pr-route-name">From bauxite</span><ol><li><a href="bauxite.html">Bauxite</a></li><li><a href="grinding.html">Grinding</a></li><li><a href="digestion.html">Digestion</a></li><li><a href="clarification.html">Clarification</a></li><li><a href="precipitation.html">Precipitation</a></li><li><a href="calcination.html">Calcination</a></li><li><a href="anode-plant.html">Anode plant</a></li><li><a href="power-supply.html">Power supply</a></li><li><a href="electrolysis.html">Electrolysis</a></li><li><a href="metal-tapping.html">Metal tapping</a></li><li><a href="holding-furnace.html" aria-current="page">Holding furnace</a></li><li><a href="degassing-filtration.html">Degassing and filtration</a></li></ol></div>
+<div class="pr-route pr-r-eaf"><span class="pr-route-name">From scrap</span><ol><li><a href="scrap-sorting.html">Scrap and sorting</a></li><li><a href="decoating.html">Decoating</a></li><li><a href="melting-furnace.html">Melting furnaces</a></li><li><a href="holding-furnace.html" aria-current="page">Holding furnace</a></li><li><a href="degassing-filtration.html">Degassing and filtration</a></li></ol></div>
+</nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/holding-furnace.webp" width="1200" height="600" alt="Holding furnace with open door in the 3D aluminium plant"></div><figcaption>From the 3D plant: the holding furnace with its door open. The metal leaves on the right, towards the degasser.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>≈ 700–750 °C</b><span>in the furnace; metal goes to casting at about 690–725 °C<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>Mg</b><span>comes to the surface and burns first<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>5% CO₂</b><span>in the furnace gas already slows this down<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+<li><b>Minutes or hours</b><span>for dirt to sink, see the check below</span></li>
+</ul></section>
+<section class="cx-card pr-io-card" aria-labelledby="h-io">
+<h2 id="h-io"><span class="pr-emo" aria-hidden="true">🔁</span>What goes in, what comes out</h2>
+<div class="pr-io">
+<div class="pr-io-side"><p class="pr-io-h">In</p><ul><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Liquid aluminium</b><span class="pr-note">from cells or furnaces</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Alloying elements</b><span class="pr-note">Mg, Si, Mn, Cu, Zn</span></li><li class="pr-chip k-energy"><span class="pr-k"><i aria-hidden="true"></i>energy</span><b>Gas or electricity</b><span class="pr-note">only to keep it warm</span></li><li class="pr-chip k-raw"><span class="pr-k"><i aria-hidden="true"></i>raw material</span><b>Solid metal</b><span class="pr-note">to cool and adjust</span></li></ul></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-core"><span class="pr-io-ico" aria-hidden="true">🥄</span><b>Holding furnace</b></div>
+<div class="pr-io-arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12 H34 M26 4 L36 12 L26 20"/></svg></div>
+<div class="pr-io-side"><p class="pr-io-h">Out</p><ul><li class="pr-chip k-product"><span class="pr-k"><i aria-hidden="true"></i>product</span><b>Alloy, ready to cast</b><span class="pr-note">right mix, right heat</span></li><li class="pr-chip k-slag"><span class="pr-k"><i aria-hidden="true"></i>slag</span><b>Dross</b><span class="pr-note">skimmed off the top</span></li></ul></div>
+</div>
+<ul class="pr-key" aria-label="Key"><li class="k-raw"><i aria-hidden="true"></i>raw material</li><li class="k-energy"><i aria-hidden="true"></i>energy</li><li class="k-product"><i aria-hidden="true"></i>product</li><li class="k-slag"><i aria-hidden="true"></i>slag</li></ul>
+</section>
+<section class="cx-card" aria-labelledby="h-phys">
+<h2 id="h-phys"><span class="pr-emo" aria-hidden="true">⚙️</span>What it does, physically</h2>
+<p>The crucibles are emptied into a wide, shallow furnace. A sample goes to the laboratory, and minutes later the operator knows what is missing. Silicon, copper or manganese are added and stirred in, and magnesium last, because it burns so easily.</p>
+<p>Then the metal rests. Heavy particles sink, light ones rise. The skin of oxide on top, the dross, is pulled off with a big rake. At last the whole furnace tilts, slowly and smoothly, and the metal flows out in a thin, quiet stream. Falling and splashing would fold new oxide into it.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-chem">
+<h2 id="h-chem"><span class="pr-emo" aria-hidden="true">⚗️</span>What it does, chemically</h2>
+<p>The four-digit number of an alloy tells you its main partner.</p>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Series</th><th scope="col">Main partner</th><th scope="col">What it is used for (examples)</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">1xxx</td><td class="pr-dh"><span class="pr-dhv">—</span></td><td class="pr-what">Nearly pure aluminium: foil, electric cable.</td></tr>
+<tr><td class="pr-eq">3xxx</td><td class="pr-dh"><span class="pr-dhv">Mn</span></td><td class="pr-what">Manganese: the body of drinks cans.</td></tr>
+<tr><td class="pr-eq">5xxx</td><td class="pr-dh"><span class="pr-dhv">Mg</span></td><td class="pr-what">Magnesium: can lids, ships, car body inside.</td></tr>
+<tr><td class="pr-eq">6xxx</td><td class="pr-dh"><span class="pr-dhv">Mg + Si</span></td><td class="pr-what">Both together form Mg₂Si, which hardens the metal: windows, profiles, car body.</td></tr>
+<tr><td class="pr-eq">7xxx</td><td class="pr-dh"><span class="pr-dhv">Zn</span></td><td class="pr-what">Zinc: the strongest group, for aircraft.</td></tr>
+</tbody></table></div>
+
+<p>And this is what happens on top of the bath, if magnesium is in it:</p>
+<div class="pr-rx-wrap"><table class="pr-rx"><thead><tr><th scope="col">Reaction</th><th scope="col">ΔH° (kJ)</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td class="pr-eq">2Mg + O<sub>2</sub> → 2MgO</td><td class="pr-dh"><span class="pr-dhv">≈ −1202</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">Magnesium oxide is the first crystal that forms on a molten alloy<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</td></tr>
+<tr><td class="pr-eq">MgO + Al<sub>2</sub>O<sub>3</sub> → MgAl<sub>2</sub>O<sub>4</sub></td><td class="pr-dh"><span class="pr-dhv">≈ −22</span><span class="pr-dht pr-exo">gives off heat</span></td><td class="pr-what">Later spinel grows. It is hard and sharp and is one of the worst inclusions in thin sheet.</td></tr>
+</tbody></table></div>
+
+<p class="cx-small">ΔH° is the heat of the reaction as written, in kJ, worked out from standard enthalpies of formation at 25 °C<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>. Negative means the reaction gives off heat. At process temperatures the values shift somewhat, but the sign and size hold.</p>
+</section>
+<section class="cx-card pr-closer" id="closer" aria-labelledby="h-closer">
+<h2 id="h-closer"><span class="pr-emo" aria-hidden="true">🔍</span>Look closer</h2>
+<p class="pr-closer-note">Details from research papers on this step. Many come from one plant, one alloy or one computer model, and the text says so.</p>
+<figure class="cx-fig pr-xfig pr-close-fig al-fig"><div class="pr-xfig-scroll"><svg viewBox="0 0 720 238" role="img" aria-label="Three steps to dross: magnesium comes to the surface and forms a thin oxide skin, the skin folds and cracks and fresh metal oxidises, and in the end a crust of oxide holds a lot of trapped metal.">
+<defs><marker id="b5g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-mkg"/></marker><marker id="b5m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pr-tri"/></marker></defs>
+<rect class="al-hotgas" x="24" y="44" width="200" height="120"/><rect class="al-metal" x="24" y="96" width="200" height="68"/><path class="al-oxide" d="M24 96 H224"/><circle class="al-mg" cx="44.0" cy="140.0" r="4"/><path class="pr-arrow-dn" d="M44 132 V104" marker-end="url(#b5m)"/><circle class="al-mg" cx="71.0" cy="130.0" r="4"/><path class="pr-arrow-dn" d="M71 122 V104" marker-end="url(#b5m)"/><circle class="al-mg" cx="98.0" cy="120.0" r="4"/><path class="pr-arrow-dn" d="M98 112 V104" marker-end="url(#b5m)"/><circle class="al-mg" cx="125.0" cy="140.0" r="4"/><path class="pr-arrow-dn" d="M125 132 V104" marker-end="url(#b5m)"/><circle class="al-mg" cx="152.0" cy="130.0" r="4"/><path class="pr-arrow-dn" d="M152 122 V104" marker-end="url(#b5m)"/><circle class="al-mg" cx="179.0" cy="120.0" r="4"/><path class="pr-arrow-dn" d="M179 112 V104" marker-end="url(#b5m)"/><circle class="al-mg" cx="206.0" cy="140.0" r="4"/><path class="pr-arrow-dn" d="M206 132 V104" marker-end="url(#b5m)"/><rect class="pr-zoombox" x="24" y="44" width="200" height="120" rx="4"/><text x="124" y="30" text-anchor="middle"><tspan class="lbl">1 · A thin skin</tspan></text><text x="124" y="184" class="pr-small" text-anchor="middle">magnesium comes to the surface</text><text x="124" y="200" class="pr-small" text-anchor="middle">and oxidises first</text><rect class="al-hotgas" x="260" y="44" width="200" height="120"/><rect class="al-metal" x="260" y="96" width="200" height="68"/><path class="al-oxide" d="M260 96 q12 -2 24 0 t24 2 l8 -13 l10 12 l9 9 l10 -14 l12 5 h14 M384 97 l10 -11 l10 13 l12 -8 l10 10 l12 -3 H460"/><path class="pr-arrow-gas" d="M361 54 V84" marker-end="url(#b5g)"/><path class="pr-arrow-gas" d="M368 54 V84" marker-end="url(#b5g)"/><path class="pr-arrow-gas" d="M375 54 V84" marker-end="url(#b5g)"/><path class="pr-arrow-gas" d="M382 54 V84" marker-end="url(#b5g)"/><rect class="pr-zoombox" x="260" y="44" width="200" height="120" rx="4"/><text x="360" y="30" text-anchor="middle"><tspan class="lbl">2 · The skin breaks</tspan></text><text x="360" y="184" class="pr-small" text-anchor="middle">it folds and cracks, and fresh</text><text x="360" y="200" class="pr-small" text-anchor="middle">metal is laid bare</text><rect class="al-hotgas" x="496" y="44" width="200" height="120"/><rect class="al-metal" x="496" y="96" width="200" height="68"/><path class="al-crust" d="M496 98 V76 Q505 64 514 74 Q523 73 532 81 Q541 68 551 80 Q560 77 569 79 Q578 72 587 78 Q596 67 605 77 Q614 76 623 76 Q632 71 641 75 Q651 66 660 74 Q669 75 678 81 Q687 70 696 80  V108 H496 Z"/><circle class="al-metal" cx="618.1" cy="96.3" r="3"/><circle class="al-metal" cx="649.1" cy="100.7" r="4"/><circle class="al-metal" cx="639.2" cy="100.3" r="5"/><circle class="al-metal" cx="511.2" cy="90.2" r="3"/><circle class="al-metal" cx="675.8" cy="94.3" r="4"/><circle class="al-metal" cx="668.2" cy="82.5" r="5"/><circle class="al-metal" cx="590.4" cy="85.4" r="3"/><circle class="al-metal" cx="603.9" cy="92.6" r="4"/><circle class="al-metal" cx="508.4" cy="84.8" r="5"/><circle class="al-metal" cx="556.3" cy="100.2" r="3"/><circle class="al-metal" cx="643.8" cy="83.5" r="4"/><circle class="al-metal" cx="649.5" cy="83.1" r="5"/><circle class="al-metal" cx="617.1" cy="82.8" r="3"/><circle class="al-metal" cx="506.3" cy="99.2" r="4"/><circle class="al-metal" cx="543.7" cy="84.7" r="5"/><rect class="pr-zoombox" x="496" y="44" width="200" height="120" rx="4"/><text x="596" y="30" text-anchor="middle"><tspan class="lbl">3 · Dross</tspan></text><text x="596" y="184" class="pr-small" text-anchor="middle">a crust of oxide with a lot of</text><text x="596" y="200" class="pr-small" text-anchor="middle">good metal trapped inside</text><text x="30" y="62" class="al-inkt pr-small">furnace gas</text><text x="266" y="152" class="al-inkt pr-small">liquid metal</text><circle class="al-mg" cx="38.0" cy="224.0" r="4"/><text x="48" y="228" class="pr-small">magnesium atoms (very much enlarged)</text><path class="al-oxide" d="M330 224 H362"/><text x="370" y="228" class="pr-small">oxide skin</text>
+</svg></div><figcaption><b>How dross is born.</b> The drawing follows findings on industrial dross and clean laboratory surfaces<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</figcaption></figure>
+<ul class="pr-closer-list">
+<li><b>Only magnesium comes up</b>Surface measurements on molten alloys found magnesium, and only magnesium, collecting at the surface and forming a growing oxide layer<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</li>
+<li><b>A lid helps</b>The same project covered the metal with a reusable physical barrier. In laboratory tests in a small furnace less metal was lost<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</li>
+<li><b>Rich dross is good news</b>It sounds odd, but dross with little metal in it is a bad sign. The metal has not stayed in the furnace, it has burned<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>.</li>
+<li><b>Stirring from below</b>Moving the metal under the surface evens out the heat, so the top does not get too hot. That means less dross and less fuel<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>.</li>
+</ul>
+</section>
+<section class="cx-card" aria-labelledby="h-why">
+<h2 id="h-why"><span class="pr-emo" aria-hidden="true">❓</span>Why it is needed</h2>
+<p>Casting runs for an hour or more without a break, and everything must be the same from the first centimetre to the last. The holding furnace is the buffer that makes this possible. It is also the last chance to correct the recipe.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-out">
+<h2 id="h-out"><span class="pr-emo" aria-hidden="true">♻️</span>What comes out</h2>
+<p>The metal flows through a channel to the <a href="degassing-filtration.html">degasser and filter</a>. The <a href="by-products.html#dross">dross</a> is cooled fast, because it keeps burning if it stays hot.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-today">
+<h2 id="h-today"><span class="pr-emo" aria-hidden="true">🌍</span>Why it matters today</h2>
+<p>Here the two worlds meet. A casthouse can mix low-carbon new metal and scrap, and the footprint of the product follows the mix. That is why buyers now ask not only for the alloy number but also for the recycled share.</p>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page agree with each other?</p>
+<p><b>Does resting help?</b> Stokes’ law, with textbook values for alumina in liquid aluminium: a grain of 50 µm sinks about 1.8 mm a second and needs 6 minutes for a bath 60 cm deep. A grain of 10 µm is 25 times slower and needs more than 2 hours. And a thin, crumpled film of oxide hardly sinks at all. So resting takes out the big dirt, and the fine dirt needs the <a href="degassing-filtration.html">filter</a>.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 24 December 2026 against Crossref and OpenAlex, with papers found through SciSpace, Consensus, Wiley Scholar Gateway and OpenAlex. None is marked as retracted. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">Nadella et al. (2008). Macrosegregation in direct-chill casting of aluminium alloys. Progress in Materials Science, 53, 421. <a href="https://doi.org/10.1016/j.pmatsci.2007.10.001" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Das &amp; Ningileri (2006). Reduction of Oxidative Melt Loss of Aluminum and Its Alloys. U.S. Department of Energy report. <a href="https://doi.org/10.2172/877410" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-3">Syvertsen et al. (2023). Oxidation Study of Al–Mg Alloys in Furnace Atmospheres Using Hydrogen and Methane as Fuel. The Minerals, Metals &amp; Materials Series, p. 936. <a href="https://doi.org/10.1007/978-3-031-22532-1_124" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-4">NIST-JANAF Thermochemical Tables, standard enthalpies of formation (25 °C). Reaction values on these pages are worked out from them. <a href="https://janaf.nist.gov/" target="_blank" rel="noopener noreferrer">janaf.nist.gov ↗</a></li>
+<li id="s-5">Peel et al. (2009). Furnace Operations to Reduce Dross Generation. Materials Science Forum, 630, 45. <a href="https://doi.org/10.4028/www.scientific.net/msf.630.45" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+</ol>
+</section><nav class="cx-next pr-next" aria-label="Previous and next step"><a href="melting-furnace.html">← Melting furnaces</a><a href="degassing-filtration.html">Degassing and filtration →</a></nav>
+  </main>
+  <script src="../concept.js?v=20261224c"></script>
+  <script src="aluminium.js?v=20261225a"></script>
+</body>
+</html>

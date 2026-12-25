@@ -194,6 +194,9 @@
   .pr-io-arrow { width: 34px; margin: 0 auto; transform: rotate(90deg); }
   .pr-io-core { min-height: 0; flex-direction: row; padding: 10px 14px; }
   .pr-io-ico { font-size: 26px; }
+  /* the CO₂ chart shrinks with the page: bigger letters keep it readable */
+  .pr-chart .pr-cat, .pr-chart .pr-val { font-size: 22px; }
+  .pr-chart .pr-tick, .pr-chart .pr-ref text { font-size: 19px; }
   .pr-rx thead { display: none; }
   .pr-rx, .pr-rx tbody, .pr-rx tr, .pr-rx td { display: block; width: auto; }
   .pr-rx tr { padding: 8px 0; border-top: 1px solid var(--line); }

@@ -1,4 +1,5 @@
-// m4metallurgy: the steel plant in 3D, shown when Jerry suits up.
+// m4metallurgy: the plant in 3D, shown when Jerry suits up. This file draws the steel plant; plant3d-al.js draws the
+// aluminium plant with the helpers from here. The switch at the top picks one of them.
 //   Left of Jerry:  primary metallurgy. BF–BOF route (raw materials, crushing and screening, sinter strand and
 //                   pellet disc, blast furnace with stoves, torpedo car, oxygen converter) or EAF route (scrap and
 //                   pellets, DRI shaft furnace, HBI briquetting, electric arc furnace). Both end in the ladle furnace
@@ -412,10 +413,21 @@
   var simTime = 21;
   var route = 'bof', cast = 'cc';
   try { route = localStorage.getItem('m4-plant-route') === 'eaf' ? 'eaf' : 'bof'; cast = localStorage.getItem('m4-plant-cast') === 'ingot' ? 'ingot' : 'cc'; } catch (e) { /* ignore */ }
+  // which metal: the process pages come back with #plant (steel) or #aluminium, else the last choice counts
+  var metal = 'steel', alRoute = 'primary', alCast = 'dc';
+  try {
+    metal = localStorage.getItem('m4-plant-metal') === 'al' ? 'al' : 'steel';
+    alRoute = localStorage.getItem('m4-plant-al-route') === 'recycled' ? 'recycled' : 'primary';
+    alCast = localStorage.getItem('m4-plant-al-cast') === 'trc' ? 'trc' : 'dc';
+  } catch (e) { /* ignore */ }
+  if (location.hash === '#plant') metal = 'steel'; else if (location.hash === '#aluminium') metal = 'al';
 
   // ---------- ground, rails, distant plant ----------
-  var floor = mesh(new THREE.PlaneGeometry(240, 110), M.floor);
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -18); floor.castShadow = false;
+  // the front part (FLOOR_FRONT) only shows in narrow windows and on phones, where the view reaches further down
+  var FLOOR_FRONT = 60, floorGeo = new THREE.PlaneGeometry(240, 110 + FLOOR_FRONT), floorUV = floorGeo.attributes.uv;
+  for (var fu = 0; fu < floorUV.count; fu++) floorUV.setY(fu, 1 - (1 - floorUV.getY(fu)) * (110 + FLOOR_FRONT) / 110);   // same slab size as before
+  var floor = mesh(floorGeo, M.floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -18 + FLOOR_FRONT / 2); floor.castShadow = false;
   world.add(floor);
   [11.5, 13.2].forEach(function (z) { var l = mesh(new THREE.PlaneGeometry(130, 0.18), std(0xe7b416, 0.7, 0), true); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.015, z); l.receiveShadow = true; world.add(l); });
   function rails(parent, a, b) {
@@ -445,6 +457,8 @@
       smoke(G.far, V(c[0], c[2] + 0.4, c[1]), { n: 8, life: 9, rise: 9, spread: 2.2, size: 4.5, opacity: 0.35, windX: 1.2, color: '#d5d9dc' });
     });
   })();
+
+  var farSmokes = smokes.slice();
 
   /* ---------------- primary metallurgy ---------------- */
 
@@ -1659,18 +1673,50 @@
     slageaf: { box: [[-15.0, 0, 3.3], [-11.6, 4.3, 5.9]], name: 'EAF slag', label: 'Foamy slag runs out of the slag door', pop: 'p3-slag-eaf', only: 'eaf' },
     dusteaf: { box: [[-16.9, 0, -14.2], [-9.9, 15.4, -10.6]], name: 'Fume & dust', label: 'Baghouse catches zinc-rich dust', pop: 'p3-dust-eaf', only: 'eaf' }
   };
-  var tagEls = {};
-  Array.prototype.forEach.call(box.querySelectorAll('.p3-tag'), function (el) {
-    var key = el.getAttribute('data-p3');
-    if (TAGS[key]) { tagEls[key] = el; TAGS[key].el = el; TAGS[key].nameEl = el.querySelector('.p3-name'); }
-  });
+  function linkTags() {
+    Array.prototype.forEach.call(box.querySelectorAll('.p3-tag'), function (el) {
+      var tg = TAGS[el.getAttribute('data-p3')];
+      if (tg) { tg.el = el; tg.nameEl = el.querySelector('.p3-name'); }
+      else el.hidden = true;                 // a machine of the plant that isn't built yet
+    });
+  }
+
+  /* ---------- the aluminium plant (plant3d-al.js), built the first time it is chosen ---------- */
+  var al = null, alLists = null;
+  function buildAl() {
+    if (al || !window.M4AluminiumPlant) return;
+    // the helpers write moving things into these lists: give the aluminium plant lists of its own
+    var keep = [streams, smokes, sparkSets, conveyors, gasFlows];
+    streams = []; smokes = []; sparkSets = []; conveyors = []; gasFlows = [];
+    al = window.M4AluminiumPlant({
+      THREE: THREE, V: V, rnd: rnd, rr: rr, clamp01: clamp01, ss: ss, seg: seg, frac: frac, lerp: lerp, track: track, track1: track1, flick: flick,
+      std: std, hot: hot, M: M, mesh: mesh, put: put, boxM: boxM, cylM: cylM, beam: beam, pipe: pipe, railing: railing, between: between, lathe: lathe,
+      sprite: sprite, setGlow: setGlow, makeStream: makeStream, setStream: setStream, smoke: smoke, sparks: sparks, conveyor: conveyor, pile: pile,
+      gasPipe: gasPipe, stackBands: stackBands, makeCanvas: makeCanvas, tex: tex, noisy: noisy, PUFF: PUFF, UNIT_BOX: UNIT_BOX, UNIT_CYL: UNIT_CYL, CYCLE: CYCLE
+    });
+    alLists = { smokes: smokes, sparkSets: sparkSets, conveyors: conveyors, gasFlows: gasFlows };
+    streams = keep[0]; smokes = keep[1]; sparkSets = keep[2]; conveyors = keep[3]; gasFlows = keep[4];
+    Object.keys(al.groups).forEach(function (k) { world.add(al.groups[k]); });
+    Object.keys(al.TAGS).forEach(function (k) { TAGS[k] = al.TAGS[k]; TAGS[k].metal = 'al'; });
+    Object.keys(al.BELOW).forEach(function (k) { BELOW[k] = 1; });
+    Object.keys(al.BESIDE).forEach(function (k) { BESIDE[k] = 1; });
+    linkTags();
+  }
+  function updateAl(time) {
+    alLists.conveyors.forEach(function (c) { updateConveyor(c, time); });
+    alLists.gasFlows.forEach(function (f) { f.t.offset.y = -frac(time * 0.9); });
+    al.update(time);
+    alLists.smokes.forEach(function (e) { updateSmoke(e, time); });
+    alLists.sparkSets.forEach(function (e) { updateSparks(e, time); });
+    farSmokes.forEach(function (e) { updateSmoke(e, time); });         // the chimneys in the haze belong to both plants
+  }
   function pick(v) { return v && typeof v === 'object' && !Array.isArray(v) && (v.bof || v.eaf) ? v[route] : v; }
   var corners = [];
   for (var cI = 0; cI < 8; cI++) corners.push(V(0, 0, 0));
   function applyTags() {
     Object.keys(TAGS).forEach(function (key) {
       var tg = TAGS[key]; if (!tg.el) return;
-      var show = (!tg.only || tg.only === route) && (!tg.cast || tg.cast === cast);
+      var isAl = metal === 'al', show = (tg.metal === 'al') === isAl && (!tg.only || tg.only === (isAl ? alRoute : route)) && (!tg.cast || tg.cast === (isAl ? alCast : cast));
       tg.el.hidden = !show;
       tg.cur = pick(tg.box);
       var name = pick(tg.name), label = pick(tg.label), pop = pick(tg.pop);
@@ -1726,28 +1772,52 @@
   }
 
   function applyRoute() {
-    G.bf.visible = route === 'bof'; G.eaf.visible = route === 'eaf';
-    G.cc.visible = cast === 'cc'; G.ingot.visible = cast === 'ingot';
-    Array.prototype.forEach.call(box.querySelectorAll('[data-route]'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-route') === route)); });
-    Array.prototype.forEach.call(box.querySelectorAll('[data-cast]'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-cast') === cast)); });
-    box.setAttribute('data-route', route); box.setAttribute('data-cast', cast);
+    var isAl = metal === 'al';
+    if (isAl) {
+      buildAl();
+      if (!al) { metal = 'steel'; isAl = false; } else al.set(alRoute, alCast);
+    }
+    G.both.visible = !isAl;
+    G.bf.visible = !isAl && route === 'bof'; G.eaf.visible = !isAl && route === 'eaf';
+    G.cc.visible = !isAl && cast === 'cc'; G.ingot.visible = !isAl && cast === 'ingot';
+    if (al) { al.groups.both.visible = isAl; if (!isAl) ['prim', 'rec', 'dc', 'trc'].forEach(function (k) { al.groups[k].visible = false; }); }
+    SWITCHES.forEach(function (sw) {
+      Array.prototype.forEach.call(box.querySelectorAll('button[' + sw[0] + ']'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute(sw[0]) === sw[1]())); });
+    });
+    box.setAttribute('data-metal', metal);
     applyTags();
   }
-  function switchTo(r, c) {
-    if (r === route && c === cast) return;
+  // the switches at the top: attribute of the button, what is chosen now, how to choose, where the browser remembers it
+  var SWITCHES = [
+    ['data-metal', function () { return metal; }, function (v) { metal = v; }, 'm4-plant-metal'],
+    ['data-route', function () { return route; }, function (v) { route = v; }, 'm4-plant-route'],
+    ['data-cast', function () { return cast; }, function (v) { cast = v; }, 'm4-plant-cast'],
+    ['data-al-route', function () { return alRoute; }, function (v) { alRoute = v; }, 'm4-plant-al-route'],
+    ['data-al-cast', function () { return alCast; }, function (v) { alCast = v; }, 'm4-plant-al-cast']
+  ];
+  function choose(sw, value) {
+    if (sw[1]() === value) return;
     box.classList.add('p3-switching');
     setTimeout(function () {
-      route = r; cast = c;
-      try { localStorage.setItem('m4-plant-route', route); localStorage.setItem('m4-plant-cast', cast); } catch (e) { /* ignore */ }
-      applyRoute(); renderOnce();
+      sw[2](value);
+      try { localStorage.setItem(sw[3], value); } catch (e) { /* ignore */ }
+      var first = metal === 'al' && !al;
+      applyRoute();
+      if (first) applyTheme(); else renderOnce();    // new materials take the light or dark setting too
       box.classList.remove('p3-switching');
     }, reduceMotion ? 0 : 180);
   }
-  Array.prototype.forEach.call(box.querySelectorAll('[data-route]'), function (b) {
-    b.addEventListener('click', function (ev) { ev.stopPropagation(); switchTo(b.getAttribute('data-route'), cast); });
-  });
-  Array.prototype.forEach.call(box.querySelectorAll('[data-cast]'), function (b) {
-    b.addEventListener('click', function (ev) { ev.stopPropagation(); switchTo(route, b.getAttribute('data-cast')); });
+  SWITCHES.forEach(function (sw) {
+    var btns = Array.prototype.slice.call(box.querySelectorAll('button[' + sw[0] + ']'));
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); choose(sw, b.getAttribute(sw[0])); });
+      b.addEventListener('keydown', function (ev) {                                        // arrow keys move between the choices
+        var d = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 0;
+        if (!d) return;
+        ev.preventDefault();
+        var o = btns[(i + d + btns.length) % btns.length]; o.focus(); choose(sw, o.getAttribute(sw[0]));
+      });
+    });
   });
 
   /* ======================================================================
@@ -1809,7 +1879,8 @@
   var running = false, raf = 0, last = 0;
   function renderOnce() {
     if (!W) return;
-    placeCamera(); update(simTime); renderer.render(world, camera); placeTags();
+    placeCamera(); if (metal === 'al') updateAl(simTime); else update(simTime);
+    renderer.render(world, camera); placeTags();
   }
   function frame(now) {
     raf = 0;
@@ -1831,6 +1902,7 @@
   else window.addEventListener('resize', resize);
   renderer.domElement.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); fail(); });
 
+  linkTags();
   applyRoute();
   applyTheme();
   resize();

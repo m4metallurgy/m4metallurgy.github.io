@@ -1,0 +1,103 @@
+/* Aluminium pages (aluminium/*.html). Loads after process.css and only adds the colours of the drawings. */
+.al-page .pr-route-name { width: 110px; }
+@media (min-width: 721px) { .al-page .pr-route { align-items: baseline; } .al-page .pr-route ol { flex-wrap: wrap; row-gap: 7px; overflow-x: visible; } }
+@media (min-width: 721px) { .pr-rx.al-two .pr-eq { width: 22%; } }
+.al-fig .al-metal { fill: #c9d2da; }
+.al-fig .al-solid { fill: #a3adb8; }
+.al-fig .al-edge { stroke: #4b525c; stroke-width: 1.2; }
+.al-fig .al-mush { fill: #dcc3ae; }
+.al-fig .al-bath { fill: #ffab5c; }
+.al-fig .al-crust { fill: #8d7f74; }
+.al-fig .al-ledge { fill: #b79c86; }
+.al-fig .al-carbon { fill: #45403c; }
+.al-fig .al-alumina { fill: #fffdf8; stroke: #8f867b; stroke-width: 1.2; stroke-linejoin: round; }
+.al-fig .al-bx { fill: #b5563a; }
+.al-fig .al-mud { fill: #a4452e; }
+.al-fig .al-mudlite { fill: #dfae9c; }
+.al-fig .al-floc { fill: #a4452e; }
+.al-fig .al-liq { fill: #cfe4ee; }
+.al-fig .al-slurry { fill: #cd8a72; }
+.al-fig .al-ball { fill: #8e96a3; stroke: #3f464f; stroke-width: 1.2; }
+.al-fig .al-inside { fill: #f3ede4; }
+.al-fig .al-refr { fill: #d0a88b; }
+.al-fig .al-shell { fill: #66707c; }
+.al-fig .al-rod { fill: #aab4bf; stroke: #4b525c; stroke-width: 1; }
+.al-fig .al-hood { fill: #e3e8ed; }
+.al-fig .al-gasbox { fill: #dfe6ee; stroke: #6f86a6; stroke-width: 1.5; }
+.al-fig .al-on { fill: #fff; font-weight: 700; }
+.al-fig .al-inkt { fill: #1f1b17; }
+.al-fig .al-dash { fill: none; stroke: #b5563a; stroke-width: 2; stroke-dasharray: 5 4; }
+.al-fig .al-none { fill: none; }
+.al-fig .al-line { fill: var(--line); }
+.al-fig .al-hotbox { fill: #ffd9c2; stroke: #e8590c; stroke-width: 2; }
+.al-fig .al-warmbox { fill: #ffeccb; stroke: #d9902f; stroke-width: 2; }
+.al-fig .al-coolbox { fill: #d6e9f8; stroke: #3b8fd6; stroke-width: 2; }
+.al-fig .al-hotbody { fill: #d9642a; stroke: #7a3c06; stroke-width: 2; }
+.al-fig .al-warmbody { fill: #f6c27a; stroke: #7a5a26; stroke-width: 2; }
+.al-fig .al-coolbody { fill: #cfe4ee; stroke: #49708f; stroke-width: 2; }
+.al-fig .al-duct { fill: none; stroke: #b9c4d0; stroke-width: 8; stroke-linejoin: round; }
+.al-fig .al-flame { fill: #ffd43b; stroke: #e8590c; stroke-width: 2; stroke-linejoin: round; }
+.al-fig .al-weir { fill: #cfe4ee; stroke: var(--ink); stroke-width: 2.5; }
+.al-fig .al-steelbar { fill: #66707c; }
+.al-fig .al-rake { fill: none; stroke: #3f464f; stroke-width: 5; stroke-linecap: round; }
+.al-fig .al-rake2 { fill: none; stroke: #3f464f; stroke-width: 2.5; stroke-linecap: round; }
+.al-fig .al-slot { fill: var(--card); }
+.al-fig .al-dashline { fill: none; stroke: #ffb45a; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.al-fig .al-grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.al-fig .al-barfill { fill: #3f6c99; }
+.al-fig .al-barlite { fill: #9dbbd9; }
+.al-fig .al-w1 { fill: none; stroke: #c2410c; stroke-width: 2.5; stroke-linejoin: round; }
+.al-fig .al-w2 { fill: none; stroke: #1f6fb2; stroke-width: 2.5; }
+.al-fig .al-w3 { fill: none; stroke: #2f9e44; stroke-width: 2.5; }
+.al-fig .al-arrow-al { fill: none; stroke: #c99700; stroke-width: 4; stroke-linecap: round; }
+.al-fig .al-mka { fill: #c99700; }
+.al-fig .al-arrow-keep { fill: none; stroke: #5b2a05; stroke-width: 2.5; stroke-linecap: round; }
+.al-fig .al-mkk { fill: #5b2a05; }
+.al-fig .al-drop { fill: #c9d2da; stroke: #4b525c; stroke-width: .8; }
+.al-fig .al-pipe { fill: none; stroke: #66707c; stroke-width: 20; }
+.al-fig .al-pipein { fill: none; stroke: #c9d2da; stroke-width: 12; }
+.al-fig .al-stream { fill: none; stroke: #c9d2da; stroke-width: 11; }
+.al-fig .al-belt { fill: none; stroke: #3d3a38; stroke-width: 6; }
+.al-fig .al-n { fill: #d9480f; }
+.al-fig .al-s { fill: #1f6fb2; }
+.al-fig .al-plastic { fill: #74b816; stroke: #3f6a08; stroke-width: 1.2; }
+.al-fig .al-traj { fill: none; stroke: #66707c; stroke-width: 2; stroke-dasharray: 6 5; }
+.al-fig .al-traj2 { fill: none; stroke: #5c940d; stroke-width: 2; stroke-dasharray: 6 5; }
+.al-fig .al-paint { fill: #e64980; stroke: #7c1d42; stroke-width: 1.2; }
+.al-fig .al-char { fill: #5a524c; stroke: #2b2622; stroke-width: 1.2; }
+.al-fig .al-hotgas { fill: #ffe2cc; }
+.al-fig .al-warmgas { fill: #fff0da; }
+.al-fig .al-salt { fill: #f2b8c6; }
+.al-fig .al-saltdrop { fill: #f2b8c6; stroke: #a85b70; stroke-width: .8; }
+.al-fig .al-oxide { fill: none; stroke: #5b4636; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.al-fig .al-mg { fill: #f08c00; stroke: #7a4a00; stroke-width: 1; }
+.al-fig .al-foam { fill: #e6d2b5; stroke: #8f7a58; stroke-width: 1.5; }
+.al-fig .al-pore { fill: #c9d2da; }
+.al-fig .al-rodwire { fill: none; stroke: #7f8896; stroke-width: 4; }
+.al-fig .al-coil { fill: #7f8896; stroke: #3f464f; stroke-width: 1.5; }
+.al-fig .al-jet { fill: none; stroke: #3b8fd6; stroke-width: 5; stroke-linecap: round; }
+.al-fig .al-film { fill: none; stroke: #6db6f2; stroke-width: 5; stroke-linecap: round; }
+.al-fig .al-grain { fill: #dfe5ea; }
+.al-fig .al-seg { fill: none; stroke: #b7c0ca; stroke-width: 6; stroke-linecap: round; }
+.al-fig .al-plate { fill: none; stroke: #2b2622; stroke-width: 3; stroke-linecap: square; }
+.al-fig .al-ball2 { fill: #2b2622; }
+.al-fig .al-mgsi { fill: #1f6fb2; }
+.al-fig .al-rollin { fill: #8b95a1; }
+[data-theme="dark"] .al-fig .al-hotbox { fill: #4d2a18; }
+[data-theme="dark"] .al-fig .al-warmbox { fill: #473517; }
+[data-theme="dark"] .al-fig .al-coolbox { fill: #1d3550; }
+[data-theme="dark"] .al-fig .al-hood { fill: #333c46; }
+[data-theme="dark"] .al-fig .al-weir { stroke: #e9e1d5; }
+[data-theme="dark"] .al-fig .al-duct { stroke: #5a6673; }
+[data-theme="dark"] .al-fig .al-barfill { fill: #6f9fd2; }
+[data-theme="dark"] .al-fig .al-barlite { fill: #38597b; }
+[data-theme="dark"] .al-fig .al-w1 { stroke: #ff9a5c; }
+[data-theme="dark"] .al-fig .al-w2 { stroke: #74b3ea; }
+[data-theme="dark"] .al-fig .al-w3 { stroke: #69c17a; }
+[data-theme="dark"] .al-fig .al-belt { stroke: #a39a90; }
+[data-theme="dark"] .al-fig .al-traj { stroke: #aab4bf; }
+[data-theme="dark"] .al-fig .al-traj2 { stroke: #94c94a; }
+[data-theme="dark"] .al-fig .pr-arrow-dark { stroke: #ffc9a3; }
+[data-theme="dark"] .al-fig .pr-mkd { fill: #ffc9a3; }
+/* two ranges in one table cell, wide first column for minerals and alloys */
+.al-page .pr-rx .pr-dhv small { font-weight: 400; color: var(--muted); }
