@@ -1765,11 +1765,21 @@
       var cy = down ? Math.min(h - ch - 4, maxY + 3) : Math.max(44, minY - ch - 3);
       if (BESIDE[key]) { cx = Math.min(w - cw - 6, maxX + 6); cy = Math.max(44, (minY + maxY) / 2 - ch / 2); }
       for (var k = 0, o; k < 6 && (o = hits(cx, cy, cw, ch)); k++) cy = down ? o[1] + o[3] + 2 : o[1] - ch - 2;
-      placed.push([cx, cy, cw, ch]);
+      placed.push([cx, cy, cw, ch]); tg.chip = placed[placed.length - 1];
       tg.nameEl.style.setProperty('left', (cx - minX).toFixed(1) + 'px');
       tg.nameEl.style.setProperty('top', (cy - minY).toFixed(1) + 'px');
     });
   }
+
+  // a click on a name opens its own machine, also where the box of a smaller machine lies over the name
+  box.addEventListener('click', function (ev) {
+    var on = ev.target.closest && ev.target.closest('.p3-tag'); if (!on) return;
+    var r = box.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    var own = Object.keys(TAGS).filter(function (k) {
+      var c = TAGS[k].chip; return c && TAGS[k].el && !TAGS[k].el.hidden && x > c[0] && x < c[0] + c[2] && y > c[1] && y < c[1] + c[3];
+    })[0];
+    if (own && TAGS[own].el !== on) { ev.stopPropagation(); TAGS[own].el.click(); }
+  }, true);
 
   function applyRoute() {
     var isAl = metal === 'al';
