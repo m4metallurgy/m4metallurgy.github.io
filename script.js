@@ -331,6 +331,48 @@
   btn.addEventListener('focus', function () { showLabel(btn); });
   btn.addEventListener('blur', hideLabel);
 
+  /* ---------- phones: the names as a list to tap, under the picture ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tap]'), function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();                       // else this same click would close the pop-up again
+      var hot = scene.querySelector('.hot[data-pop="' + b.getAttribute('data-tap') + '"]');
+      if (hot) openPop(hot);
+      if (mode() === 'plant') scene.scrollIntoView({ block: 'start' });
+    });
+  });
+  document.querySelector('.taps-back').addEventListener('click', function () {
+    setMode('office');
+    scene.scrollIntoView({ block: 'start' });
+  });
+  // the plant's list follows its switches (steel or aluminium, route, casting): plant3d.js sets data-pop and hidden on the machines
+  var tapList = document.querySelector('.taps-list'), tapTimer = 0;
+  function fillTaps() {
+    var groups = [['Making the metal', []], ['Casting and shaping', []], ['What else comes out', []]];
+    Array.prototype.forEach.call(scene.querySelectorAll('.p3-tag:not([hidden])'), function (m) {
+      var tpl = document.getElementById('pop-' + m.getAttribute('data-pop'));
+      var link = tpl && tpl.content.querySelector('.pop-btn');
+      if (link) groups[m.classList.contains('p3-by') ? 2 : m.hasAttribute('data-cast') ? 1 : 0][1].push([m.querySelector('.p3-name').textContent, link.getAttribute('href')]);
+    });
+    tapList.textContent = '';
+    groups.forEach(function (g, i) {
+      if (!g[1].length) return;
+      var h = document.createElement('h2'), ul = document.createElement('ul');
+      h.textContent = g[0];
+      if (i === 2) ul.className = 'taps-by';
+      g[1].forEach(function (x) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = x[1]; a.textContent = x[0];
+        li.appendChild(a); ul.appendChild(li);
+      });
+      tapList.appendChild(h); tapList.appendChild(ul);
+    });
+  }
+  var machines = scene.querySelector('.p3-tags');
+  if (machines) new MutationObserver(function () {
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(fillTaps, 30);
+  }).observe(machines, { attributes: true, attributeFilter: ['data-pop', 'hidden'], subtree: true });
+
   /* ---------- the hanging lamp swings when you click it ---------- */
   function swingLamp(el) {
     if (reduceMotion) return;

@@ -16,7 +16,7 @@
 .ms-drop:hover, .ms-drop.over, .ms-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); }
 .ms-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .ms-drop-icon { font-size: 34px; line-height: 1; }
-.ms-drop b { color: var(--accent); }
+.ms-drop b { color: var(--accent-text); }
 
 .ms-status { min-height: 1.5em; margin: 0 0 16px; font: 600 15px/1.5 var(--sans); color: var(--muted); }
 .ms-status.err, .ms-audio-status.err { color: #c92a2a; }
@@ -29,7 +29,7 @@
   padding: 8px 16px;
   border: 2.5px solid var(--ink);
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font: 700 14px var(--sans);
   text-decoration: none;
@@ -56,12 +56,12 @@
 .ms-more {
   margin-top: 4px; padding: 2px 0;
   border: 0; background: none;
-  color: var(--accent); font: 700 14px var(--sans);
+  color: var(--accent-text); font: 700 14px var(--sans);
   text-decoration: underline; text-underline-offset: 3px;
   cursor: pointer;
 }
 .ms-more:focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
-.ms-list b { color: var(--accent); }
+.ms-list b { color: var(--accent-text); }
 .ms-abbr { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 0; }
 .ms-abbr dt { font: 700 15px/1.6 var(--sans); }
 .ms-abbr dd { margin: 0; }

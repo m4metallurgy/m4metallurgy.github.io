@@ -6,14 +6,25 @@
   <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex, nofollow">
   <title>The Ellingham diagram · m4metallurgy</title>
+  <meta name="description" content="Interactive Ellingham diagram: which oxides are stable from room temperature to 2200 °C, and what can reduce them, with oxygen pressure and gas ratios.">
+  <link rel="canonical" href="https://m4metallurgy.github.io/ellingham.html">
+  <meta property="og:site_name" content="m4metallurgy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Ellingham diagram">
+  <meta property="og:description" content="Interactive Ellingham diagram: which oxides are stable from room temperature to 2200 °C, and what can reduce them, with oxygen pressure and gas ratios.">
+  <meta property="og:url" content="https://m4metallurgy.github.io/ellingham.html">
+  <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="claude:search" content="An interactive Ellingham diagram of metal oxide stability from 0 to 2200 °C, drawn from NIST-JANAF and USGS thermochemical data. Hover the chart to read ΔG°, oxygen pressure and H₂/H₂O or CO/CO₂ ratios; type a reducing agent and an oxide to see whether, and above what temperature, it can reduce it. Also known as a Richardson–Ellingham diagram or oxide stability chart.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261215b">
-  <link rel="stylesheet" href="fe-c.css?v=20261215b">
+  <link rel="stylesheet" href="styles.css?v=20261225g">
+  <link rel="stylesheet" href="fe-c.css?v=20261225g">
   <link rel="stylesheet" href="ellingham.css?v=20261215b">
-  <script src="theme.js?v=20261215b"></script>
+  <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
   <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
@@ -27,7 +38,7 @@
       <h1>The Ellingham diagram</h1>
       <p class="fc-lede">Which oxides are stable, and what can take their oxygen away? This one chart answers both, from room temperature to 2200 °C.
         Each line is the standard Gibbs energy of making an oxide from its metal and one mole of oxygen gas: the lower the line, the more stable the oxide.
-        Hover the chart to read it, click a line to test it in the calculator, and hover any table row to light it up.</p>
+        <span class="if-mouse">Hover the chart to read it, click a line to test it in the calculator, and hover any table row to light it up.</span><span class="if-touch">Tap the chart to read it, tap the same line again to test it in the calculator, and tap any table row to light it up.</span></p>
     </header>
 
     <div class="fc-grid">
@@ -41,7 +52,8 @@
               <button type="button" data-show="po2" aria-pressed="false">p<sub>O₂</sub> lines</button>
             </div>
           </div>
-          <p class="fc-read el-read" aria-live="polite">Hover the chart: it gives the temperature, the reaction, and the oxygen pressure and gas ratios in equilibrium with it.</p>
+          <p class="fc-read el-read" aria-live="polite"><span class="if-mouse">Hover</span><span class="if-touch">Tap</span> the chart: it gives the temperature, the reaction, and the oxygen pressure and gas ratios in equilibrium with it.</p>
+          <p class="fc-small fc-swipe">Swipe the diagram sideways to see the rest.</p>
           <div class="fc-scroll">
             <svg id="el-main" class="fc-svg" viewBox="0 0 900 690" role="img"
                  aria-label="Ellingham diagram: standard Gibbs energy of oxide formation per mole of oxygen, from minus 1300 to plus 100 kJ, against temperature from 0 to 2200 degrees Celsius, for copper, lead, nickel, cobalt, iron, zinc, chromium, manganese, silicon, titanium, aluminium, magnesium and calcium, with the carbon, carbon monoxide and hydrogen lines."></svg>
@@ -196,6 +208,15 @@
           </div>
         </section>
 
+        <section class="fc-card" aria-labelledby="h-plant">
+          <h2 id="h-plant">See it in the plant</h2>
+          <ul class="tt-list">
+            <li><a href="process/blast-furnace.html"><b>Blast furnace →</b></a> Carbon and carbon monoxide take the oxygen from iron ore.</li>
+            <li><a href="process/dri-shaft-furnace.html"><b>DRI shaft furnace →</b></a> Hydrogen and carbon monoxide do it without melting the iron.</li>
+            <li><a href="aluminium/electrolysis.html"><b>Aluminium electrolysis →</b></a> Carbon alone would need far too much heat, so electricity does the work.</li>
+          </ul>
+        </section>
+
         <!-- ============ line data ============ -->
         <section class="fc-card" aria-labelledby="h-data">
           <h2 id="h-data">The numbers behind every line</h2>
@@ -265,7 +286,7 @@
     </div>
   </main>
 
-  <script src="ellingham-data.js?v=20261215b"></script>
-  <script src="ellingham.js?v=20261215b"></script>
+  <script src="ellingham-data.js?v=20261224a"></script>
+  <script src="ellingham.js?v=20261225g"></script>
 </body>
 </html>

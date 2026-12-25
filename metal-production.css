@@ -2,16 +2,16 @@
    Colours, fonts and cards come from styles.css and concept.css. Chart colours are checked for colour-blind safety. */
 .mp {
   --mp-bar: #257de0;
-  --mp-seg-1: #257de0;
-  --mp-seg-2: #f47230;
+  --mp-seg-1: #1f74d6;
+  --mp-seg-2: #cc4a0a;
   --mp-seg-3: #00b894;
   --mp-track: #efe7db;
   --mp-ink-2: #6b6259;
 }
 [data-theme="dark"] .mp {
   --mp-bar: #338ced;
-  --mp-seg-1: #338ced;
-  --mp-seg-2: #e76624;
+  --mp-seg-1: #1f74d6;
+  --mp-seg-2: #cc4a0a;
   --mp-seg-3: #00a888;
   --mp-track: #34302a;
   --mp-ink-2: #a1968a;

@@ -150,7 +150,7 @@
 /* Test yourself: a plain list with openable answers, turned into one question at a time by aluminium.js */
 .al-q-jump { margin: 12px 0 0; }
 .al-q-jump a { display: inline-block; padding: 7px 15px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: 600 14px/1.35 var(--sans); text-decoration: none; }
-.al-q-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.al-q-jump a:hover { border-color: var(--accent); color: var(--accent-text); }
 .al-q-jump a:focus-visible { outline: 3px dashed var(--hl); outline-offset: 2px; }
 .al-quiz .al-q-text { margin: 0 0 12px; font: 700 18px/1.4 var(--sans); color: var(--text); }
 .al-quiz .al-q-text:focus { outline: none; }

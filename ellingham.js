@@ -338,15 +338,25 @@
     const what = n ? '<b>' + fmtLine(n.id, T) + '</b>: ΔG° = ' + kj(n.G) + ' per mol O₂. In equilibrium with it: '
       : 'ΔG = ' + kj(Gc) + ' per mol O₂ here, which means ';
     read.innerHTML = head + what + 'p<sub>O₂</sub> = ' + pow10(pot.logp) + ' bar, H₂/H₂O = ' + num(pot.h2) + ', CO/CO₂ = ' + num(pot.co) +
-      (n ? '' : '. Move onto a line to read it.');
+      (n ? '' : (lastType === 'touch' ? '. Tap a line to read it.' : '. Move onto a line to read it.'));
     svg.style.cursor = n ? 'pointer' : 'crosshair';
     drawHover();
   }
   function onLeave() { hover = null; hoverG.remove(); read.innerHTML = readDefault; }
-  svg.addEventListener('pointermove', onMove);
-  svg.addEventListener('pointerleave', onLeave);
+  let lastType = 'mouse', armed = null;
+  svg.addEventListener('pointerdown', function (e) { lastType = e.pointerType; });
+  svg.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') onMove(e); });
+  svg.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') onLeave(); });
   // clicking a line puts it in the calculator as the oxide to reduce (a gas line goes in as the reducer)
-  svg.addEventListener('click', function () {
+  svg.addEventListener('click', function (e) {
+    if (lastType === 'touch') {
+      // no hover on touch: the first tap reads the chart, a second tap on the same line tests it
+      onMove(e);
+      const id = hover && hover.id, again = id && id === armed;
+      armed = id;
+      if (!again) return;
+      armed = null;
+    }
     if (!hover || !hover.id) return;
     const id = hover.id === 'C-CO' || hover.id === 'C-CO2' ? 'C' : hover.id;
     if (REDUCERS.indexOf(id) > -1 && OXIDES.indexOf(id) < 0) inRed.value = nameOf(id);

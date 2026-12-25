@@ -6,12 +6,23 @@
   <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex, nofollow">
   <title>TTT and CCT diagrams · m4metallurgy</title>
+  <meta name="description" content="Interactive TTT and CCT diagrams for three carbon steels: hold or cool a sample and see pearlite, bainite or martensite form, with the hardness you get.">
+  <link rel="canonical" href="https://m4metallurgy.github.io/ttt-cct.html">
+  <meta property="og:site_name" content="m4metallurgy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TTT and CCT diagrams">
+  <meta property="og:description" content="Interactive TTT and CCT diagrams for three carbon steels: hold or cool a sample and see pearlite, bainite or martensite form, with the hardness you get.">
+  <meta property="og:url" content="https://m4metallurgy.github.io/ttt-cct.html">
+  <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261215b">
-  <link rel="stylesheet" href="fe-c.css?v=20261215b">
-  <script src="theme.js?v=20261215b"></script>
+  <link rel="stylesheet" href="styles.css?v=20261225g">
+  <link rel="stylesheet" href="fe-c.css?v=20261225g">
+  <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
   <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
@@ -24,7 +35,7 @@
       <a class="fc-back" href="index.html">← m4metallurgy</a> · <a class="fc-back" href="concepts.html">All concepts</a>
       <h1>TTT and CCT diagrams</h1>
       <p class="fc-lede">The <a href="fe-c.html">iron–carbon phase diagram</a> says what forms with endless time. These two say what forms when there isn't: how fast austenite turns into pearlite, bainite or martensite below 727 °C.
-        Shown for three plain-carbon steels: 0.45 % C (like 1045), eutectoid 0.8 % C (like 1080) and 0.95 % C (like 1095). Click the diagram to hold or cool a sample, see what you get and how hard it is, then temper it or quench a whole bar.</p>
+        Shown for three plain-carbon steels: 0.45 % C (like 1045), eutectoid 0.8 % C (like 1080) and 0.95 % C (like 1095). <span class="if-mouse">Click</span><span class="if-touch">Tap</span> the diagram to hold or cool a sample, see what you get and how hard it is, then temper it or quench a whole bar.</p>
     </header>
 
     <div class="fc-grid">
@@ -37,6 +48,7 @@
             </div>
             <p class="fc-read">Hover to read time and temperature · click to set the treatment</p>
           </div>
+          <p class="fc-small fc-swipe">Swipe the diagram sideways to see the rest.</p>
           <div class="fc-scroll">
             <svg id="tt-main" class="fc-svg" viewBox="0 0 900 640" role="img"
                  aria-label="Time-temperature-transformation diagram for eutectoid steel: temperature from 0 to 800 °C against time from 0.1 seconds to 100,000 seconds on a log scale. The pearlite and bainite C-curve has its nose near 550 °C and 1 second; martensite starts at about 220 °C."></svg>
@@ -154,7 +166,7 @@
           </div>
           <figure class="fc-amtfig">
             <svg class="fc-amt tt-prof" viewBox="0 0 420 168" role="img" aria-label="Hardness across the bar, from surface to centre to surface"></svg>
-            <figcaption>Hardness across the bar. Hover to read each depth.</figcaption>
+            <figcaption>Hardness across the bar. <span class="if-mouse">Hover</span><span class="if-touch">Tap</span> to read each depth.</figcaption>
           </figure>
           <p class="fc-final tt-bnote" aria-live="polite"></p>
           <p class="fc-small">H is the Grossmann quench severity: higher is a harsher quench. The bar's heat flow is worked out across its radius with the hot-austenite diffusivity, about 5 mm²/s; latent heat and the bar's ends are left out.
@@ -320,12 +332,13 @@
           <ul class="tt-list">
             <li><a href="fe-c.html"><b>← The iron–carbon phase diagram</b></a> Where A₁ (727 °C) and the eutectoid 0.77 % C come from, and what forms when steel cools slowly enough for equilibrium.</li>
             <li><a href="heat-treatment.html"><b>Heat treatment: quench and temper →</b></a> Turning the martensite you get here into a tough, usable part.</li>
+            <li><a href="process/hot-rolling.html"><b>Hot rolling mill →</b></a> Here the rolls make the steel thin and its crystals small.</li>
           </ul>
         </section>
       </div>
     </div>
   </main>
 
-  <script src="ttt-cct.js?v=20261215b"></script>
+  <script src="ttt-cct.js?v=20261225g"></script>
 </body>
 </html>

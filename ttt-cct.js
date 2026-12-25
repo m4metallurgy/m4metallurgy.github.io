@@ -652,7 +652,7 @@
   }
   prof.addEventListener('pointermove', profAt);
   prof.addEventListener('pointerdown', profAt);
-  prof.addEventListener('pointerleave', function () { profHover = null; if (st.bar) drawProfile(st.bar.nodes, st.bar.d); });
+  prof.addEventListener('pointerleave', function (e) { if (e.pointerType === 'touch') return; profHover = null; if (st.bar) drawProfile(st.bar.nodes, st.bar.d); });
   bd.addEventListener('input', function () { updateBar(); });
   bq.addEventListener('change', function () { updateBar(); });
   bshow.addEventListener('change', function () { st.barOn = bshow.checked; if (st.barOn) setMode('cct'); else render(); });
@@ -776,7 +776,7 @@
   });
 
   // hover reads the diagram; click or drag sets the hold (TTT) or the cooling rate through that point (CCT)
-  const read = document.querySelector('.fc-read'), readDefault = read.textContent;
+  const read = document.querySelector('.fc-read'), readDefault = window.matchMedia('(hover: none)').matches ? 'Tap to set the treatment and read time and temperature' : read.textContent;
   // keep the readout one height, or the diagram below it would move under the pointer
   const LONGEST = '10.0 days · 888 °C · 100 % transformed to ferrite + very fine pearlite + upper bainite';
   function say(sx) {
@@ -881,7 +881,7 @@
         { kind: kind, msg: long ? 'The hold ends right of the finish line at ' + T + ' °C, so the austenite has fully transformed there.' : 'The hold ends left of the start line: nothing formed during it, so the final quench makes martensite.' });
     } else if (kind === 'nose') {
       Q.cur = { kind: kind };
-      qq.textContent = 'Click the nose of the C-curve: the temperature where transformation starts soonest.';
+      qq.textContent = (window.matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the nose of the C-curve: the temperature where transformation starts soonest.';
     } else if (kind === 'rate') {
       const allM = Math.random() < 0.5, f = function (r) { return fmtR(round2(r)) + ' °C/s'; };
       const ok = allM ? f(s.rCrit * 1.6) : f(s.rFull * 0.5);

@@ -757,7 +757,7 @@
   }
   amtSvg.addEventListener('pointermove', amtAt);
   amtSvg.addEventListener('pointerdown', amtAt);
-  amtSvg.addEventListener('pointerleave', function () { amtHover = null; hoverPt = null; drawAmtHover(); readAt(null); drawTie(); });
+  amtSvg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'touch') return; amtHover = null; hoverPt = null; drawAmtHover(); readAt(null); drawTie(); });
 
   /* ---------- play the cooling ---------- */
   const playBtn = document.querySelector('.fc-play'), live = document.querySelector('.fc-live');
@@ -1021,7 +1021,7 @@
     if (kind === 'find') {
       const k = rand(Object.keys(FIND));
       Q.cur = { kind: kind, k: k };
-      qq.textContent = 'Click the point that marks ' + FIND[k] + '.';
+      qq.textContent = (window.matchMedia('(hover: none)').matches ? 'Tap' : 'Click') + ' the point that marks ' + FIND[k] + '.';
     } else {
       const f = kind === 'field' ? rand(Object.keys(FIELD)) : rand(['Lg', 'gc', 'ag', 'ac']);
       const p = pick(f);

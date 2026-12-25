@@ -6,12 +6,23 @@
   <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex, nofollow">
   <title>The iron–carbon phase diagram · m4metallurgy</title>
+  <meta name="description" content="Interactive iron–carbon phase diagram: read phases and the lever rule at any temperature and carbon content, cool an alloy step by step, and test yourself.">
+  <link rel="canonical" href="https://m4metallurgy.github.io/fe-c.html">
+  <meta property="og:site_name" content="m4metallurgy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The iron–carbon phase diagram">
+  <meta property="og:description" content="Interactive iron–carbon phase diagram: read phases and the lever rule at any temperature and carbon content, cool an alloy step by step, and test yourself.">
+  <meta property="og:url" content="https://m4metallurgy.github.io/fe-c.html">
+  <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261215b">
-  <link rel="stylesheet" href="fe-c.css?v=20261215b">
-  <script src="theme.js?v=20261215b"></script>
+  <link rel="stylesheet" href="styles.css?v=20261225g">
+  <link rel="stylesheet" href="fe-c.css?v=20261225g">
+  <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
   <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
@@ -24,7 +35,7 @@
       <a class="fc-back" href="index.html">← m4metallurgy</a>
       <h1>The iron–carbon phase diagram</h1>
       <p class="fc-lede">Iron with a little carbon is steel; with more it is cast iron. This one map shows which phases are stable at every temperature and carbon content, and every reaction between them.
-        Hover the diagram to read it, click it to follow an alloy as it cools, click a reaction to zoom in on it, and hover any table row to light it up on the diagram.</p>
+        <span class="if-mouse">Hover the diagram to read it, click it to follow an alloy as it cools, click a reaction to zoom in on it, and hover any table row to light it up on the diagram.</span><span class="if-touch">Tap the diagram to read it, tap the same spot again to follow that alloy as it cools, tap a reaction to zoom in on it, and tap any table row to light it up on the diagram.</span></p>
     </header>
 
     <div class="fc-grid">
@@ -44,6 +55,7 @@
             </div>
             <p class="fc-read">Hover to read carbon and temperature · click to cool that alloy</p>
           </div>
+          <p class="fc-small fc-swipe">Swipe the diagram sideways to see the rest.</p>
           <div class="fc-scroll">
             <svg id="fc-main" class="fc-svg" viewBox="0 0 900 716" data-mode="phases" role="img"
                  aria-label="Iron–iron carbide phase diagram, 0 to 6.67 percent carbon, 0 to 1600 degrees Celsius, with the peritectic at 1495 °C, the eutectic at 1148 °C and 4.3 % C, and the eutectoid at 727 °C and 0.77 % C."></svg>
@@ -86,7 +98,7 @@
           <figure class="fc-amtfig">
             <svg class="fc-amt" viewBox="0 0 420 172" role="img" aria-label="Phase amounts by weight against temperature for the chosen alloy"></svg>
             <figcaption><span class="fc-amtkey"><span><i class="sw ph-L"></i>liquid</span> <span><i class="sw ph-d"></i>δ-ferrite</span> <span><i class="sw ph-g"></i>austenite γ</span> <span><i class="sw ph-a"></i>ferrite α</span> <span><i class="sw ph-c"></i>cementite</span></span>
-              Phase amounts by weight from the lever rule. Hover the chart to read them and see the tie line on the diagram. Dashed lines are the numbered steps.</figcaption>
+              Phase amounts by weight from the lever rule. <span class="if-mouse">Hover</span><span class="if-touch">Tap</span> the chart to read them and see the tie line on the diagram. Dashed lines are the numbered steps.</figcaption>
           </figure>
           <ol class="fc-steps"></ol>
           <p class="fc-final"></p>
@@ -256,6 +268,6 @@
     </div>
   </main>
 
-  <script src="fe-c.js?v=20261215b"></script>
+  <script src="fe-c.js?v=20261225g"></script>
 </body>
 </html>

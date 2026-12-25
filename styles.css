@@ -5,11 +5,13 @@
 :root {
   --bg: #f8f3ec;
   --text: #3a332c;
-  --muted: #8a7f73;
+  --muted: #6a6055;
   --ink: #2b2622;          /* cartoon outlines */
   --card: #ffffff;
   --line: #e6dccd;
-  --accent: #e8590c;       /* molten orange */
+  --accent: #e8590c;       /* molten orange: lines, borders, shapes */
+  --accent-text: #b83c08;  /* the same orange, dark enough to read as text */
+  --accent-fill: #cc4a0a;  /* and as a background under white text */
   --accent-soft: #fde3cf;
   --steel: #3f6c99;
 
@@ -26,7 +28,8 @@
 [data-theme="dark"] {
   --bg: #1b1916;
   --text: #e9e1d5;
-  --muted: #a1968a;
+  --muted: #a89d91;
+  --accent-text: #f4792f;
   --card: #26231f;
   --line: #3a352f;
   --accent-soft: #4a2a17;
@@ -58,7 +61,7 @@ a { color: inherit; }
   cursor: pointer;
   transition: color .2s, background-color .2s, transform .4s;
 }
-.theme-toggle:hover { color: var(--accent); background: var(--accent-soft); transform: rotate(25deg); }
+.theme-toggle:hover { color: var(--accent-text); background: var(--accent-soft); transform: rotate(25deg); }
 .theme-toggle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: none; }
@@ -66,6 +69,14 @@ a { color: inherit; }
 /* the homepage's switch for plant mode: sits above the plant, scrolls with the page */
 .theme-toggle.plant-theme { position: absolute; top: 4px; right: 12px; width: 38px; height: 38px; }
 .theme-toggle[hidden] { display: none; }
+/* narrower than this the page reaches under the button: it stays at the top of the page instead of covering the text */
+@media (max-width: 1010px) { .theme-toggle { position: absolute; } }
+@media (max-width: 1150px) { body:has(.pr-index, .cx-wide) .theme-toggle { position: absolute; } }
+@media (max-width: 1430px) { body:has(.fc-page) .theme-toggle { position: absolute; } }
+
+/* "Hover" for a mouse, "Tap" for a finger: <span class="if-mouse">Hover</span><span class="if-touch">Tap</span> */
+.if-touch { display: none; }
+@media (hover: none) { .if-mouse { display: none; } .if-touch { display: inline; } }
 
 /* ==========================================================================
    HERO SCENE
@@ -423,7 +434,7 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
   font: 22px/1 var(--sans);
   cursor: pointer;
 }
-.pop-close:hover { background: var(--accent-soft); color: var(--accent); }
+.pop-close:hover { background: var(--accent-soft); color: var(--accent-text); }
 .pop-btn {
   display: inline-block;
   margin-top: 4px;
@@ -581,7 +592,7 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
   display: inline-flex; align-items: center; gap: 5px;
   font-family: var(--sans);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 .brand-dot {
@@ -680,7 +691,7 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
 .card-more summary:focus-visible { outline: 3px dashed var(--hl); outline-offset: -5px; border-radius: 10px; }
 .card-more .card-body { display: block; }
 .card-short { display: block; font-size: 15px; line-height: 1.55; color: var(--muted); }
-.card-toggle { display: inline-block; margin-top: 8px; font: 700 14px/1.4 var(--sans); color: var(--accent); }
+.card-toggle { display: inline-block; margin-top: 8px; font: 700 14px/1.4 var(--sans); color: var(--accent-text); }
 .card-more summary:hover .card-toggle { text-decoration: underline; }
 .card-more .when-open, .card-more[open] .when-closed { display: none; }
 .card-more[open] .when-open { display: inline; }
@@ -727,7 +738,7 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
 }
 .el:hover { transform: translateY(-3px) rotate(-3deg); box-shadow: 0 7px 0 var(--ink); }
 .el:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-.el[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.el[aria-pressed="true"] { background: var(--accent-fill); color: #fff; }
 .el[aria-pressed="true"]::before { color: #fff; }
 .el:focus-visible { outline: 3px dashed var(--accent); outline-offset: 4px; }
 
@@ -768,7 +779,7 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
   transition: transform .2s ease, color .2s;
 }
 .pill svg { width: 18px; height: 18px; fill: currentColor; }
-.pill:hover { transform: translateY(-2px); color: var(--accent); }
+.pill:hover { transform: translateY(-2px); color: var(--accent-text); }
 
 footer {
   padding: 26px 16px 34px;
@@ -813,7 +824,7 @@ body.tl-open { overflow: hidden; }
   background: transparent; color: var(--text);
   font: 26px/1 var(--sans); cursor: pointer;
 }
-.tl-close:hover, .tl-close:focus-visible { background: var(--accent-soft); color: var(--accent); }
+.tl-close:hover, .tl-close:focus-visible { background: var(--accent-soft); color: var(--accent-text); }
 .tl-wrap { position: relative; display: flex; align-items: center; gap: 8px; }
 .tl-arrow {
   flex: 0 0 auto;
@@ -824,7 +835,7 @@ body.tl-open { overflow: hidden; }
   box-shadow: 0 3px 0 var(--ink);
   transition: transform .15s ease;
 }
-.tl-arrow:hover { transform: translateY(-2px); color: var(--accent); }
+.tl-arrow:hover { transform: translateY(-2px); color: var(--accent-text); }
 .tl-arrow:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .tl-arrow:disabled { opacity: .3; cursor: default; transform: none; }
 .tl-track {
@@ -873,7 +884,7 @@ body.tl-open { overflow: hidden; }
   display: inline-block;
   padding: 2px 9px;
   border-radius: 999px;
-  background: var(--accent); color: #fff;
+  background: var(--accent-fill); color: #fff;
   font: 700 12.5px var(--sans);
 }
 .tl-item h3 { margin: 6px 0 4px; font: 700 15.5px/1.3 var(--sans); }
@@ -894,7 +905,7 @@ body.tl-open { overflow: hidden; }
   transition: transform .15s ease;
 }
 .wp-chips button:hover { transform: translateY(-2px); }
-.wp-chips button[aria-checked="true"] { background: var(--accent); color: #fff; }
+.wp-chips button[aria-checked="true"] { background: var(--accent-fill); color: #fff; }
 .wp-views button { font-size: 14px; box-shadow: none; border-width: 2px; }
 .wp-views button[aria-checked="true"] { background: var(--text); color: var(--bg); }
 .wp-lead { margin: 14px 0 4px; font: 700 18px/1.4 var(--serif); }
@@ -913,7 +924,7 @@ button.wp-name {
   padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   text-decoration: underline dotted var(--muted); text-underline-offset: 3px;
 }
-button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); text-decoration-color: var(--accent); }
 .wp-link { color: var(--steel); font: 700 14.5px var(--sans); }
 [data-theme="dark"] .wp-link { color: #8fbbe8; }
 .wp-back {
@@ -921,7 +932,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
   border: 2px solid var(--ink); border-radius: 999px;
   background: var(--card); color: var(--text); font: 700 14px var(--sans); cursor: pointer;
 }
-.wp-back:hover, .wp-back:focus-visible { color: var(--accent); }
+.wp-back:hover, .wp-back:focus-visible { color: var(--accent-text); }
 .wp-prof { margin: 0; padding: 0; list-style: none; font: 14.5px/1.4 var(--sans); }
 .wp-prof li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px dashed var(--line); }
 .wp-prof li:first-child { border-top: 0; }
@@ -1069,7 +1080,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
   transition: background-color .15s ease, color .15s ease;
 }
 .p3-switch button:hover { color: #fff; background: rgba(255,255,255,.14); }
-.p3-switch button[aria-checked="true"] { background: var(--accent); color: #fff; }
+.p3-switch button[aria-checked="true"] { background: var(--accent-fill); color: #fff; }
 .p3-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .p3-switch.p3-metal { background: rgba(43,38,34,.86); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .p3-switch.p3-metal button { padding: 6px 16px; font-size: 14px; }
@@ -1112,3 +1123,20 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent); text-
   left: calc(50% + var(--jx) + var(--jw) * .3);
   top: auto; bottom: calc(var(--jh) - var(--u) * 3 - 12px);
 }
+
+/* ---------- phones: what stands on the desk or in the plant, as a list to tap (index.html, script.js) ---------- */
+.taps { display: none; max-width: 560px; margin: 22px auto 0; }
+@media (max-width: 700px), (hover: none) { .scene[data-mode="office"] ~ .taps-desk { display: block; } }
+@media (max-width: 700px) { .scene[data-mode="plant"] ~ .taps-plant { display: block; } }
+.taps h2 { margin: 18px 0 8px; text-align: center; font: 700 12px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.taps h2:first-child { margin-top: 0; }
+.taps ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.taps a, .taps button {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 46px; padding: 6px 10px;
+  background: var(--card); color: var(--text); border: 1.5px solid var(--line); border-radius: 12px;
+  font: 600 14px/1.25 var(--sans); text-align: center; text-decoration: none; cursor: pointer;
+}
+.taps a:active, .taps button:active { background: var(--accent-soft); }
+.taps .taps-wide { grid-column: 1 / -1; }
+.taps .taps-wide a, .taps .taps-wide button { border-color: var(--accent); }
+.taps .taps-by a { border-color: #d9a07c; }
