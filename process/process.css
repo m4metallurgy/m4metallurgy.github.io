@@ -277,3 +277,32 @@
 .pr-xfig .pr-zoombox { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 [data-theme="dark"] .pr-xfig .pr-zoom, [data-theme="dark"] .pr-xfig .pr-box, [data-theme="dark"] .pr-xfig .pr-zoombox { stroke: #e9e1d5; }
 [data-theme="dark"] .pr-xfig .pr-coke-loose { fill: #6f6863; opacity: .9; }
+
+/* "Go deeper": the research in detail. Each part is a <details> that opens on click:
+   <section class="cx-card pr-deeper" id="deeper"><h2>…</h2><p class="pr-closer-note">…</p>
+     <details class="pr-dive"><summary><b>Title</b><span>one line on what is inside</span></summary><div class="pr-dive-in">…</div></details>
+   Inside: <p>, <h3>, <ul>, <p class="pr-eqn"> for an equation, <div class="pr-tab-wrap"><table class="pr-tab"> for numbers, <figure class="cx-fig pr-xfig pr-close-fig">. */
+.pr-dive { margin: 0 0 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.pr-dive:last-child { margin-bottom: 0; }
+.pr-dive > summary { position: relative; display: block; padding: 12px 46px 13px 16px; border-radius: 12px; cursor: pointer; list-style: none; }
+.pr-dive > summary::-webkit-details-marker { display: none; }
+.pr-dive > summary b { display: block; font: 700 16px/1.35 var(--sans); color: var(--text); }
+.pr-dive > summary span { display: block; margin-top: 2px; font: 13.5px/1.45 var(--sans); color: var(--muted); }
+.pr-dive > summary::after { content: ""; position: absolute; right: 19px; top: 18px; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.pr-dive[open] > summary::after { top: 23px; transform: rotate(225deg); }
+.pr-dive > summary:hover b { color: var(--accent); }
+.pr-dive > summary:focus-visible { outline: 3px dashed var(--hl); outline-offset: -4px; }
+.pr-dive-in { padding: 4px 16px 16px; border-top: 1px dashed var(--line); }
+.pr-dive-in > :first-child { margin-top: 10px; }
+.pr-dive-in h3 { margin: 16px 0 4px; font: 700 15px/1.35 var(--sans); }
+.pr-dive-in .pr-close-fig { background: var(--card); }
+.pr-eqn { margin: 10px 0 12px !important; padding: 9px 14px; background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; font-size: 1.02em; line-height: 1.6; overflow-x: auto; }
+.pr-eqn small { display: block; font: 13px/1.5 var(--sans); color: var(--muted); }
+.pr-tab-wrap { margin: 10px 0 14px; overflow-x: auto; }
+.pr-tab { width: 100%; border-collapse: collapse; font: 14px/1.45 var(--sans); }
+.pr-tab caption { padding: 0 0 6px; text-align: left; font: 700 14px/1.4 var(--sans); }
+.pr-tab th { padding: 6px 10px 6px 0; border-bottom: 2px solid var(--line); text-align: left; vertical-align: bottom; font-weight: 700; color: var(--muted); }
+.pr-tab td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pr-tab tr:last-child td { border-bottom: 0; }
+.pr-tab td.num, .pr-tab th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media print { .pr-dive > summary::after { content: none; } }
