@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ingots, foundry parts and aluminium · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261224c">
+  <link rel="stylesheet" href="../concept.css?v=20261224c">
+  <link rel="stylesheet" href="../process/process.css?v=20261225c">
+  <link rel="stylesheet" href="../process/deep.css?v=20261225c">
+  <link rel="stylesheet" href="defects.css?v=20261225a">
+  <script src="../theme.js?v=20261224c"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (casting defects). The text lives in the build scripts; see README.md. -->
+  <main class="cx-page pr-page cd-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="index.html">← All casting defects</a><a class="cx-back" href="../concepts.html">Concepts</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Casting defects · 12 of 12</p>
+<h1><span class="pr-ico" aria-hidden="true">🏺</span>Ingots, foundry parts and aluminium</h1>
+<p class="cx-lede">Continuous casting makes most of the steel. But big ingots, aluminium billets and parts cast in sand have their defects too. The names change. The causes are old friends: shrinking, gas, segregation and dirt.</p>
+</header>
+<nav class="pr-routes" aria-label="All casting defects"><div class="pr-route cd-route"><span class="pr-route-name">Casting defects</span><ol><li><a href="oscillation-marks.html">1 Oscillation marks</a></li><li><a href="slag-entrapment.html">2 Slag</a></li><li><a href="gas-bubbles.html">3 Bubbles</a></li><li><a href="inclusions-clogging.html">4 Clogging</a></li><li><a href="longitudinal-cracks.html">5 Longitudinal cracks</a></li><li><a href="star-cracks.html">6 Star cracks</a></li><li><a href="breakouts.html">7 Breakouts</a></li><li><a href="internal-cracks.html">8 Internal cracks</a></li><li><a href="shape-defects.html">9 Shape</a></li><li><a href="transverse-cracks.html">10 Transverse cracks</a></li><li><a href="centre-segregation.html">11 Centre line</a></li><li><a href="other-castings.html" aria-current="page">12 Other castings</a></li></ol></div></nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/other.webp?v=20261225a" width="1200" height="600" alt="Computer picture of a steel ingot cut open lengthwise with a funnel-shaped hole at the top and dark streaks inside, a whole ingot behind it"></div><figcaption><b class="cd-tag cd-tag-pic">Computer picture</b> A steel ingot, sawn in half. A deep pipe reaches down from the top. The dark streaks are segregation. A whole ingot stands behind it. Drawn strongly on purpose.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>7.6 hours</b><span>to freeze a 36 tonne ingot in one computer study<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>0.0008% oxygen</b><span>below this, dark A-streaks disappeared in one study<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>90 to 99% solid</b><span>the state in which aluminium tears<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+<li><b>3 classes</b><span>of defects in sand-cast iron: from the sand, the design or the alloy<sup class="pr-cite">[<a href="#s-4">4</a>]</sup></span></li>
+</ul></section>
+<section class="cx-card" aria-labelledby="h-how">
+<h2 id="h-how"><span class="pr-emo" aria-hidden="true">🏺</span>Three castings, one physics</h2>
+<figure class="cx-fig pr-xfig cd-fig"><div class="pr-xfig-scroll"><svg viewBox="0 0 724 318" role="img" aria-label="Three castings in section. A steel ingot with a shrinkage pipe at the top and dark streaks. An aluminium billet with a crack along its middle. An iron part in a sand mould with gas holes under its top face and a shrinkage hole where it is thickest.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cd-ah" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+<text x="110" y="18" class="cd-b" text-anchor="middle">Steel ingot</text>
+<path class="cd-steel" d="M40 36 H180 L170 270 H50 Z"/>
+<path class="cd-hole" d="M72 36 Q104 60 110 128 Q116 60 148 36 Z"/>
+<path class="cd-seg" d="M66 226 Q72 160 86 120 M154 226 Q148 160 134 120 M78 236 Q84 180 95 142 M142 236 Q136 180 125 142"/>
+<path class="cd-segv" d="M100 168 L110 180 L120 168 M100 192 L110 204 L120 192 M100 216 L110 228 L120 216"/>
+<text x="110" y="290" text-anchor="middle">pipe at the top,</text>
+<text x="110" y="307" text-anchor="middle">A- and V-streaks below</text>
+<text x="360" y="18" class="cd-b" text-anchor="middle">Aluminium billet</text>
+<rect class="cd-alu" x="285" y="36" width="150" height="234" rx="4"/>
+<path class="cd-liq" d="M297 36 H423 Q400 110 360 142 Q320 110 297 36 Z"/>
+<rect class="cd-mould" x="268" y="36" width="17" height="34"/>
+<rect class="cd-mould" x="435" y="36" width="17" height="34"/>
+<path class="cd-crack" d="M360 146 L356 170 L363 190 L358 214 L361 236"/>
+<path class="cd-water" d="M276 74 L282 270 M444 74 L438 270"/>
+<text x="360" y="290" text-anchor="middle">hot crack in the</text>
+<text x="360" y="307" text-anchor="middle">middle of the billet</text>
+<text x="610" y="18" class="cd-b" text-anchor="middle">Part cast in sand</text>
+<rect class="cd-sand" x="505" y="36" width="210" height="234" rx="6"/>
+<path class="cd-iron" d="M540 110 H680 V150 H640 V230 H580 V150 H540 Z"/>
+<rect class="cd-iron" x="596" y="52" width="28" height="60"/>
+<path class="cd-hole" d="M602 146 q8 -8 16 0 q6 10 -4 16 q-14 2 -12 -16 Z"/>
+<circle class="cd-hole" cx="552" cy="118" r="3"/>
+<circle class="cd-hole" cx="562" cy="122" r="4"/>
+<circle class="cd-hole" cx="574" cy="117" r="3"/>
+<circle class="cd-hole" cx="652" cy="119" r="3.5"/>
+<circle class="cd-hole" cx="664" cy="123" r="3"/>
+<line class="cd-lead" x1="610" y1="162" x2="664" y2="200"/>
+<text x="648" y="214" class="cd-onst">shrinkage</text>
+<text x="610" y="290" text-anchor="middle">gas holes near the top,</text>
+<text x="610" y="307" text-anchor="middle">shrinkage in the thick part</text>
+</svg></div><figcaption>Three castings cut open. Not to scale.</figcaption></figure><div class="pr-rx-wrap"><table class="pr-rx cd-table"><thead><tr><th scope="col">Casting</th><th scope="col">Typical defects</th><th scope="col">What helps</th></tr></thead>
+<tbody>
+<tr><td data-h="Casting">Steel ingot</td><td data-h="Typical defects">Pipe at the top, A- and V-streaks, pores in the centre<sup class="pr-cite">[<a href="#s-5">5</a>]</sup></td><td data-h="What helps">A hot top that stays liquid and feeds the ingot, very clean steel. See <a href="../process/ingot-casting.html">ingot casting</a>.</td></tr>
+<tr><td data-h="Casting">Aluminium billet</td><td data-h="Typical defects">Hot cracks along the centre<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>, cold cracks<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>, segregation<sup class="pr-cite">[<a href="#s-8">8</a>]</sup>, oxide films<sup class="pr-cite">[<a href="#s-9">9</a>]</sup></td><td data-h="What helps">Slower casting, fine grains, filtered metal. See <a href="../aluminium/dc-casting.html">direct chill casting</a>.</td></tr>
+<tr><td data-h="Casting">Iron part in a sand mould</td><td data-h="Typical defects">Gas holes, shrinkage holes, sand and slag in the surface<sup class="pr-cite">[<a href="#s-4">4</a>]</sup></td><td data-h="What helps">Dry sand, a feeder on the thick part, clean metal, calm pouring.</td></tr>
+</tbody></table></div>
+</section>
+<section class="cx-card" aria-labelledby="h-ingot">
+<h2 id="h-ingot"><span class="pr-emo" aria-hidden="true">🗼</span>The big ingot</h2>
+<p>An ingot freezes for hours. The impure liquid between the crystals is lighter than the rest, so it rises slowly and leaves channels. They are the A-streaks. In the centre, crystals sink and settle, and the V-streaks form between them<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>.</p>
+<p>For decades nobody could make them go away. A newer study points to oxygen: tiny oxides that float up help to open the channels. Below 0.0008% total oxygen the channels were gone<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</p>
+</section>
+<section class="cx-card" aria-labelledby="h-sand">
+<h2 id="h-sand"><span class="pr-emo" aria-hidden="true">🏖️</span>Parts cast in sand</h2>
+<ul><li><b>Pinholes</b> are smaller than about 3 mm. They come from hydrogen, nitrogen or carbon monoxide<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>.</li><li><b>Nitrogen</b> from the resin in the sand becomes risky above roughly 80 ppm in the iron<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>.</li><li><b>Shrinkage holes</b> sit where the wall is thickest, because this place freezes last. A feeder moves the hole out of the part.</li><li><b>Dross.</b> Iron with magnesium forms a dirty skin when it is poured too cold, below about 1400 °C<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>.</li></ul>
+</section>
+<section class="cx-card pr-deeper" id="deeper" aria-labelledby="h-deeper">
+<h2 id="h-deeper"><span class="pr-emo" aria-hidden="true">🔬</span>Go deeper</h2>
+<p class="pr-closer-note">More detail, with numbers and small calculations. Click a line to open it.</p>
+<details class="pr-dive"><summary><b>Hot cracks in aluminium</b><span>the last few percent</span></summary><div class="pr-dive-in">
+<p>A hot crack opens when the metal is 90 to 99% solid. The grains are linked, but films of liquid remain. The shrinking pulls, and no liquid can flow in to fill the gap<sup class="pr-cite">[<a href="#s-3">3</a>, <a href="#s-6">6</a>]</sup>. This is the same story as with <a href="internal-cracks.html">internal cracks</a> in steel.</p><p>In a round aluminium billet the crack sits in the centre. The outside freezes first and becomes stiff. Then the centre shrinks and has nowhere to go. Casting faster makes it worse<sup class="pr-cite">[<a href="#s-6">6</a>]</sup>.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Cold cracks</b><span>a loud bang</span></summary><div class="pr-dive-in">
+<p>Strong aluminium alloys of the 7000 family can crack when they are already solid and cold. Stress stays inside from uneven cooling, and the cast metal is brittle. A tiny fault is enough to split the billet, sometimes with great force<sup class="pr-cite">[<a href="#s-7">7</a>]</sup>. Such alloys are cast slowly, and the water is wiped off so that the billet stays warm.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Folded skins</b><span>defects as old as the melt</span></summary><div class="pr-dive-in">
+<p>Liquid aluminium has an oxide skin. When it is poured roughly, the skin folds in with its dry sides together. The fold is a crack from the very beginning. Some are only nanometres thick, and normal inspection cannot see them. The British researcher John Campbell argues that they explain many pores, hot cracks and weak parts<sup class="pr-cite">[<a href="#s-9">9</a>]</sup>. The cure is simple to say: fill the mould from below, slowly and quietly.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Can streaks be prevented?</b><span>from chance to control</span></summary><div class="pr-dive-in">
+<p>Segregation in ingots has been studied for more than a hundred years, and parts are still scrapped because of it. A review from 2013 says that this matters more now, since new reactor vessels need very large and very even ingots<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>.</p>
+</div></details>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page make sense?</p>
+<p><b>Does 7.6 hours make sense?</b> A 36 tonne ingot has a volume of about 36 / 7.2 = 5 m³. If it is 2.2 times as tall as wide, it is about 1.4 m across. The rule d = 27 mm · √minutes with d = 700 mm gives 670 minutes, or 11 hours. But this rule is for a flat slab. A round ingot loses heat from all sides, and freezes in roughly half to two thirds of the time. That makes 6 to 8 hours. So 7.6 hours fits<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 25 December 2026. Every paper with a DOI was looked up in Crossref and OpenAlex, the few without one in OpenAlex. None is marked as retracted. Papers were found with OpenAlex, Consensus and SciSpace. For some older ones only the summary could be read, and the text above says no more than that. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">Wu et al. (2017). Simulation of As‐Cast Steel Ingots. steel research international, 89, 1700037. <a href="https://doi.org/10.1002/srin.201700037" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Cao et al. (2021). Inducing mechanism and model of the critical oxygen content in homogenized steel. Materials &amp; Design, 205, 109723. <a href="https://doi.org/10.1016/j.matdes.2021.109723" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-3">Eskin et al. (2004). Mechanical properties in the semi-solid state and hot tearing of aluminium alloys. Progress in Materials Science, 49, 629. <a href="https://doi.org/10.1016/s0079-6425(03)00037-9" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-4">Sertucha &amp; Lacaze (2022). Casting Defects in Sand-Mold Cast Irons—An Illustrated Review with Emphasis on Spheroidal Graphite Cast Irons. Metals, 12, 504. <a href="https://doi.org/10.3390/met12030504" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-5">Pickering (2013). Macrosegregation in Steel Ingots: The Applicability of Modelling and Characterisation Techniques. ISIJ International, 53, 935. <a href="https://doi.org/10.2355/isijinternational.53.935" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-6">Nallathambi et al. (2013). Review of Hot Tearing Studies in Al Alloys during Direct Chill Casting. Proceedings of the 2013 International Symposium on Liquid Metal Processing &amp; Casting, p. 277. <a href="https://doi.org/10.1007/978-3-319-48102-9_40" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-7">Lalpoor et al. (2010). Cold Cracking Development in AA7050 Direct Chill–Cast Billets under Various Casting Conditions. Metallurgical and Materials Transactions A, 41, 2425. <a href="https://doi.org/10.1007/s11661-010-0256-9" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-8">Nadella et al. (2008). Macrosegregation in direct-chill casting of aluminium alloys. Progress in Materials Science, 53, 421. <a href="https://doi.org/10.1016/j.pmatsci.2007.10.001" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-9">Campbell (2006). Entrainment Defects. Materials Science and Technology, 22, 127. <a href="https://doi.org/10.1179/174328406x74248" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+</ol>
+</section>
+<nav class="cx-next pr-next" aria-label="Previous and next defect"><a href="centre-segregation.html">← Centre segregation and porosity</a><a href="index.html">All casting defects →</a></nav>
+  </main>
+  <script src="../concept.js?v=20261224c"></script>
+</body>
+</html>

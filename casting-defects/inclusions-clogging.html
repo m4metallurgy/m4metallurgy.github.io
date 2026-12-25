@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inclusions and clogging · m4metallurgy</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261224c">
+  <link rel="stylesheet" href="../concept.css?v=20261224c">
+  <link rel="stylesheet" href="../process/process.css?v=20261225c">
+  <link rel="stylesheet" href="../process/deep.css?v=20261225c">
+  <link rel="stylesheet" href="defects.css?v=20261225a">
+  <script src="../theme.js?v=20261224c"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <!-- Generated page (casting defects). The text lives in the build scripts; see README.md. -->
+  <main class="cx-page pr-page cd-page">
+<nav class="pr-top" aria-label="Back"><a class="cx-back" href="index.html">← All casting defects</a><a class="cx-back" href="../concepts.html">Concepts</a></nav>
+<header class="cx-head pr-head">
+<p class="cx-kicker">Casting defects · 4 of 12</p>
+<h1><span class="pr-ico" aria-hidden="true">🧱</span>Inclusions and clogging</h1>
+<p class="cx-lede">Steel always holds a fine dust of oxides. Most of it is harmless. But the dust likes to stick together, and it likes to stick to the nozzle. Then the nozzle grows narrow, the flow turns uneven, and lumps break off into the steel.</p>
+</header>
+<nav class="pr-routes" aria-label="All casting defects"><div class="pr-route cd-route"><span class="pr-route-name">Casting defects</span><ol><li><a href="oscillation-marks.html">1 Oscillation marks</a></li><li><a href="slag-entrapment.html">2 Slag</a></li><li><a href="gas-bubbles.html">3 Bubbles</a></li><li><a href="inclusions-clogging.html" aria-current="page">4 Clogging</a></li><li><a href="longitudinal-cracks.html">5 Longitudinal cracks</a></li><li><a href="star-cracks.html">6 Star cracks</a></li><li><a href="breakouts.html">7 Breakouts</a></li><li><a href="internal-cracks.html">8 Internal cracks</a></li><li><a href="shape-defects.html">9 Shape</a></li><li><a href="transverse-cracks.html">10 Transverse cracks</a></li><li><a href="centre-segregation.html">11 Centre line</a></li><li><a href="other-castings.html">12 Other castings</a></li></ol></div></nav>
+<figure class="pr-hero"><div class="pr-hero-imgs"><img src="img/clog.webp?v=20261225a" width="1200" height="600" alt="Computer picture of a dark ceramic nozzle cut in half, its channel narrowed by a thick pale lumpy crust"></div><figcaption><b class="cd-tag cd-tag-pic">Computer picture</b> The end of a casting nozzle, sawn in half and laid open. The pale crust inside is aluminium oxide that grew there during casting. It should be a smooth, round channel.</figcaption></figure>
+<section class="pr-glance-wrap" aria-labelledby="h-glance"><h2 id="h-glance" class="pr-h-small">At a glance</h2>
+<ul class="pr-glance">
+<li><b>15 ppm</b><span>total oxygen in a clean slab in one plant<sup class="pr-cite">[<a href="#s-1">1</a>]</sup></span></li>
+<li><b>about 20 mm</b><span>of crust in a nozzle under bad conditions in one plant<sup class="pr-cite">[<a href="#s-2">2</a>]</sup></span></li>
+<li><b>Al₂O₃</b><span>aluminium oxide, the usual dust and the usual crust<sup class="pr-cite">[<a href="#s-3">3</a>]</sup></span></li>
+<li><b>µm to mm</b><span>particles are small, clusters are not</span></li>
+</ul></section>
+<section class="cx-card" aria-labelledby="h-how">
+<h2 id="h-how"><span class="pr-emo" aria-hidden="true">🧱</span>Where the dust comes from</h2>
+<p>Liquid steel is full of oxygen after it was blown with oxygen. Aluminium is thrown in to catch it. The product is a solid oxide, finer than flour:</p><p class="pr-eqn">2 [Al] + 3 [O] → Al₂O₃<small>The square brackets mean “dissolved in the steel”.</small></p><p>Most of it floats into the slag. New oxides form when air touches the steel, when slag is carried over, and when the brick lining wears<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</p><figure class="cx-fig pr-xfig cd-fig"><div class="pr-xfig-scroll"><svg viewBox="0 0 720 342" role="img" aria-label="Two sections of a mould with its nozzle. Left a clean nozzle with two even jets. Right a nozzle narrowed by alumina: one jet is weak, the other strong, the surface is disturbed and pieces break off into the steel.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cd-ah" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+<g transform="translate(40 0)">
+<text x="140" y="18" class="cd-b" text-anchor="middle">Clean nozzle</text>
+<rect class="cd-flux" x="20" y="92" width="240" height="12"/>
+<rect class="cd-liq" x="20" y="104" width="240" height="206"/>
+<rect class="cd-cu" x="0" y="84" width="20" height="226"/>
+<rect class="cd-cu" x="260" y="84" width="20" height="226"/>
+<rect class="cd-ref" x="108" y="30" width="16" height="196"/>
+<rect class="cd-ref" x="156" y="30" width="16" height="196"/>
+<rect class="cd-ref" x="108" y="216" width="64" height="12"/>
+<rect class="cd-liq" x="124" y="30" width="32" height="186"/>
+<rect class="cd-liq" x="104" y="184" width="72" height="22"/>
+<path class="cd-arrow" d="M104 196 Q70 206 34 224 Q28 160 44 122" marker-end="url(#ah)"/>
+<path class="cd-arrow" d="M176 196 Q210 206 246 224 Q252 160 236 122" marker-end="url(#ah)"/>
+</g>
+<g transform="translate(400 0)">
+<text x="140" y="18" class="cd-b" text-anchor="middle">Clogged nozzle</text>
+<rect class="cd-flux" x="20" y="92" width="240" height="12"/>
+<rect class="cd-liq" x="20" y="104" width="240" height="206"/>
+<rect class="cd-cu" x="0" y="84" width="20" height="226"/>
+<rect class="cd-cu" x="260" y="84" width="20" height="226"/>
+<rect class="cd-ref" x="108" y="30" width="16" height="196"/>
+<rect class="cd-ref" x="156" y="30" width="16" height="196"/>
+<rect class="cd-ref" x="108" y="216" width="64" height="12"/>
+<rect class="cd-liq" x="124" y="30" width="32" height="186"/>
+<rect class="cd-liq" x="104" y="184" width="72" height="22"/>
+<path class="cd-clog" d="M124 60 Q134 80 130 100 Q142 118 134 140 Q140 160 128 176 Q138 190 130 206 L108 206 V184 H124 Z"/>
+<path class="cd-clog" d="M156 70 Q148 96 152 120 Q144 150 150 170 L156 184 Z"/>
+<path class="cd-clogp" d="M150 222 l10 -4 l6 8 l-10 5 Z M192 240 l8 -2 l2 7 l-8 3 Z M206 214 l7 -3 l3 7 l-8 3 Z"/>
+<path class="cd-arrow cd-red" d="M176 196 Q220 202 250 214 Q258 150 238 114 Q214 104 190 108" marker-end="url(#ah)"/>
+<path class="cd-arrow" d="M112 200 Q80 214 60 236" marker-end="url(#ah)"/>
+<line class="cd-lead" x1="131" y1="120" x2="64" y2="70"/>
+<text x="14" y="66">alumina</text>
+</g>
+<text x="180" y="330" text-anchor="middle">two even jets, calm surface</text>
+<text x="540" y="330" text-anchor="middle">one strong jet, waves, loose pieces</text>
+</svg></div><figcaption>A clean and a clogged nozzle. Not to scale.</figcaption></figure><figure class="cd-photo"><div class="cd-photo-imgs"><img src="img/photo-clog.webp" width="345" height="223" loading="lazy" decoding="async" alt="A used nozzle, and its open end with a thick grey crust that narrows the opening"></div><figcaption><b class="cd-tag">Real photo</b> A used nozzle, and a look into its end. The grey ring is the crust. From casting a stainless steel with titanium. Photo: Feng et al. 2023, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, cropped<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</figcaption></figure>
+</section>
+<section class="cx-card" aria-labelledby="h-harm">
+<h2 id="h-harm"><span class="pr-emo" aria-hidden="true">🎯</span>What the crust does</h2>
+<ul><li><b>Uneven jets.</b> One side is blocked more than the other. The strong side stirs up the surface and pulls in <a href="slag-entrapment.html">slag</a>.</li><li><b>Loose lumps.</b> Pieces break off and end up in the slab as large inclusions<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>.</li><li><b>A stop.</b> If the nozzle closes, casting ends.</li><li><b>Bad skin on the sheet.</b> In one stainless steel, oxides from the clog caused strips of skin to peel off after rolling<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</li></ul><figure class="cd-photo"><div class="cd-photo-imgs"><img src="img/photo-peeling.webp" width="248" height="274" loading="lazy" decoding="async" alt="Grey steel strip with a dark band where the skin has peeled off"></div><figcaption><b class="cd-tag">Real photo</b> A peeling defect on cold rolled stainless strip. Photo: Feng et al. 2023, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, cropped<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</figcaption></figure>
+</section>
+<section class="cx-card" aria-labelledby="h-cure">
+<h2 id="h-cure"><span class="pr-emo" aria-hidden="true">🛠️</span>How to keep the nozzle open</h2>
+<div class="pr-rx-wrap"><table class="pr-rx cd-table"><thead><tr><th scope="col">Cure</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td data-h="Cure">Cleaner steel</td><td data-h="What it does">Less dust arrives. Treat the steel under vacuum, keep air away, let oxides float out<sup class="pr-cite">[<a href="#s-1">1</a>, <a href="#s-3">3</a>]</sup>.</td></tr>
+<tr><td data-h="Cure">Turn the dust liquid</td><td data-h="What it does">A little calcium turns solid aluminium oxide into liquid drops that do not stick<sup class="pr-cite">[<a href="#s-3">3</a>]</sup>. Too much sulphur or calcium gives solid calcium sulphide instead.</td></tr>
+<tr><td data-h="Cure">Gas in the nozzle</td><td data-h="What it does">A curtain of argon keeps particles away from the wall. Too much of it leaves <a href="gas-bubbles.html">bubbles</a>.</td></tr>
+<tr><td data-h="Cure">A hot, smooth nozzle</td><td data-h="What it does">Preheating, coatings and a good shape give the crust less hold<sup class="pr-cite">[<a href="#s-3">3</a>]</sup>.</td></tr>
+<tr><td data-h="Cure">Hotter steel, slower casting</td><td data-h="What it does">In one stainless steel the crust fell below 1.5 mm at 60 °C of extra heat and 0.80 m/min<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>. But more heat makes <a href="centre-segregation.html">centre segregation</a> worse.</td></tr>
+</tbody></table></div>
+</section>
+<section class="cx-card pr-deeper" id="deeper" aria-labelledby="h-deeper">
+<h2 id="h-deeper"><span class="pr-emo" aria-hidden="true">🔬</span>Go deeper</h2>
+<p class="pr-closer-note">More detail, with numbers and small calculations. Click a line to open it.</p>
+<details class="pr-dive"><summary><b>Counting oxygen</b><span>a simple measure of dirt</span></summary><div class="pr-dive-in">
+<p>Nearly all oxygen in finished steel sits in oxides. So the total oxygen tells how much dust there is. One part per million (ppm) is one gram in a tonne.</p><figure class="dp-fig"><p class="dp-h">Total oxygen on the way through one plant</p><svg class="dp-chart cd-bars" viewBox="0 0 480 154" role="img" aria-label="Total oxygen on the way through one plant: Ladle 40 ppm; Tundish 25 ppm; Mould 20 ppm; Slab 15 ppm"><text class="dp-lab" x="182" y="24" text-anchor="end">Ladle</text><rect class="dp-b dp-s1" x="190" y="10" width="200.0" height="20" rx="4"/><text class="dp-val" x="397.0" y="25">40 ppm</text><text class="dp-lab" x="182" y="58" text-anchor="end">Tundish</text><rect class="dp-b dp-s1" x="190" y="44" width="125.0" height="20" rx="4"/><text class="dp-val" x="322.0" y="59">25 ppm</text><text class="dp-lab" x="182" y="92" text-anchor="end">Mould</text><rect class="dp-b dp-s1" x="190" y="78" width="100.0" height="20" rx="4"/><text class="dp-val" x="297.0" y="93">20 ppm</text><text class="dp-lab" x="182" y="126" text-anchor="end">Slab</text><rect class="dp-b dp-s1" x="190" y="112" width="75.0" height="20" rx="4"/><text class="dp-val" x="272.0" y="127">15 ppm</text></svg><figcaption>Typical values given in a review<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</figcaption></figure><ul><li>One Japanese plant sorted its steel by the tundish sample. Up to 30 ppm it could be shipped, from 30 to 55 ppm it was inspected, above 55 ppm it was sold as a lower grade<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</li><li>The same review shows progress: 40 to 50 ppm at one company in the 1970s, about 20 ppm in the 1990s<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</li><li>Treatment under vacuum reached 10 to 30 ppm. Steel that was only stirred with gas had 35 to 45 ppm<sup class="pr-cite">[<a href="#s-1">1</a>]</sup>.</li></ul>
+</div></details>
+<details class="pr-dive"><summary><b>How the crust grows</b><span>three things at once</span></summary><div class="pr-dive-in">
+<p>A review names three causes. Solid particles stick to the wall. Cold steel freezes on a nozzle that was not hot enough. And the nozzle brick itself reacts with the steel and makes new oxide<sup class="pr-cite">[<a href="#s-3">3</a>]</sup>.</p>
+<p>An older study worked out how much heat the crust takes away. Steel can freeze inside the porous crust and make it strong<sup class="pr-cite">[<a href="#s-4">4</a>]</sup>.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Steels with titanium</b><span>a hard case</span></summary><div class="pr-dive-in">
+<p>Titanium forms nitrides and oxides that stick well. In one plant the crust reached about 20 mm when the steel was 30 °C above its melting point and ran at 1.2 m/min. At 60 °C and 0.80 m/min it stayed below 1.5 mm, and the peeling defect disappeared<sup class="pr-cite">[<a href="#s-2">2</a>]</sup>.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Too much of a good thing</b><span>calcium and sulphur</span></summary><div class="pr-dive-in">
+<p>Calcium is added to make oxides liquid. It also binds sulphur. In a nickel steel, calcium sulphide formed at the very end of freezing, between the grains, where calcium and sulphur had collected. The particles were large and had irregular shapes<sup class="pr-cite">[<a href="#s-5">5</a>]</sup>. So the dose must fit both the oxygen and the sulphur.</p>
+</div></details>
+<details class="pr-dive"><summary><b>Why small particles stay</b><span>Stokes and patience</span></summary><div class="pr-dive-in">
+<p class="pr-eqn">v = g · Δρ · d² / (18 · µ)<small>v: rising speed. Δρ: difference in density. d: diameter. µ: viscosity of liquid steel, about 0.006 Pa·s.</small></p><p class="dp-calc"><b>Example</b> For a round oxide with Δρ = 3,000 kg/m³: 10 µm gives 9.81 × 3000 × (10⁻⁵)² / (18 × 0.006) ≈ 0.03 mm/s. 100 µm gives 100 times more, about 2.7 mm/s.</p><p>A small particle would need hours to rise one metre. It leaves the steel only if it meets others and grows, or if a bubble takes it along. That is why plants stir gently and wait.</p>
+</div></details>
+</section>
+<section class="cx-card pr-check" aria-labelledby="h-check">
+<h2 id="h-check"><span class="pr-emo" aria-hidden="true">🧮</span>Sanity check</h2>
+<p class="pr-check-note">Do the numbers on this page make sense?</p>
+<p><b>How much dust is 15 ppm?</b> 15 grams of oxygen in a tonne of steel make 15 × 102 / 48 ≈ 32 grams of aluminium oxide. A slab of 25 tonnes then holds about 0.8 kg of it. Spread out as 10 µm balls, that is roughly 400 billion particles. The number sounds large, but the steel is still 99.997% free of them by weight.</p>
+</section>
+<section class="cx-card pr-sources" aria-labelledby="h-src">
+<h2 id="h-src"><span class="pr-emo" aria-hidden="true">📚</span>Sources</h2>
+<p class="cx-small">Checked on 25 December 2026. Every paper with a DOI was looked up in Crossref and OpenAlex, the few without one in OpenAlex. None is marked as retracted. Papers were found with OpenAlex, Consensus and SciSpace. For some older ones only the summary could be read, and the text above says no more than that. Links open outside this computer, in your browser.</p>
+<ol class="pr-src">
+<li id="s-1">Zhang &amp; Thomas (2003). State of the Art in Evaluation and Control of Steel Cleanliness. ISIJ International, 43, 271. <a href="https://doi.org/10.2355/isijinternational.43.271" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-2">Feng et al. (2023). Optimization of Continuous Casting for Preventing Surface Peeling Defects on Titanium-Containing Ferrite Stainless Steel. Materials, 16, 1461. <a href="https://doi.org/10.3390/ma16041461" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-3">Yang et al. (2024). Formation and Prevention of Nozzle Clogging during the Continuous Casting of Steels: A Review. ISIJ International, 64, 1. <a href="https://doi.org/10.2355/isijinternational.isijint-2023-376" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+<li id="s-4">Rackers &amp; Thomas (1995). Clogging in Continuous Casting Nozzles. Steelmaking Conference Proceedings. <a href="https://openalex.org/W2188226803" target="_blank" rel="noopener noreferrer">openalex.org ↗</a></li>
+<li id="s-5">Chen et al. (2020). The Three-Dimensional Morphology and Distribution of CaS Inclusions in Continuous Casting Slab of Ni20Mn6 Steel. Materials, 13, 3891. <a href="https://doi.org/10.3390/ma13173891" target="_blank" rel="noopener noreferrer">doi.org ↗</a></li>
+</ol>
+</section>
+<nav class="cx-next pr-next" aria-label="Previous and next defect"><a href="gas-bubbles.html">← Gas bubbles</a><a href="longitudinal-cracks.html">Longitudinal cracks →</a></nav>
+  </main>
+  <script src="../concept.js?v=20261224c"></script>
+</body>
+</html>
