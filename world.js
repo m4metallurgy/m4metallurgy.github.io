@@ -121,6 +121,7 @@
       },
       method: {
         lead: 'Sulphide ores are smelted and electrorefined, oxide ores are leached and electrowon, and scrap is remelted and refined.',
+        link: ['copper/index.html', 'From ore to wire: every step explained, with sources'],
         groups: [
           { title: 'Three routes to cathode', facts: [
             '<strong>Pyrometallurgy:</strong> concentrate is flash-smelted to matte, converted to blister, fire-refined into anodes, then electrorefined to 99.99% copper.',
@@ -133,6 +134,7 @@
       },
       casting: {
         lead: 'Most refined copper is melted again and cast continuously into 8 mm wire rod for cables.',
+        link: ['copper/casting.html', 'Casting copper rod, cut open and explained'],
         groups: [
           { title: 'Casting routes', facts: [
             '<strong>Continuous rod casting:</strong> wheel-and-band or twin-belt casters feed a rolling mill that makes wire rod.',
@@ -161,6 +163,7 @@
       },
       method: {
         lead: 'Two very different ores: tropical laterites (Indonesia, Philippines) and sulphide ores (Russia, Canada).',
+        link: ['battery-metals/nickel-ore.html', 'From red earth to nickel: every step explained, with sources'],
         groups: [
           { title: 'Routes to metal', facts: [
             '<strong>RKEF</strong> (rotary kiln + electric furnace) smelts laterite into nickel pig iron and ferronickel for stainless steel.',
@@ -197,6 +200,7 @@
       },
       method: {
         lead: 'Almost all titanium is still made by the Kroll process, a slow batch reaction from the 1940s.',
+        link: ['titanium/index.html', 'From black sand to jet engines: every step explained, with sources'],
         groups: [
           { title: 'From ore to sponge', facts: [
             '<strong>Chlorination:</strong> rutile or titanium slag with chlorine and coke gives titanium tetrachloride (TiCl₄), purified by distillation.',
@@ -207,6 +211,7 @@
       },
       casting: {
         lead: 'Molten titanium attacks air and almost every crucible, so it is melted in vacuum or inert gas, in water-cooled copper.',
+        link: ['titanium/var.html', 'Vacuum arc remelting, cut open and explained'],
         groups: [
           { title: 'Melting and casting routes', facts: [
             '<strong>Vacuum arc remelting (VAR):</strong> sponge pressed into an electrode is arc-melted into a copper crucible, two or three times for aircraft parts.',
@@ -269,12 +274,13 @@
       },
       method: {
         lead: 'Lithium comes from two sources: hard rock (spodumene) and salt-lake brines.',
+        link: ['battery-metals/index.html', 'From salt lake to battery: every step explained, with sources'],
         groups: [
           { title: 'Routes to lithium chemicals', facts: [
             '<strong>Hard rock</strong> (Australia, Zimbabwe, Brazil, Mali, Canada): spodumene concentrate is roasted at about 1,050 °C, leached with sulphuric acid and refined to carbonate or hydroxide, mostly in China.',
             '<strong>Brine</strong> (Chile, Argentina): salty water is pumped into evaporation ponds for a year or more, then refined to lithium carbonate.',
             'China mines both, plus lithium-rich mica (lepidolite).',
-            '<strong>Direct lithium extraction</strong> pulls lithium from brine with sorbents or membranes, without ponds; several plants are in development.'] }
+            '<strong>Direct lithium extraction</strong> pulls lithium from brine with sorbents or membranes, mostly with little or no evaporation; the first large plants are running.'] }
         ]
       },
       casting: {

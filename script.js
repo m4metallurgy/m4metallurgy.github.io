@@ -135,8 +135,8 @@
     say(nextLine(outfit));
     if (next === 'plant') startReadouts(); else stopReadouts();
   }
-  // the explanation pages link back with index.html#plant (steel) or #aluminium: open straight into plant mode
-  if (location.hash === '#plant' || location.hash === '#aluminium') setTimeout(function () { setMode('plant', true); }, 0);
+  // the explanation pages link back with index.html#plant (steel), #aluminium, #copper, #titanium or #battery-metals: open straight into plant mode
+  if (/^#(plant|aluminium|copper|titanium|battery-metals)$/.test(location.hash)) setTimeout(function () { setMode('plant', true); }, 0);
   var askedAt = 0;
   btn.addEventListener('click', function () {
     // in the plant Jerry stands right between the machines: one stray tap on him must not make the plant disappear
@@ -385,10 +385,11 @@
     setMode('office');
     scene.scrollIntoView({ block: 'start' });
   });
-  // the plant's list follows its switches (steel or aluminium, route, casting): plant3d.js sets data-pop and hidden on the machines
+  // the plant's list follows its switches (metal, route, casting): plant3d.js sets data-pop and hidden on the machines
   var tapList = document.querySelector('.taps-list'), tapTimer = 0;
   function fillTaps() {
-    var groups = [['Making the metal', []], ['Casting and shaping', []], ['What else comes out', []]];
+    var plantBox = document.querySelector('.plant3d');
+    var groups = [['Making the metal', []], [plantBox && plantBox.getAttribute('data-metal') === 'li' ? 'Batteries and metal' : 'Casting and shaping', []], ['What else comes out', []]];
     Array.prototype.forEach.call(scene.querySelectorAll('.p3-tag:not([hidden])'), function (m) {
       var tpl = document.getElementById('pop-' + m.getAttribute('data-pop'));
       var link = tpl && tpl.content.querySelector('.pop-btn');

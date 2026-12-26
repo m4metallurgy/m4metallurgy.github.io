@@ -8,12 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>m4metallurgy</title>
-  <meta name="description" content="Metallurgy explained in plain words: a 3D steel and aluminium plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium and battery metals plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <link rel="canonical" href="https://m4metallurgy.github.io/">
   <meta property="og:site_name" content="m4metallurgy">
   <meta property="og:type" content="website">
   <meta property="og:title" content="m4metallurgy">
-  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel and aluminium plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium and battery metals plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <meta property="og:url" content="https://m4metallurgy.github.io/">
   <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261226a">
+  <link rel="stylesheet" href="styles.css?v=20261226e">
   <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -36,13 +36,13 @@
     <!-- ============ HERO: Jerry's desk, and the plant (click Jerry to switch) ============
          Hover an item to see its label, click it for a pop-up.
          Pop-up texts live in the <template> blocks further down: edit them freely. -->
-    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel or aluminium is made.">
+    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium or battery metals are made.">
 
       <!-- plant mode: a steel-blue wall panel -->
       <div class="plant-wall" aria-hidden="true"></div>
 
       <!-- ===== plant mode in 3D: primary metallurgy left of Jerry, casting right of him =====
-           Two plants share this stage: steel (plant3d.js) and aluminium (plant3d-al.js). The switch in the middle picks one.
+           Five plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js) and battery metals (plant3d-li.js). The switch in the middle picks one.
            The buttons below sit over the machines: hover for a label, click for a pop-up.
            Their labels and pop-ups change with the route (data-label and data-pop are set by the two scripts).
            data-for="steel" or "al": shown only while that metal is chosen. -->
@@ -110,11 +110,118 @@
           <button type="button" class="hot p3-tag p3-by" data-p3="a_slag" data-pop="" data-label="" hidden><span class="p3-name">Salt slag</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="a_fume" data-pop="" data-label="" hidden><span class="p3-name">Fume filter</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="a_dross" data-pop="" data-label="" hidden><span class="p3-name">Dross</span></button>
+          <!-- the copper plant -->
+          <button type="button" class="hot p3-tag" data-p3="c_pit" data-pop="" data-label="" hidden><span class="p3-name">Open pit</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_mill" data-pop="" data-label="" hidden><span class="p3-name">Grinding mills</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_float" data-pop="" data-label="" hidden><span class="p3-name">Flotation</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_conc" data-pop="" data-label="" hidden><span class="p3-name">Concentrate</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_flash" data-pop="" data-label="" hidden><span class="p3-name">Flash furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_conv" data-pop="" data-label="" hidden><span class="p3-name">Converter</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_agg" data-pop="" data-label="" hidden><span class="p3-name">Agglomeration</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_heap" data-pop="" data-label="" hidden><span class="p3-name">Heap leaching</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_pond" data-pop="" data-label="" hidden><span class="p3-name">Rich solution</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_sx" data-pop="" data-label="" hidden><span class="p3-name">Solvent extraction</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_filt" data-pop="" data-label="" hidden><span class="p3-name">Electrolyte filters</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_ew" data-pop="" data-label="" hidden><span class="p3-name">Electrowinning</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_scrap" data-pop="" data-label="" hidden><span class="p3-name">Copper scrap</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_gran" data-pop="" data-label="" hidden><span class="p3-name">Cable granulator</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_tsl" data-pop="" data-label="" hidden><span class="p3-name">Lance furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_tbrc" data-pop="" data-label="" hidden><span class="p3-name">Rotary converter</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_anode" data-pop="" data-label="" hidden><span class="p3-name">Anode furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_wheel" data-pop="" data-label="" hidden><span class="p3-name">Anode casting wheel</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_er" data-pop="" data-label="" hidden><span class="p3-name">Electrorefining</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_cath" data-pop="" data-label="" hidden><span class="p3-name">Cathodes</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_shaft" data-cast data-pop="" data-label="" hidden><span class="p3-name">Shaft furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_cast" data-cast data-pop="" data-label="" hidden><span class="p3-name">Wheel-and-belt caster</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_roll" data-cast data-pop="" data-label="" hidden><span class="p3-name">Rolling mill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_coil" data-cast data-pop="" data-label="" hidden><span class="p3-name">Rod coiler</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_uf" data-cast data-pop="" data-label="" hidden><span class="p3-name">Induction furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_up" data-cast data-pop="" data-label="" hidden><span class="p3-name">Upward caster</span></button>
+          <button type="button" class="hot p3-tag" data-p3="c_ucoil" data-cast data-pop="" data-label="" hidden><span class="p3-name">Rod coils</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_tail" data-pop="" data-label="" hidden><span class="p3-name">Tailings</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_slag" data-pop="" data-label="" hidden><span class="p3-name">Slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_gas" data-pop="" data-label="" hidden><span class="p3-name">Gas to acid</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_raff" data-pop="" data-label="" hidden><span class="p3-name">Spent solution</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_sslag" data-pop="" data-label="" hidden><span class="p3-name">Slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_dust" data-pop="" data-label="" hidden><span class="p3-name">Dust filter</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="c_slime" data-pop="" data-label="" hidden><span class="p3-name">Anode slimes</span></button>
+          <!-- the titanium plant -->
+          <button type="button" class="hot p3-tag" data-p3="t_dune" data-pop="" data-label="" hidden><span class="p3-name">Black sand</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_dredge" data-pop="" data-label="" hidden><span class="p3-name">Dredge</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_spiral" data-pop="" data-label="" hidden><span class="p3-name">Spirals</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_magnet" data-pop="" data-label="" hidden><span class="p3-name">Magnet</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_slag" data-pop="" data-label="" hidden><span class="p3-name">Slag furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_chlor" data-pop="" data-label="" hidden><span class="p3-name">Chlorinator</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_column" data-pop="" data-label="" hidden><span class="p3-name">Distillation</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_kroll" data-pop="" data-label="" hidden><span class="p3-name">Kroll reactor</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_dist" data-pop="" data-label="" hidden><span class="p3-name">Vacuum distillation</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_mg" data-pop="" data-label="" hidden><span class="p3-name">Magnesium cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_scrap" data-pop="" data-label="" hidden><span class="p3-name">Titanium scrap</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_wash" data-pop="" data-label="" hidden><span class="p3-name">Washing drum</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_xray" data-pop="" data-label="" hidden><span class="p3-name">X-ray sorting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_hearth" data-pop="" data-label="" hidden><span class="p3-name">Cold hearth furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_press" data-pop="" data-label="" hidden><span class="p3-name">Press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_round" data-pop="" data-label="" hidden><span class="p3-name">Ingots</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_elec" data-pop="" data-label="" hidden><span class="p3-name">Electrode</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_var" data-pop="" data-label="" hidden><span class="p3-name">Vacuum arc furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_press2" data-cast data-pop="" data-label="" hidden><span class="p3-name">Forging press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_mill" data-cast data-pop="" data-label="" hidden><span class="p3-name">Milling</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_cast" data-cast data-pop="" data-label="" hidden><span class="p3-name">Vacuum casting</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_shell" data-cast data-pop="" data-label="" hidden><span class="p3-name">Ceramic moulds</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_hip" data-cast data-pop="" data-label="" hidden><span class="p3-name">Hot press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_powder" data-cast data-pop="" data-label="" hidden><span class="p3-name">Powder tower</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_print" data-cast data-pop="" data-label="" hidden><span class="p3-name">Laser printer</span></button>
+          <button type="button" class="hot p3-tag" data-p3="t_parts" data-cast data-pop="" data-label="" hidden><span class="p3-name">Finished parts</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="t_waste" data-pop="" data-label="" hidden><span class="p3-name">Waste basin</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="t_pigment" data-pop="" data-label="" hidden><span class="p3-name">White pigment</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="t_chips" data-cast data-pop="" data-label="" hidden><span class="p3-name">Chips</span></button>
+          <!-- the battery metals plant -->
+          <button type="button" class="hot p3-tag" data-p3="b_lake" data-pop="" data-label="" hidden><span class="p3-name">Salt lake</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_ponds" data-pop="" data-label="" hidden><span class="p3-name">Ponds</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_dle" data-pop="" data-label="" hidden><span class="p3-name">Lithium catchers</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_pit" data-pop="" data-label="" hidden><span class="p3-name">Rock mine</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_dms" data-pop="" data-label="" hidden><span class="p3-name">Heavy liquid</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_float" data-pop="" data-label="" hidden><span class="p3-name">Flotation</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_kiln" data-pop="" data-label="" hidden><span class="p3-name">Hot kiln</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_acid" data-pop="" data-label="" hidden><span class="p3-name">Acid roast</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_carb" data-pop="" data-label="" hidden><span class="p3-name">Carbonate tank</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_later" data-pop="" data-label="" hidden><span class="p3-name">Nickel mine</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_nkiln" data-pop="" data-label="" hidden><span class="p3-name">Kiln</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_ef" data-pop="" data-label="" hidden><span class="p3-name">Electric furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_flash" data-pop="" data-label="" hidden><span class="p3-name">Flash furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_conv" data-pop="" data-label="" hidden><span class="p3-name">Converter</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_hpal" data-pop="" data-label="" hidden><span class="p3-name">Autoclave</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_cob" data-pop="" data-label="" hidden><span class="p3-name">Cobalt tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_packs" data-pop="" data-label="" hidden><span class="p3-name">Old batteries</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_shred" data-pop="" data-label="" hidden><span class="p3-name">Shredder</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_drum" data-pop="" data-label="" hidden><span class="p3-name">Hot drum</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_sieve" data-pop="" data-label="" hidden><span class="p3-name">Sieve</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_shaft" data-pop="" data-label="" hidden><span class="p3-name">Battery furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_rleach" data-pop="" data-label="" hidden><span class="p3-name">Leach tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_sx" data-pop="" data-label="" hidden><span class="p3-name">Mixer-settlers</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_pcam" data-cast data-pop="" data-label="" hidden><span class="p3-name">Precursor tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_roller" data-cast data-pop="" data-label="" hidden><span class="p3-name">Roller kiln</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_coat" data-cast data-pop="" data-label="" hidden><span class="p3-name">Coating line</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_cell" data-cast data-pop="" data-label="" hidden><span class="p3-name">Inside a cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_licell" data-cast data-pop="" data-label="" hidden><span class="p3-name">Lithium cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_pellet" data-cast data-pop="" data-label="" hidden><span class="p3-name">Pellet tower</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_cryst" data-cast data-pop="" data-label="" hidden><span class="p3-name">Crystalliser</span></button>
+          <button type="button" class="hot p3-tag" data-p3="b_ew" data-cast data-pop="" data-label="" hidden><span class="p3-name">Electrolysis</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_leach" data-pop="" data-label="" hidden><span class="p3-name">Water tank</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_salt" data-pop="" data-label="" hidden><span class="p3-name">Salt hills</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_mud" data-pop="" data-label="" hidden><span class="p3-name">Red mud</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_car" data-cast data-pop="" data-label="" hidden><span class="p3-name">Electric car</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_bag" data-cast data-pop="" data-label="" hidden><span class="p3-name">Precursor and lithium</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_ingot" data-cast data-pop="" data-label="" hidden><span class="p3-name">Lithium bars</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="b_goods" data-cast data-pop="" data-label="" hidden><span class="p3-name">What they become</span></button>
         </div>
         <div class="p3-bar p3-bar-m">
           <span class="p3-switch p3-metal" role="radiogroup" aria-label="Which metal the plant makes">
-            <button type="button" role="radio" aria-checked="true" data-metal="steel">Steelmaking</button>
-            <button type="button" role="radio" aria-checked="false" data-metal="al">Aluminium making</button>
+            <button type="button" role="radio" aria-checked="true" data-metal="steel">Steel</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="al">Aluminium</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="cu">Copper</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="ti">Titanium</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="li" aria-label="Battery metals">Battery<span class="p3-long"> metals</span></button>
           </span>
         </div>
         <div class="p3-bar p3-bar-l">
@@ -127,9 +234,24 @@
             <button type="button" role="radio" aria-checked="true" data-al-route="primary">From bauxite</button>
             <button type="button" role="radio" aria-checked="false" data-al-route="recycled">From scrap</button>
           </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Copper route" data-for="cu">
+            <button type="button" role="radio" aria-checked="true" data-cu-route="pyro">Sulphide ore</button>
+            <button type="button" role="radio" aria-checked="false" data-cu-route="hydro">Oxide ore</button>
+            <button type="button" role="radio" aria-checked="false" data-cu-route="scrap">Scrap</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Titanium route" data-for="ti">
+            <button type="button" role="radio" aria-checked="true" data-ti-route="ore">From sand</button>
+            <button type="button" role="radio" aria-checked="false" data-ti-route="scrap">From scrap</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Battery metals route" data-for="li">
+            <button type="button" role="radio" aria-checked="true" data-li-route="brine">Brine</button>
+            <button type="button" role="radio" aria-checked="false" data-li-route="rock">Rock</button>
+            <button type="button" role="radio" aria-checked="false" data-li-route="nickel">Nickel</button>
+            <button type="button" role="radio" aria-checked="false" data-li-route="recycle">Recycling</button>
+          </span>
         </div>
         <div class="p3-bar p3-bar-r">
-          <span class="p3-title">Casting</span>
+          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span>
           <span class="p3-switch" role="radiogroup" aria-label="Casting" data-for="steel">
             <button type="button" role="radio" aria-checked="true" data-cast="cc">Continuous</button>
             <button type="button" role="radio" aria-checked="false" data-cast="ingot">Ingot</button>
@@ -137,6 +259,19 @@
           <span class="p3-switch" role="radiogroup" aria-label="Aluminium casting" data-for="al">
             <button type="button" role="radio" aria-checked="true" data-al-cast="dc">Direct-chill</button>
             <button type="button" role="radio" aria-checked="false" data-al-cast="trc">Twin-roll</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Copper casting" data-for="cu">
+            <button type="button" role="radio" aria-checked="true" data-cu-cast="rod">Wheel and belt</button>
+            <button type="button" role="radio" aria-checked="false" data-cu-cast="upcast">Upcast</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Titanium shaping" data-for="ti">
+            <button type="button" role="radio" aria-checked="true" data-ti-cast="forge">Forge</button>
+            <button type="button" role="radio" aria-checked="false" data-ti-cast="cast">Cast</button>
+            <button type="button" role="radio" aria-checked="false" data-ti-cast="print">Print</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="What the battery metals become" data-for="li">
+            <button type="button" role="radio" aria-checked="true" data-li-cast="battery">Battery</button>
+            <button type="button" role="radio" aria-checked="false" data-li-cast="metal">Metal</button>
           </span>
         </div>
       </div>
@@ -345,7 +480,7 @@
           <span class="rim"></span>
         </div>
         <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
-        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel or aluminium is made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium or battery metals are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
           <span class="me" aria-hidden="true">
             <span class="outfit outfit-casual is-on">
               <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
@@ -466,6 +601,9 @@
       <ul>
         <li><a href="process/index.html">All steel steps</a></li>
         <li><a href="aluminium/index.html">All aluminium steps</a></li>
+        <li><a href="copper/index.html">All copper steps</a></li>
+        <li><a href="titanium/index.html">All titanium steps</a></li>
+        <li><a href="battery-metals/index.html">All battery metal steps</a></li>
         <li class="taps-wide"><button type="button" class="taps-back">Back to my desk</button></li>
       </ul>
     </nav>
@@ -684,7 +822,7 @@
     <li>Hard hat on. Let's cast some metal. 🔥</li>
     <li data-touch="Tap a machine to learn what it does.">Hover over the machines to learn what they do.</li>
     <li>The metal is made on the left. It is cast on the right.</li>
-    <li>Steel or aluminium? Pick one with the switch at the top.</li>
+    <li>Steel, aluminium, copper, titanium or battery metals? Pick one with the switch at the top.</li>
   </ul>
 
   <!-- ============ POP-UP TEXTS (edit freely) ============ -->
@@ -1054,6 +1192,538 @@
     <p>The cast strip is wound up under tension. When the coil is full, a shear cuts the strip, the coil is taken away and the next one starts. The caster does not have to stop for this. The coils then go to the cold rolling mill.</p>
     <a class="pop-btn" href="aluminium/twin-roll-casting.html#coil">Full explanation →</a>
   </template>
+  <!-- the 3D plant: copper -->
+  <template id="pop-cu-mining">
+    <h3>⛏️ Open pit</h3>
+    <p>About 90% of copper ore comes out of open pits. A typical large pit is 500 m deep.</p>
+    <p>The ore holds only about 0.7% copper. So one tonne of copper needs about 164 tonnes of ore, and the mine moves about 570 tonnes of rock for it.</p>
+    <p>Dark rock is fresh sulphide ore and goes to the mill. Blue-green rock is oxide ore and goes to the leaching heap.</p>
+    <a class="pop-btn" href="copper/mining.html">Full explanation →</a>
+    <a class="pop-more" href="copper/ore.html">What copper ore is</a>
+  </template>
+  <template id="pop-cu-grinding">
+    <h3>⚙️ Grinding mills</h3>
+    <p>The copper mineral sits in the rock as specks, often finer than a hair. So the whole rock must become fine sand.</p>
+    <p>The big drum is a SAG mill: rocks and steel balls are lifted and fall on the ore. The ball mill grinds finer, and the ring of cyclones sends coarse grains back.</p>
+    <p>For one tonne of copper about 1,600 kWh of electricity go into grinding (own calculation). That is about six times what the refinery needs.</p>
+    <a class="pop-btn" href="copper/grinding.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-flotation">
+    <h3>🫧 Flotation</h3>
+    <p>Air bubbles carry the copper mineral up, the rest of the rock stays below. A chemical called a collector gives the mineral an oily coat, so it clings to the bubbles.</p>
+    <p>The froth holds about 30% copper, 40 times as much as the ore. About 90% of the copper is caught.</p>
+    <p>One tank is cut open here: the rotor stirs, and dark froth runs over the edge.</p>
+    <a class="pop-btn" href="copper/flotation.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-conc">
+    <h3>⚫ Concentrate and dryer</h3>
+    <p>Concentrate is the grey powder from flotation, with about 30% copper. One tonne of copper needs about 3.4 tonnes of it (own calculation).</p>
+    <p>It is dried before a flash furnace, because the powder has to burn in flight.</p>
+    <p>The sulphur and iron in it are the fuel of the smelter.</p>
+    <a class="pop-btn" href="copper/flotation.html#h-out">Full explanation →</a>
+  </template>
+  <template id="pop-cu-smelting">
+    <h3>🔥 Flash furnace</h3>
+    <p>The dry powder falls down the shaft with oxygen and burns in less than a third of a second. The sulphur and iron in it are the fuel.</p>
+    <p>Below, two liquids separate. Heavy matte with 60 to 75% copper sinks. Light slag with the iron floats on top.</p>
+    <p>The furnace is cut open here, so you can see the burning powder and the two layers.</p>
+    <a class="pop-btn" href="copper/smelting.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-converting">
+    <h3>🌋 Converter</h3>
+    <p>Air is blown through liquid matte. First the iron burns and leaves as slag. Then the sulphur burns, and copper is left.</p>
+    <p>The product is blister copper with 99% copper. No fuel is needed, the reactions give all the heat.</p>
+    <p>The drum turns to be filled and emptied. The window in its side is only for you: a real one is closed.</p>
+    <a class="pop-btn" href="copper/converting.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-slag">
+    <h3>🫠 Slag</h3>
+    <p>Slag is molten rock: iron oxide and silica. It carries the iron away.</p>
+    <p>It still holds 1 to 2% copper, more than the ore. So it is cleaned: kept hot and quiet in an electric furnace, or cooled slowly for days and then floated.</p>
+    <p>About 0.7% copper is what finally stays in it.</p>
+    <a class="pop-btn" href="copper/slag.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-gas">
+    <h3>🌫️ Boiler, filter and acid plant</h3>
+    <p>The furnaces give off sulphur dioxide. Without this plant about 2 tonnes of it per tonne of copper would go into the air.</p>
+    <p>Here the gas makes steam, loses its dust, takes up oxygen on a catalyst and becomes sulphuric acid: about 3 tonnes per tonne of copper (own calculation).</p>
+    <p>About 30% of all sulphuric acid in the world comes from smelter and roaster gas.</p>
+    <a class="pop-btn" href="copper/gas.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-anode">
+    <h3>🔥 Anode furnace</h3>
+    <p>The last cleaning with fire. Air burns the last sulphur, then gas takes the oxygen out again. This second step is still called poling, from the time when wet tree trunks were pushed into the melt.</p>
+    <p>What is left is 98 to 99.5% copper. A test in Hamburg showed that hydrogen can do the job of natural gas.</p>
+    <a class="pop-btn" href="copper/anode.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-wheel">
+    <h3>🎡 Casting wheel</h3>
+    <p>Liquid copper runs into moulds on a turning wheel. While the wheel turns the plates freeze and are cooled with water.</p>
+    <p>Each plate has two ears, so that it can hang in the refinery cell. It must be flat, or it would touch its neighbour.</p>
+    <a class="pop-btn" href="copper/anode.html#closer">Full explanation →</a>
+  </template>
+  <template id="pop-cu-refining">
+    <h3>⚡ Tankhouse</h3>
+    <p>Raw copper plates and thin steel sheets hang in blue acid. Current makes the copper dissolve on one side and settle on the other, 99.99% pure.</p>
+    <p>Gold and silver do not dissolve. They fall to the floor as dark slime.</p>
+    <p>If you have set the plant to oxide ore, the same kind of hall wins copper straight from the liquid. That is called electrowinning.</p>
+    <a class="pop-btn" href="copper/refining.html">Full explanation →</a>
+    <a class="pop-more" href="copper/electrowinning.html">Electrowinning</a>
+  </template>
+  <template id="pop-cu-cathode">
+    <h3>🟧 Cathodes</h3>
+    <p>The product of the refinery: plates with 99.99% copper. This is the form in which copper is traded all over the world.</p>
+    <p>Machines peel them off the steel sheets. The sheets are used again and again.</p>
+    <p>Next they are melted and cast into rod, the start of every wire.</p>
+    <a class="pop-btn" href="copper/refining.html#h-out">Full explanation →</a>
+    <a class="pop-more" href="copper/casting.html">Casting rod</a>
+  </template>
+  <template id="pop-cu-slime">
+    <h3>🥇 Slime plant</h3>
+    <p>The dark mud from the floor of the cells holds the gold and silver of the ore: only 5 to 10 kg per tonne of copper.</p>
+    <p>It is leached, roasted and melted. Then silver and gold are won by electrolysis.</p>
+    <p>Gold makes about a quarter of a copper smelter’s income in one example. And about 90% of the world’s selenium comes from this mud.</p>
+    <a class="pop-btn" href="copper/slime.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-leaching">
+    <h3>💧 Leaching heap</h3>
+    <p>Weak acid drips on a heap of broken ore for months. It dissolves the copper, and blue liquid comes out below.</p>
+    <p>At one plant in Chile 75 to 85% of the copper came out in 180 to 250 days.</p>
+    <p>For sulphides like chalcocite bacteria help: they recharge the iron that attacks the mineral.</p>
+    <a class="pop-btn" href="copper/leaching.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-agglomeration">
+    <h3>🥁 Agglomeration drum</h3>
+    <p>Crushed ore turns in this drum with some acid. The fine dust sticks to the coarse pieces.</p>
+    <p>So the heap stays open, and acid and air can pass through it. A rest of some days after this helps: in one test 14 warm days gave 79% extraction, cold ones only 6%.</p>
+    <a class="pop-btn" href="copper/leaching.html#h-phys">Full explanation →</a>
+  </template>
+  <template id="pop-cu-pls">
+    <h3>🔵 Pregnant solution pond</h3>
+    <p>Blue liquid from the heap with a few grams of copper per litre. “Pregnant” means loaded with copper.</p>
+    <p>It is too thin and too dirty for electrolysis. So it goes to solvent extraction, where an oil fishes out only the copper.</p>
+    <a class="pop-btn" href="copper/leaching.html#h-out">Full explanation →</a>
+    <a class="pop-more" href="copper/extraction.html">Solvent extraction</a>
+  </template>
+  <template id="pop-cu-extraction">
+    <h3>⚗️ Mixer-settlers</h3>
+    <p>An oil fishes the copper out of the thin blue liquid and leaves the iron behind. Then strong acid takes the copper out of the oil.</p>
+    <p>In the small box the liquids are stirred, in the long basin they part again: oil on top, water below.</p>
+    <p>For every copper ion the water gets acid back. So the heap gets its acid returned for free.</p>
+    <a class="pop-btn" href="copper/extraction.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-raffinate">
+    <h3>🟢 Raffinate pond</h3>
+    <p>The liquid that is left when the oil has taken the copper. It is acid again and nearly free of copper.</p>
+    <p>It is pumped back to the heap. So water and acid run in a circle.</p>
+    <a class="pop-btn" href="copper/extraction.html#h-out">Full explanation →</a>
+    <a class="pop-more" href="copper/leaching.html">Heap leaching</a>
+  </template>
+  <template id="pop-cu-electrowinning">
+    <h3>🔋 Electrowinning</h3>
+    <p>Current pulls the copper straight out of the blue liquid onto steel plates. The anode is lead and does not dissolve. Oxygen bubbles off there.</p>
+    <p>It takes about 2 volts per cell, seven times as much electricity as refining. But no mill, smelter or converter is needed.</p>
+    <p>22% of the mined copper was won this way in 2025.</p>
+    <a class="pop-btn" href="copper/electrowinning.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-filters">
+    <h3>🧽 Electrolyte filters</h3>
+    <p>Before the liquid goes to electrowinning, the last drops of oil have to come out. Oil on the cathode would burn dark spots into the copper.</p>
+    <p>The filters catch oil and solids. Then the clean, rich liquid goes to the cells.</p>
+    <a class="pop-btn" href="copper/extraction.html#deeper">Full explanation →</a>
+    <a class="pop-more" href="copper/electrowinning.html">Electrowinning</a>
+  </template>
+  <template id="pop-cu-scrap">
+    <h3>♻️ Scrap yard</h3>
+    <p>Copper can be melted again and again without losing its quality. In 2025 about 34% of all copper used was recycled.</p>
+    <p>Clean wire is only melted. Old motors, pipes and circuit boards bring other metals along, so they need a special furnace and the refinery.</p>
+    <a class="pop-btn" href="copper/scrap.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-granulator">
+    <h3>✂️ Cable granulator</h3>
+    <p>Old cable is chopped into crumbs. Then air and shaking tables separate the light plastic from the heavy copper.</p>
+    <p>The copper crumbs are clean enough to be melted straight away.</p>
+    <a class="pop-btn" href="copper/scrap.html#h-phys">Full explanation →</a>
+  </template>
+  <template id="pop-cu-lance">
+    <h3>🌪️ Lance furnace</h3>
+    <p>A steel lance reaches into the melt and blows in air, oxygen and fuel. The melt splashes and swallows whole circuit boards.</p>
+    <p>Coke takes the oxygen off the old copper. The product is “black copper” with about 80% copper.</p>
+    <p>The same furnace type also smelts concentrate.</p>
+    <a class="pop-btn" href="copper/scrap.html#closer">Full explanation →</a>
+    <a class="pop-more" href="copper/smelting.html">Smelting</a>
+  </template>
+  <template id="pop-cu-tbrc">
+    <h3>🛢️ Turning converter</h3>
+    <p>A tilted drum turns while oxygen is blown onto the melt from above. Iron, tin, lead and zinc burn out one after the other.</p>
+    <p>Black copper goes in with about 80% copper and comes out with about 96%.</p>
+    <a class="pop-btn" href="copper/scrap.html#h-phys">Full explanation →</a>
+  </template>
+  <template id="pop-cu-dust">
+    <h3>🌁 Dust filter</h3>
+    <p>Zinc boils in the scrap furnace, burns in the gas and becomes a white dust. Cloth bags catch it.</p>
+    <p>The dust is sold to zinc makers. The gas is burnt hot and cooled fast before, so that no dioxins form.</p>
+    <a class="pop-btn" href="copper/scrap.html#closer">Full explanation →</a>
+  </template>
+  <template id="pop-cu-shaft">
+    <h3>🔥 Shaft furnace</h3>
+    <p>Cathodes slide down a tall shaft and melt in a gas flame. The flame gets just a little too little air, so that the copper takes up no extra oxygen.</p>
+    <p>The melt runs into a holding furnace and from there to the casting wheel.</p>
+    <a class="pop-btn" href="copper/casting.html#h-phys">Full explanation →</a>
+  </template>
+  <template id="pop-cu-casting">
+    <h3>🌊 Wheel and belt</h3>
+    <p>Liquid copper runs into a groove in a turning wheel. A steel belt closes the groove. Half a turn later the bar is solid and leaves glowing.</p>
+    <p>It goes straight into the rolling mill, in the same heat. In one plant the bar runs with 10.5 m per minute, about 47 tonnes per hour (own calculation).</p>
+    <a class="pop-btn" href="copper/casting.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-induction">
+    <h3>🧲 Induction furnace</h3>
+    <p>A coil heats the copper with its own currents. There is no flame, and charcoal on top keeps the air away.</p>
+    <p>So the copper stays free of oxygen: less than 10 ppm (textbook value).</p>
+    <a class="pop-btn" href="copper/casting.html#h-phys">Full explanation →</a>
+  </template>
+  <template id="pop-cu-upcast">
+    <h3>⬆️ Upcasting</h3>
+    <p>Water-cooled dies dip into the melt, and thin rods are pulled upwards in small steps. They freeze on the way.</p>
+    <p>No air touches them, so this copper is free of oxygen. It is used for very fine wire and for parts that are welded.</p>
+    <a class="pop-btn" href="copper/casting.html#closer">Full explanation →</a>
+  </template>
+  <template id="pop-cu-rolling">
+    <h3>🧻 Rolling mill</h3>
+    <p>The bar is still glowing from the casting wheel. A row of rolls presses it smaller and smaller, down to rod with 8 mm.</p>
+    <p>Rolling in the same heat saves energy and breaks the coarse cast grains into fine ones.</p>
+    <a class="pop-btn" href="copper/casting.html#h-phys">Full explanation →</a>
+    <a class="pop-more" href="copper/wire.html">From rod to wire</a>
+  </template>
+  <template id="pop-cu-wire">
+    <h3>🧵 Rod coils</h3>
+    <p>Rod with 8 mm, wound into coils. This is what wire makers buy.</p>
+    <p>They pull it through smaller and smaller dies. One metre of rod becomes 1,600 m of wire with 0.2 mm.</p>
+    <p>Drawing makes the wire hard, a short pulse of heat makes it soft again.</p>
+    <a class="pop-btn" href="copper/wire.html">Full explanation →</a>
+  </template>
+  <template id="pop-cu-waste">
+    <h3>🏔️ Tailings pond</h3>
+    <p>The rock without its copper, ground to fine mud. For one tonne of copper about 160 tonnes of it stay behind (own calculation).</p>
+    <p>It settles behind a dam, and the water is pumped back to the mill. The dam must stay safe for ever, so some are even watched by radar satellites.</p>
+    <a class="pop-btn" href="copper/waste.html">Full explanation →</a>
+  </template>
+  <!-- the 3D plant: titanium -->
+  <template id="pop-ti-ore">
+    <h3>🏖️ Black sand</h3>
+    <p>Rivers and waves have sorted this ore for us. Heavy black ilmenite and red rutile stay on the beach, light quartz is washed away.</p>
+    <p>Ilmenite is an oxide of iron and titanium. It makes up about 90% of the titanium minerals that people use.</p>
+    <p>The dune is cut open here, so you can see the dark layer.</p>
+    <a class="pop-btn" href="titanium/ore.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-mining">
+    <h3>⛴️ Dredge</h3>
+    <p>The dredge floats on a pond that it digs itself. Its cutter loosens the sand, a pump sucks it up.</p>
+    <p>At Richards Bay in South Africa such a raft moves 2 to 3 metres a day. More than 90% of the sand goes straight back.</p>
+    <p>No blasting, no chemicals: only water.</p>
+    <a class="pop-btn" href="titanium/mining.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-spirals">
+    <h3>🌀 Spirals and separation</h3>
+    <p>Sand and water run down the spirals. Light quartz is thrown outwards, heavy black grains stay inside.</p>
+    <p>Then magnets pull out ilmenite, and high voltage parts rutile from zircon.</p>
+    <a class="pop-btn" href="titanium/mining.html#closer">Full explanation →</a>
+  </template>
+  <template id="pop-ti-slag">
+    <h3>🌋 Slag furnace</h3>
+    <p>Here the slag is the product. Carbon pulls the iron out of ilmenite, and titanium oxide stays behind in the slag, at about 1,650 °C.</p>
+    <p>Liquid iron collects below and is sold as well.</p>
+    <p>The furnace is cut open. The dark skin on the wall is frozen slag: it protects the wall from the melt.</p>
+    <a class="pop-btn" href="titanium/slag.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-chlor">
+    <h3>🟢 Chlorinator</h3>
+    <p>Chlorine blows through a bed of slag and coke at about 1,000 °C. The titanium leaves its oxygen behind and flies off as a vapour, titanium tetrachloride.</p>
+    <p>Without the coke nothing would happen: carbon takes the oxygen.</p>
+    <p>The reactor is cut open here. The grains dance in the gas.</p>
+    <a class="pop-btn" href="titanium/chlorination.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-purify">
+    <h3>💧 Distillation columns</h3>
+    <p>The yellow liquid is distilled until it is clear as water. Silicon chloride boils off first, iron chloride stays at the bottom.</p>
+    <p>Vanadium boils almost at the same temperature as titanium chloride, so oil or a metal has to catch it.</p>
+    <p>After this step nothing can be cleaned any more.</p>
+    <a class="pop-btn" href="titanium/purification.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-kroll">
+    <h3>⚗️ Kroll reactor</h3>
+    <p>Titanium chloride drips onto molten magnesium in a sealed steel pot full of argon. Magnesium takes the chlorine, titanium grows as a grey sponge.</p>
+    <p>The largest pots make 10 to 13 tonnes in one go. One cycle takes more than ten days.</p>
+    <p>The pot is cut open here. Molten salt sinks to the bottom and is pushed out.</p>
+    <a class="pop-btn" href="titanium/kroll.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-dist">
+    <h3>🌫️ Vacuum distillation</h3>
+    <p>Two pots, one hot and one cold. In the hot one salt and magnesium evaporate out of the sponge. In the cold one they settle.</p>
+    <p>It runs at 1,000 °C in a vacuum, about 90 hours for a cake of 10 tonnes.</p>
+    <p>Then the cake is pushed out, cut and crushed.</p>
+    <a class="pop-btn" href="titanium/distillation.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-mg">
+    <h3>🔋 Magnesium cells</h3>
+    <p>Electric current splits the salt from the Kroll reactor into magnesium and chlorine. Both are used again.</p>
+    <p>This takes 8.5 to 10 kWh per kilogram of magnesium. In Japan about 60% of the CO₂ of titanium sponge comes from this power.</p>
+    <p>The green pipe carries the chlorine back to the chlorinator.</p>
+    <a class="pop-btn" href="titanium/magnesium.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-electrode">
+    <h3>🧱 Electrode press</h3>
+    <p>Sponge, clean scrap and alloy metals are weighed, mixed and pressed to blocks. No glue is needed: the soft grains hook into each other.</p>
+    <p>The blocks are welded in argon to a long rod. This rod is the electrode for the next furnace.</p>
+    <a class="pop-btn" href="titanium/electrode.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-var">
+    <h3>⚡ Vacuum arc furnace</h3>
+    <p>An electric arc melts the tip of the titanium rod in a vacuum. Drops fall into a copper mould cooled with water and freeze to an ingot.</p>
+    <p>No brick could hold molten titanium. So the titanium freezes on the copper and becomes its own pot.</p>
+    <p>Ingots are melted two or three times, each time turned upside down.</p>
+    <a class="pop-btn" href="titanium/var.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-hearth">
+    <h3>🛁 Cold hearth furnace</h3>
+    <p>Scrap melts in a flat copper trough under electron beams. Titanium flows through it like a shallow river.</p>
+    <p>Splinters of tools sink and freeze into the skin at the bottom. Hard nitride grains have time to dissolve.</p>
+    <p>It needs no electrode and is one of the safest ways to use scrap for engine parts.</p>
+    <a class="pop-btn" href="titanium/hearth.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-forge">
+    <h3>🔨 Forging press</h3>
+    <p>The ingot is kneaded hot. Its coarse plates break up into fine, round grains.</p>
+    <p>It starts above 1,000 °C, where titanium is soft, and ends just below, where the grains stay fine.</p>
+    <p>For one kilogram that flies, 12 to 20 kilograms are bought. The rest becomes chips.</p>
+    <a class="pop-btn" href="titanium/forging.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-alloys">
+    <h3>🧬 Finished titanium</h3>
+    <p>A fan wheel of a jet engine and a hip joint. Titanium is about 45% lighter than steel and does not rust in sea water.</p>
+    <p>With 6% aluminium and 4% vanadium it becomes the standard alloy of aircraft.</p>
+    <p>Even a little oxygen makes it stronger, too much makes it brittle.</p>
+    <a class="pop-btn" href="titanium/alloys.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-cast">
+    <h3>🏺 Casting furnace</h3>
+    <p>Titanium melts in a copper crucible that is cooled with water. Then it is poured quickly into a hot ceramic mould.</p>
+    <p>The metal is only about 50 °C above its melting point, so there is no time to lose.</p>
+    <p>Afterwards hot argon at 1,000 bar presses hidden pores shut.</p>
+    <a class="pop-btn" href="titanium/casting.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-powder">
+    <h3>⚪ Powder tower</h3>
+    <p>A clean titanium bar melts at the top. Argon jets tear the melt into drops, which freeze to tiny balls while they fall.</p>
+    <p>Most are about 50 micrometres wide, thinner than a hair. Printers need them round and nearly free of oxygen.</p>
+    <a class="pop-btn" href="titanium/powder.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-print">
+    <h3>🖨️ 3D printer</h3>
+    <p>A laser melts the outline of a part in a thin layer of powder. Then the table sinks and the next layer follows, thousands of times.</p>
+    <p>Little is cut away afterwards. But the surface is rough, and a rough printed part has only about 30% of the ideal fatigue strength.</p>
+    <a class="pop-btn" href="titanium/printing.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-scrap">
+    <h3>♻️ Titanium scrap</h3>
+    <p>Bright chips from the milling of aircraft parts. For one Boeing 787 about 80 to 100 tonnes of scrap are left.</p>
+    <p>Clean chips become a new ingot with about 95% less energy than new metal.</p>
+    <p>If they hold too much oxygen, they can only go into steel. Nobody can take the oxygen out on a large scale yet.</p>
+    <a class="pop-btn" href="titanium/scrap.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-pigment">
+    <h3>🎨 White pigment</h3>
+    <p>Most titanium never becomes metal. The clear liquid is burnt with oxygen and falls out as snow-white powder.</p>
+    <p>It is the white in paint, plastics and paper, because it throws light back better than any other common powder.</p>
+    <p>The chlorine goes back to the start.</p>
+    <a class="pop-btn" href="titanium/pigment.html">Full explanation →</a>
+  </template>
+  <template id="pop-ti-waste">
+    <h3>🏔️ Lined basin</h3>
+    <p>All the iron from the ore has to go somewhere. Lime turns acid waste into iron mud and gypsum, and a lined basin holds them.</p>
+    <p>Part of it becomes cement, bricks or salts for water treatment.</p>
+    <p>The largest burden for the climate is the power for the magnesium cells.</p>
+    <a class="pop-btn" href="titanium/waste.html">Full explanation →</a>
+  </template>
+  <!-- the 3D plant: lithium and battery metals -->
+  <template id="pop-bm-lake">
+    <h3>🏜️ Salt lake</h3>
+    <p>In high deserts water runs into basins with no way out. The sun takes the water, the salts stay.</p>
+    <p>Under the white crust sits a brine with 0.02 to 0.14% lithium. Pumps bring it up.</p>
+    <p>The lake is cut open here, so you can see the brine in the salt.</p>
+    <a class="pop-btn" href="battery-metals/lithium-ore.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/ponds.html">What happens in the ponds</a>
+  </template>
+  <template id="pop-bm-pit">
+    <h3>⛏️ Spodumene mine</h3>
+    <p>Spodumene is a hard, pale green mineral with up to 8% lithium oxide. It sits in pegmatite, a rock with giant crystals.</p>
+    <p>The ore holds only 1 to 2% lithium oxide, so most of the rock has to be sorted out.</p>
+    <a class="pop-btn" href="battery-metals/lithium-ore.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/spodumene.html">How the crystals are sorted out</a>
+  </template>
+  <template id="pop-bm-ponds">
+    <h3>☀️ Brine ponds</h3>
+    <p>The sun dries the brine for more than a year. First table salt falls out, then potassium salts, then magnesium salts. Lithium stays to the end.</p>
+    <p>In Chile it goes from 0.2 to 6% lithium in about 18 months.</p>
+    <p>For each tonne of lithium carbonate about 115 tonnes of other salts are left.</p>
+    <a class="pop-btn" href="battery-metals/ponds.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/waste.html">Water, waste and climate</a>
+  </template>
+  <template id="pop-bm-dle">
+    <h3>🧲 Direct extraction</h3>
+    <p>The brine runs through columns full of beads. The beads hold lithium and let the other salts pass.</p>
+    <p>Fresh water then washes the lithium off. No sun and no huge ponds are needed, and the brine can go back underground.</p>
+    <p>More than 90% of the lithium can be recovered. Ponds get about half.</p>
+    <a class="pop-btn" href="battery-metals/dle.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/ponds.html">Compare with ponds</a>
+  </template>
+  <template id="pop-bm-dms">
+    <h3>⚖️ Sorting by weight</h3>
+    <p>The crushed rock falls into a heavy liquid. Quartz and feldspar float. Spodumene is heavier and sinks.</p>
+    <p>Fine grains are caught with soap and air bubbles in flotation cells.</p>
+    <p>From 4.5 tonnes of ore comes 1 tonne of concentrate with 6% lithium oxide.</p>
+    <a class="pop-btn" href="battery-metals/spodumene.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/roasting.html">What the heat does next</a>
+  </template>
+  <template id="pop-bm-kiln">
+    <h3>🔥 Roasting kiln</h3>
+    <p>Raw spodumene does not react with acid. At about 1,000 °C the crystal swells by almost a third and opens.</p>
+    <p>In a second kiln at 250 °C sulphuric acid pulls the lithium out. Water dissolves it.</p>
+    <p>About 9 to 10 tonnes of residue are left per tonne of lithium carbonate.</p>
+    <a class="pop-btn" href="battery-metals/roasting.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/lithium-salts.html">From solution to white powder</a>
+  </template>
+  <template id="pop-bm-carb">
+    <h3>🧂 Lithium carbonate</h3>
+    <p>Soda ash is stirred into the hot lithium solution. White crystals fall out: lithium carbonate.</p>
+    <p>It must be 99.5% pure for batteries. With lime it can be turned into lithium hydroxide, which nickel-rich batteries need.</p>
+    <p>One tonne of it holds only 188 kg of lithium.</p>
+    <a class="pop-btn" href="battery-metals/lithium-salts.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/cathode.html">How it becomes a battery powder</a>
+  </template>
+  <template id="pop-bm-licell">
+    <h3>🔋 Lithium cell</h3>
+    <p>Molten salt at about 420 °C. A strong current splits lithium chloride into lithium metal and chlorine gas.</p>
+    <p>The metal is lighter than the salt and floats on top. Each kilogram costs 25 to 50 kWh.</p>
+    <p>Only a small part of all lithium becomes metal. Most goes into batteries as a salt.</p>
+    <a class="pop-btn" href="battery-metals/lithium-metal.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/lithium-salts.html">Where the salt comes from</a>
+  </template>
+  <template id="pop-bm-laterite">
+    <h3>🌴 Nickel laterite</h3>
+    <p>Tropical rain dissolves the rock for millions of years. Iron stays on top as rust. Nickel seeps down and gathers in the green layer.</p>
+    <p>The yellow soil goes to acid leaching, the green layer to the electric furnace.</p>
+    <p>Two thirds of the nickel in 2025 came from Indonesia.</p>
+    <a class="pop-btn" href="battery-metals/nickel-ore.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/rkef.html">The furnace route</a>
+    <a class="pop-more" href="battery-metals/hpal.html">The acid route</a>
+  </template>
+  <template id="pop-bm-flash">
+    <h3>🔥 Flash furnace</h3>
+    <p>Dry nickel concentrate falls with oxygen down a hot shaft. Its iron and sulphur burn, so hardly any fuel is needed.</p>
+    <p>Matte, a melt of nickel, copper, cobalt and sulphur, sinks to the bottom. The slag with the iron floats on top.</p>
+    <p>The gas is turned into sulphuric acid.</p>
+    <a class="pop-btn" href="battery-metals/matte.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/refining.html">How it becomes pure nickel</a>
+  </template>
+  <template id="pop-bm-rkef">
+    <h3>⚡ Kiln and electric furnace</h3>
+    <p>A coal-fired kiln dries and heats the green soil. An electric furnace melts it at about 1,600 °C.</p>
+    <p>Drops of iron and nickel sink to the bottom. Most of the ore becomes slag.</p>
+    <p>About two thirds of all nickel is made this way, mostly for stainless steel.</p>
+    <a class="pop-btn" href="battery-metals/rkef.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/matte.html">The cleaner cousin: matte</a>
+  </template>
+  <template id="pop-bm-hpal">
+    <h3>🧪 Pressure vessel</h3>
+    <p>Yellow nickel soil is cooked with sulphuric acid at about 260 °C and 43 bar. After an hour 94% of the nickel and cobalt are dissolved.</p>
+    <p>The steel wall is lined with titanium, because the acid would eat plain steel.</p>
+    <p>About 100 tonnes of red tailings are left per tonne of nickel.</p>
+    <a class="pop-btn" href="battery-metals/hpal.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/separation.html">How nickel and cobalt part</a>
+  </template>
+  <template id="pop-bm-cobalt">
+    <h3>🔵 Cobalt tanks</h3>
+    <p>Cobalt comes along with copper or nickel. In the black ore it dissolves only with the help of sulphur dioxide.</p>
+    <p>The liquid turns pink. Later the cobalt is thrown out as a hydroxide and shipped to the refinery.</p>
+    <p>Three quarters of the cobalt comes from Congo.</p>
+    <a class="pop-btn" href="battery-metals/cobalt.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/separation.html">How nickel and cobalt part</a>
+  </template>
+  <template id="pop-bm-sx">
+    <h3>🌈 Splitting nickel and cobalt</h3>
+    <p>A special oil takes cobalt out of the green nickel water. The oil turns blue and floats up.</p>
+    <p>Acid takes the cobalt back out. More than 99.9% can be separated in two steps.</p>
+    <p>Mined metal and recycled metal go through the same tanks.</p>
+    <a class="pop-btn" href="battery-metals/separation.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/refining.html">What is made from the clean solutions</a>
+  </template>
+  <template id="pop-bm-refine">
+    <h3>💎 Pure nickel</h3>
+    <p>For batteries, green crystals of nickel sulphate grow from the clean solution at about 50 °C.</p>
+    <p>In the pellet tower, nickel arrives as a gas and settles on hot balls. This nickel is 99.99% pure.</p>
+    <p>The gas, nickel carbonyl, is extremely poisonous, so everything is sealed.</p>
+    <a class="pop-btn" href="battery-metals/refining.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/precursor.html">How the salts become a powder</a>
+  </template>
+  <template id="pop-bm-pcam">
+    <h3>⚪ Precursor reactor</h3>
+    <p>Nickel, cobalt and manganese salts flow into a fast stirred tank with caustic soda and ammonia.</p>
+    <p>Tiny round balls grow, about 5 to 14 thousandths of a millimetre wide. The metals are mixed atom by atom.</p>
+    <p>The pH has to stay at about 11 for many hours.</p>
+    <a class="pop-btn" href="battery-metals/precursor.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/cathode.html">Into the kiln with lithium</a>
+  </template>
+  <template id="pop-bm-cathode">
+    <h3>⚫ Cathode kiln</h3>
+    <p>Balls of nickel, cobalt and manganese hydroxide are mixed with lithium and baked for about a day.</p>
+    <p>At about 800 °C in oxygen the lithium moves between the sheets of metal oxide. The powder turns black.</p>
+    <p>This powder decides the range and the price of a battery.</p>
+    <a class="pop-btn" href="battery-metals/cathode.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/cells.html">From powder to battery</a>
+  </template>
+  <template id="pop-bm-cells">
+    <h3>🔋 Cell factory</h3>
+    <p>Black paste is spread on thin foil, dried in a long oven, pressed and stacked. Then the cell is filled and charged for the first time.</p>
+    <p>Almost half of the energy goes into drying.</p>
+    <p>A 60 kWh car battery with nickel holds about 6 kg of lithium, 41 kg of nickel and 5 kg of cobalt.</p>
+    <a class="pop-btn" href="battery-metals/cells.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/black-mass.html">What happens at the end of its life</a>
+  </template>
+  <template id="pop-bm-shred">
+    <h3>♻️ Old batteries to black mass</h3>
+    <p>Old cells are emptied of current and cut into pieces under nitrogen.</p>
+    <p>A hot drum burns the glue away at about 500 °C. Then the black powder falls off the foil.</p>
+    <p>This powder, black mass, holds the lithium, nickel, cobalt and graphite.</p>
+    <a class="pop-btn" href="battery-metals/black-mass.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/recycle-leaching.html">How the metals are taken out</a>
+    <a class="pop-more" href="battery-metals/waste.html">What recycling saves</a>
+  </template>
+  <template id="pop-bm-bsmelt">
+    <h3>🔥 Battery furnace</h3>
+    <p>Old batteries fall in from the top. Graphite, plastic and aluminium burn and heat the furnace.</p>
+    <p>Cobalt, nickel and copper run out as an alloy, more than 95% of them. Lithium stays in the slag.</p>
+    <p>It is simple and takes every kind of battery, but the graphite is lost.</p>
+    <a class="pop-btn" href="battery-metals/recycle-smelting.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/recycle-leaching.html">The gentler ways</a>
+  </template>
+  <template id="pop-bm-bleach">
+    <h3>🧫 Leaching black mass</h3>
+    <p>Acid and a little peroxide dissolve the black powder. Graphite stays on the filter.</p>
+    <p>Then one metal after the other is taken out. Lithium comes last.</p>
+    <p>In a US study, metal from old batteries needed 77% less energy than metal from mines.</p>
+    <a class="pop-btn" href="battery-metals/recycle-leaching.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/black-mass.html">Where the powder comes from</a>
+  </template>
+  <template id="pop-bm-waste">
+    <h3>🏔️ Salt hill and red mud</h3>
+    <p>Ponds leave about 115 t of salt per tonne of lithium carbonate. Acid plants leave about 100 t of mud per tonne of nickel.</p>
+    <p>The mud is pressed and stacked. In very wet places such stacks have failed.</p>
+    <p>The largest climate burden of a nickel-rich battery is usually the nickel.</p>
+    <a class="pop-btn" href="battery-metals/waste.html">Full explanation →</a>
+    <a class="pop-more" href="battery-metals/black-mass.html">Recycling instead of mining</a>
+  </template>
 
   <template id="pop-sensors">
     <h3>📡 Sensors</h3>
@@ -1072,8 +1742,8 @@
   </template>
 
   <script src="world-map.js?v=20261215b"></script>
-  <script src="world.js?v=20261225a"></script>
-  <script src="script.js?v=20261226a"></script>
-  <script src="plant3d-loader.js?v=20261226a"></script>
+  <script src="world.js?v=20261226e"></script>
+  <script src="script.js?v=20261226e"></script>
+  <script src="plant3d-loader.js?v=20261226e"></script>
 </body>
 </html>

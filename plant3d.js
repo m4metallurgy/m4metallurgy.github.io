@@ -1,5 +1,5 @@
-// m4metallurgy: the plant in 3D, shown when Jerry suits up. This file draws the steel plant; plant3d-al.js draws the
-// aluminium plant with the helpers from here. The switch at the top picks one of them.
+// m4metallurgy: the plant in 3D, shown when Jerry suits up. This file draws the steel plant; plant3d-al.js and
+// plant3d-cu.js, plant3d-ti.js and plant3d-li.js draw the aluminium, copper, titanium and battery metals plants with the helpers from here. The switch at the top picks one of them.
 //   Left of Jerry:  primary metallurgy. BF–BOF route (raw materials, crushing and screening, coke ovens, sinter strand
 //                   and pellet disc, blast furnace with stoves, torpedo car, desulphurisation, oxygen converter) or EAF
 //                   route (ore and pellets, reducing gas, DRI shaft furnace, HBI briquetting, scrap yard, electric arc
@@ -420,13 +420,19 @@
   var route = 'bof', cast = 'cc';
   try { route = localStorage.getItem('m4-plant-route') === 'eaf' ? 'eaf' : 'bof'; cast = localStorage.getItem('m4-plant-cast') === 'ingot' ? 'ingot' : 'cc'; } catch (e) { /* ignore */ }
   // which metal: the process pages come back with #plant (steel) or #aluminium, else the last choice counts
-  var metal = 'steel', alRoute = 'primary', alCast = 'dc';
+  var metal = 'steel', alRoute = 'primary', alCast = 'dc', cuRoute = 'pyro', cuCast = 'rod', tiRoute = 'ore', tiCast = 'forge', liRoute = 'brine', liCast = 'battery';
   try {
-    metal = localStorage.getItem('m4-plant-metal') === 'al' ? 'al' : 'steel';
+    metal = { al: 'al', cu: 'cu', ti: 'ti', li: 'li' }[localStorage.getItem('m4-plant-metal')] || 'steel';
     alRoute = localStorage.getItem('m4-plant-al-route') === 'recycled' ? 'recycled' : 'primary';
     alCast = localStorage.getItem('m4-plant-al-cast') === 'trc' ? 'trc' : 'dc';
+    cuRoute = { hydro: 'hydro', scrap: 'scrap' }[localStorage.getItem('m4-plant-cu-route')] || 'pyro';
+    cuCast = localStorage.getItem('m4-plant-cu-cast') === 'upcast' ? 'upcast' : 'rod';
+    tiRoute = localStorage.getItem('m4-plant-ti-route') === 'scrap' ? 'scrap' : 'ore';
+    tiCast = { cast: 'cast', print: 'print' }[localStorage.getItem('m4-plant-ti-cast')] || 'forge';
+    liRoute = { rock: 'rock', nickel: 'nickel', recycle: 'recycle' }[localStorage.getItem('m4-plant-li-route')] || 'brine';
+    liCast = localStorage.getItem('m4-plant-li-cast') === 'metal' ? 'metal' : 'battery';
   } catch (e) { /* ignore */ }
-  if (location.hash === '#plant') metal = 'steel'; else if (location.hash === '#aluminium') metal = 'al';
+  if (location.hash === '#plant') metal = 'steel'; else if (location.hash === '#aluminium') metal = 'al'; else if (location.hash === '#copper') metal = 'cu'; else if (location.hash === '#titanium') metal = 'ti'; else if (location.hash === '#battery-metals') metal = 'li';
 
   // ---------- ground, rails, distant plant ----------
   // the front part (FLOOR_FRONT) only shows in narrow windows and on phones, where the view reaches further down
@@ -2297,42 +2303,47 @@
     });
   }
 
-  /* ---------- the aluminium plant (plant3d-al.js), built the first time it is chosen ---------- */
-  var al = null, alLists = null;
-  function buildAl() {
-    if (al || !window.M4AluminiumPlant) return;
-    // the helpers write moving things into these lists: give the aluminium plant lists of its own
+  /* ---------- the other plants (plant3d-al.js, plant3d-cu.js, plant3d-ti.js, plant3d-li.js), each built the first time it is chosen ---------- */
+  var others = { al: { make: 'M4AluminiumPlant' }, cu: { make: 'M4CopperPlant' }, ti: { make: 'M4TitaniumPlant' }, li: { make: 'M4BatteryPlant' } };
+  function buildOther(key) {
+    var o = others[key];
+    if (o.plant || !window[o.make]) return;
+    // the helpers write moving things into these lists: give each plant lists of its own
     var keep = [streams, smokes, sparkSets, conveyors, gasFlows];
     streams = []; smokes = []; sparkSets = []; conveyors = []; gasFlows = [];
-    al = window.M4AluminiumPlant({
+    var pl = o.plant = window[o.make]({
       THREE: THREE, V: V, rnd: rnd, rr: rr, clamp01: clamp01, ss: ss, seg: seg, frac: frac, lerp: lerp, track: track, track1: track1, flick: flick,
       std: std, hot: hot, M: M, mesh: mesh, put: put, boxM: boxM, cylM: cylM, beam: beam, pipe: pipe, railing: railing, between: between, lathe: lathe,
       sprite: sprite, setGlow: setGlow, makeStream: makeStream, setStream: setStream, smoke: smoke, sparks: sparks, conveyor: conveyor, pile: pile,
       gasPipe: gasPipe, stackBands: stackBands, makeCanvas: makeCanvas, tex: tex, noisy: noisy, PUFF: PUFF, UNIT_BOX: UNIT_BOX, UNIT_CYL: UNIT_CYL, CYCLE: CYCLE
     });
-    alLists = { smokes: smokes, sparkSets: sparkSets, conveyors: conveyors, gasFlows: gasFlows };
+    o.lists = { smokes: smokes, sparkSets: sparkSets, conveyors: conveyors, gasFlows: gasFlows };
     streams = keep[0]; smokes = keep[1]; sparkSets = keep[2]; conveyors = keep[3]; gasFlows = keep[4];
-    Object.keys(al.groups).forEach(function (k) { world.add(al.groups[k]); });
-    Object.keys(al.TAGS).forEach(function (k) { TAGS[k] = al.TAGS[k]; TAGS[k].metal = 'al'; });
-    Object.keys(al.BELOW).forEach(function (k) { BELOW[k] = 1; });
-    Object.keys(al.BESIDE).forEach(function (k) { BESIDE[k] = 1; });
+    Object.keys(pl.groups).forEach(function (k) { world.add(pl.groups[k]); });
+    Object.keys(pl.TAGS).forEach(function (k) { TAGS[k] = pl.TAGS[k]; TAGS[k].metal = key; });
+    Object.keys(pl.BELOW).forEach(function (k) { BELOW[k] = 1; });
+    Object.keys(pl.BESIDE).forEach(function (k) { BESIDE[k] = 1; });
     linkTags();
   }
-  function updateAl(time) {
-    alLists.conveyors.forEach(function (c) { updateConveyor(c, time); });
-    alLists.gasFlows.forEach(function (f) { f.t.offset.y = -frac(time * 0.9); });
-    al.update(time);
-    alLists.smokes.forEach(function (e) { updateSmoke(e, time); });
-    alLists.sparkSets.forEach(function (e) { updateSparks(e, time); });
-    farSmokes.forEach(function (e) { updateSmoke(e, time); });         // the chimneys in the haze belong to both plants
+  function updateOther(time) {
+    var o = others[metal], seen = function (e) { for (var p = e; p; p = p.parent) if (!p.visible) return false; return true; };
+    o.lists.conveyors.forEach(function (c) { if (seen(c.lumps.parent)) updateConveyor(c, time); });
+    o.lists.gasFlows.forEach(function (f) { f.t.offset.y = -frac(time * 0.9); });
+    o.plant.update(time);
+    o.lists.smokes.forEach(function (e) { updateSmoke(e, time); });
+    o.lists.sparkSets.forEach(function (e) { updateSparks(e, time); });
+    farSmokes.forEach(function (e) { updateSmoke(e, time); });         // the chimneys in the haze belong to every plant
   }
+  function routeNow() { return metal === 'al' ? alRoute : metal === 'cu' ? cuRoute : metal === 'ti' ? tiRoute : metal === 'li' ? liRoute : route; }
+  function castNowOf() { return metal === 'al' ? alCast : metal === 'cu' ? cuCast : metal === 'ti' ? tiCast : metal === 'li' ? liCast : cast; }
+  function fits(want, now) { return !want || (Array.isArray(want) ? want.indexOf(now) >= 0 : want === now); }
   function pick(v) { return v && typeof v === 'object' && !Array.isArray(v) && (v.bof || v.eaf) ? v[route] : v; }
   var corners = [];
   for (var cI = 0; cI < 8; cI++) corners.push(V(0, 0, 0));
   function applyTags() {
     Object.keys(TAGS).forEach(function (key) {
       var tg = TAGS[key]; if (!tg.el) return;
-      var isAl = metal === 'al', show = (tg.metal === 'al') === isAl && (!tg.only || tg.only === (isAl ? alRoute : route)) && (!tg.cast || tg.cast === (isAl ? alCast : cast));
+      var show = (tg.metal || 'steel') === metal && fits(tg.only, routeNow()) && fits(tg.cast, castNowOf());
       tg.el.hidden = !show;
       tg.cur = pick(tg.box);
       var name = pick(tg.name), label = pick(tg.label), pop = pick(tg.pop);
@@ -2398,15 +2409,16 @@
   }, true);
 
   function applyRoute() {
-    var isAl = metal === 'al';
-    if (isAl) {
-      buildAl();
-      if (!al) { metal = 'steel'; isAl = false; } else al.set(alRoute, alCast);
-    }
-    G.both.visible = !isAl;
-    G.bf.visible = !isAl && route === 'bof'; G.eaf.visible = !isAl && route === 'eaf';
-    G.cc.visible = !isAl && cast === 'cc'; G.ingot.visible = !isAl && cast === 'ingot';
-    if (al) { al.groups.both.visible = isAl; if (!isAl) ['prim', 'rec', 'dc', 'trc'].forEach(function (k) { al.groups[k].visible = false; }); }
+    if (metal !== 'steel') { buildOther(metal); if (!others[metal].plant) metal = 'steel'; }
+    var steel = metal === 'steel';
+    G.both.visible = steel;
+    G.bf.visible = steel && route === 'bof'; G.eaf.visible = steel && route === 'eaf';
+    G.cc.visible = steel && cast === 'cc'; G.ingot.visible = steel && cast === 'ingot';
+    Object.keys(others).forEach(function (k) {
+      var pl = others[k].plant; if (!pl) return;
+      Object.keys(pl.groups).forEach(function (g) { pl.groups[g].visible = k === metal; });
+      if (k === metal) pl.set(routeNow(), castNowOf());
+    });
     SWITCHES.forEach(function (sw) {
       Array.prototype.forEach.call(box.querySelectorAll('.p3-bar button[' + sw[0] + ']'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute(sw[0]) === sw[1]())); });
     });
@@ -2419,7 +2431,13 @@
     ['data-route', function () { return route; }, function (v) { route = v; }, 'm4-plant-route'],
     ['data-cast', function () { return cast; }, function (v) { cast = v; }, 'm4-plant-cast'],
     ['data-al-route', function () { return alRoute; }, function (v) { alRoute = v; }, 'm4-plant-al-route'],
-    ['data-al-cast', function () { return alCast; }, function (v) { alCast = v; }, 'm4-plant-al-cast']
+    ['data-al-cast', function () { return alCast; }, function (v) { alCast = v; }, 'm4-plant-al-cast'],
+    ['data-cu-route', function () { return cuRoute; }, function (v) { cuRoute = v; }, 'm4-plant-cu-route'],
+    ['data-cu-cast', function () { return cuCast; }, function (v) { cuCast = v; }, 'm4-plant-cu-cast'],
+    ['data-ti-route', function () { return tiRoute; }, function (v) { tiRoute = v; }, 'm4-plant-ti-route'],
+    ['data-ti-cast', function () { return tiCast; }, function (v) { tiCast = v; }, 'm4-plant-ti-cast'],
+    ['data-li-route', function () { return liRoute; }, function (v) { liRoute = v; }, 'm4-plant-li-route'],
+    ['data-li-cast', function () { return liCast; }, function (v) { liCast = v; }, 'm4-plant-li-cast']
   ];
   function choose(sw, value) {
     if (sw[1]() === value) return;
@@ -2427,7 +2445,7 @@
     setTimeout(function () {
       sw[2](value);
       try { localStorage.setItem(sw[3], value); } catch (e) { /* ignore */ }
-      var first = metal === 'al' && !al;
+      var first = metal !== 'steel' && !others[metal].plant;
       applyRoute();
       if (first) applyTheme(); else renderOnce();    // new materials take the light or dark setting too
       box.classList.remove('p3-switching');
@@ -2506,7 +2524,7 @@
   function renderOnce() {
     if (!W || broken) return;
     if (effort) renderer.shadowMap.needsUpdate = !running || drawn++ % 5 === 0;
-    placeCamera(); if (metal === 'al') updateAl(simTime); else update(simTime);
+    placeCamera(); if (metal === 'steel') update(simTime); else updateOther(simTime);
     renderer.render(world, camera); placeTags();
   }
   function frame(now) {
