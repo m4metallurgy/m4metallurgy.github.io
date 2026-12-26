@@ -984,6 +984,17 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
   .tl-item { flex-basis: 72%; }
 }
 
+/* A phone held sideways: the pop-up stands at the side, whole on the screen, and scrolls if it is long. */
+@media (hover: none) and (max-height: 520px) and (min-width: 621px) {
+  .pop, .pop.wide { position: fixed; left: auto !important; right: 60px; top: 12px !important; width: min(360px, 48vw); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .pop.at-left { left: 12px !important; right: auto; }
+}
+/* In a pop-up that scrolls, the X stays in reach, and it is big enough for a finger. */
+@media (max-width: 620px), (hover: none) and (max-height: 520px) {
+  .pop-close { position: sticky; float: right; top: -6px; right: auto; z-index: 1; width: 40px; height: 40px; margin: -10px -12px 0 6px; background: var(--card); font-size: 26px; }
+  .pop h3 { margin-right: 0; }
+}
+
 /* People who prefer less motion get a calm, still page. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

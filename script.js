@@ -25,9 +25,10 @@
   };
   var bubble = wrap.querySelector('.bubble');
   var bubbleText = bubble.querySelector('.bubble-text');
+  var touchOnly = window.matchMedia('(hover: none)').matches;
   function readLines(sel) {
     return Array.prototype.map.call(document.querySelectorAll(sel + ' li'), function (li) {
-      return li.textContent.trim();
+      return (touchOnly && li.getAttribute('data-touch')) || li.textContent.trim();
     }).filter(Boolean);
   }
   var lines = { casual: readLines('.lines-casual'), safety: readLines('.lines-safety') };
@@ -92,12 +93,12 @@
 
   // speech bubble
   var hideTimer = 0;
-  function say(text) {
+  function say(text, ms) {
     bubbleText.textContent = text;
     bubble.classList.add('show');
     clearBubble();
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () { bubble.classList.remove('show'); }, 3400);
+    hideTimer = setTimeout(function () { bubble.classList.remove('show'); }, ms || 3400);
   }
   function nextLine(kind) {
     var list = lines[kind];
@@ -136,13 +137,30 @@
   }
   // the explanation pages link back with index.html#plant (steel) or #aluminium: open straight into plant mode
   if (location.hash === '#plant' || location.hash === '#aluminium') setTimeout(function () { setMode('plant', true); }, 0);
+  var askedAt = 0;
   btn.addEventListener('click', function () {
+    // in the plant Jerry stands right between the machines: one stray tap on him must not make the plant disappear
+    if (finger && mode() === 'plant' && Date.now() - askedAt > 5000) {
+      askedAt = Date.now();
+      say('Tap me once more to go back to my desk.', 5000);
+      return;
+    }
+    askedAt = 0;
     setMode(mode() === 'plant' ? 'office' : 'plant');
     // re-label once the new outfit is showing
-    setTimeout(function () { if (btn.matches(':hover')) showLabel(btn); }, reduceMotion ? 0 : 170);
+    setTimeout(function () { if (!finger && btn.matches(':hover')) showLabel(btn); }, reduceMotion ? 0 : 170);
   });
 
-  /* ---------- hand-written hover labels ---------- */
+  /* ---------- hand-written hover labels ----------
+     Only for a mouse or the keyboard. A finger can't hover: there a tap goes straight to the pop-up. */
+  var finger = false;
+  document.addEventListener('pointerdown', function (ev) { finger = ev.pointerType === 'touch'; }, true);
+  function onHover(el, enter, leave) {
+    el.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'touch') enter(); });
+    el.addEventListener('pointerleave', function (ev) { if (ev.pointerType !== 'touch') leave(); });
+    el.addEventListener('focus', function () { if (!finger) enter(); });
+    el.addEventListener('blur', leave);
+  }
   var label = scene.querySelector('.hover-label');
   var labelText = label.querySelector('.hl-text');
   function labelFor(el) {
@@ -244,7 +262,7 @@
   /* ---------- pop-ups ---------- */
   var pop = scene.querySelector('.pop');
   var popBody = pop.querySelector('.pop-body');
-  var openHot = null;
+  var openHot = null, openName = '', openedAt = 0;
   function closePop() {
     if (pop.hidden) return;
     pop.hidden = true;
@@ -273,12 +291,18 @@
     if (name === 'world') { closePop(); hideLabel(); window.openWorld(el); return; }
     var tpl = document.getElementById('pop-' + name);
     if (!tpl) return;
-    if (openHot === el && !pop.hidden) { closePop(); return; }
+    if (openHot === el && !pop.hidden) {          // a second click closes it again; a second tap doesn't: people often tap twice
+      if (!finger) closePop();
+      return;
+    }
     closePop();
     popBody.textContent = '';
     popBody.appendChild(tpl.content.cloneNode(true));
     pop.hidden = false;
     openHot = el;
+    openedAt = Date.now();
+    openName = name;
+    pop.scrollTop = 0;
     el.classList.add('is-open');
     hideLabel();
     // place it next to the item: below it, above it, or beside it, whichever fits the scene
@@ -291,6 +315,7 @@
     var left = Math.max(B.l + 8, Math.min(B.r - pw - 8, cx - pw / 2));
     var below = r.bottom - s.top + 10;
     var above = r.top - s.top - ph - 10;
+    pop.classList.toggle('at-left', cx > s.width / 2);   // phone held sideways: open on the side away from the item
     var top;
     if ((r.top + r.height / 2 - s.top) < s.height * 0.45 && below + ph <= s.height + 80) top = below;
     else if (above >= -10) top = above;
@@ -312,24 +337,40 @@
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePop(); });
   document.addEventListener('click', function (ev) {
+    if (finger && Date.now() - openedAt < 500) return;   // the second half of a double tap
     if (!pop.hidden && !pop.contains(ev.target) && !(openHot && openHot.contains(ev.target))) closePop();
   });
 
+  // Fingers are wider than the things in the picture on a phone: a tap that just misses one still opens it.
+  function nearHot(x, y, reach) {
+    var best = null;
+    Array.prototype.forEach.call(scene.querySelectorAll(mode() === 'plant' ? '.p3-tag:not([hidden]), .pl.hot, .plant-front .hot' : '.office-wall .hot, .desk-hots .hot'), function (h) {
+      var r = h.getBoundingClientRect();
+      if (!r.width || getComputedStyle(h).visibility === 'hidden') return;
+      var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d <= reach) { reach = d; best = h; }
+    });
+    return best;
+  }
+  scene.addEventListener('click', function (ev) {
+    if (!finger || !ev.isTrusted || ev.target.closest('.hot, .p3-bar, .pop')) return;
+    var plant = mode() === 'plant', onJerry = btn.contains(ev.target);
+    var near = nearHot(ev.clientX, ev.clientY, plant ? (onJerry ? 10 : 24) : (onJerry ? 5 : 12));
+    if (!near) return;
+    ev.stopPropagation();                               // not a tap on Jerry, and not a tap beside the pop-up
+    openPop(near);
+  }, true);
+
   var hots = scene.querySelectorAll('.hot');
   Array.prototype.forEach.call(hots, function (h) {
-    h.addEventListener('mouseenter', function () { if (pop.hidden || openHot !== h) showLabel(h); });
-    h.addEventListener('mouseleave', hideLabel);
-    h.addEventListener('focus', function () { showLabel(h); });
-    h.addEventListener('blur', hideLabel);
+    onHover(h, function () { if (pop.hidden || openHot !== h) showLabel(h); }, hideLabel);
     h.addEventListener('click', function (ev) { ev.stopPropagation(); openPop(h); });
     h.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openPop(h); }
     });
   });
-  btn.addEventListener('mouseenter', function () { showLabel(btn); });
-  btn.addEventListener('mouseleave', hideLabel);
-  btn.addEventListener('focus', function () { showLabel(btn); });
-  btn.addEventListener('blur', hideLabel);
+  onHover(btn, function () { showLabel(btn); }, hideLabel);
 
   /* ---------- phones: the names as a list to tap, under the picture ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-tap]'), function (b) {
@@ -371,6 +412,8 @@
   if (machines) new MutationObserver(function () {
     clearTimeout(tapTimer);
     tapTimer = setTimeout(fillTaps, 30);
+    // another metal or route was chosen: the pop-up of a machine that is no longer there goes away with it
+    if (openHot && openHot.classList.contains('p3-tag') && (openHot.hidden || openHot.getAttribute('data-pop') !== openName)) closePop();
   }).observe(machines, { attributes: true, attributeFilter: ['data-pop', 'hidden'], subtree: true });
 
   /* ---------- the hanging lamp swings when you click it ---------- */

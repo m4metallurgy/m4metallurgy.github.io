@@ -23,22 +23,27 @@
   /* ======================================================================
      renderer, camera, light
      ====================================================================== */
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  } catch (e) { fail(); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  stage.appendChild(renderer.domElement);
-
-  var world = new THREE.Scene();
-  var pmrem = new THREE.PMREMGenerator(renderer);
-  world.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  // How much work the graphics chip gets: 0 = computers, 1 = phones and tablets, 2 and 3 = after the graphics
+  // have failed on this device (see "the graphics stopped" near the end of this file).
+  var effort = window.matchMedia('(hover: none)').matches || Math.min(screen.width, screen.height) < 700 ? 1 : 0;
+  var renderer, world = new THREE.Scene();
+  function makeRenderer() {
+    var r = new THREE.WebGLRenderer({ antialias: effort < 2, powerPreference: effort ? 'default' : 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, effort < 2 ? 2 : effort < 3 ? 1.5 : 1));
+    r.outputEncoding = THREE.sRGBEncoding;
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.shadowMap.enabled = effort < 3;
+    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.autoUpdate = !effort;    // phones draw the shadows only now and then (see renderOnce)
+    var pmrem = new THREE.PMREMGenerator(r);
+    world.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    r.domElement.setAttribute('aria-hidden', 'true');
+    r.domElement.addEventListener('webglcontextlost', graphicsStopped);
+    renderer = r;
+    stage.appendChild(r.domElement);
+  }
+  try { makeRenderer(); } catch (e) { fail(); return; }
 
   var camera = new THREE.PerspectiveCamera(18, 3, 2, 700);
   var CAM = new THREE.Vector3(0, 30, 120), LOOK = new THREE.Vector3(0, 8.6, 0);
@@ -49,7 +54,7 @@
   var sun = new THREE.DirectionalLight(0xfff0dc, 2.2);
   sun.position.set(-34, 70, 46);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(effort ? 1024 : 2048);
   var sc = sun.shadow.camera;
   sc.left = -64; sc.right = 64; sc.top = 44; sc.bottom = -44; sc.near = 10; sc.far = 220;
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
@@ -2403,7 +2408,7 @@
     G.cc.visible = !isAl && cast === 'cc'; G.ingot.visible = !isAl && cast === 'ingot';
     if (al) { al.groups.both.visible = isAl; if (!isAl) ['prim', 'rec', 'dc', 'trc'].forEach(function (k) { al.groups[k].visible = false; }); }
     SWITCHES.forEach(function (sw) {
-      Array.prototype.forEach.call(box.querySelectorAll('button[' + sw[0] + ']'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute(sw[0]) === sw[1]())); });
+      Array.prototype.forEach.call(box.querySelectorAll('.p3-bar button[' + sw[0] + ']'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute(sw[0]) === sw[1]())); });
     });
     box.setAttribute('data-metal', metal);
     applyTags();
@@ -2429,7 +2434,7 @@
     }, reduceMotion ? 0 : 180);
   }
   SWITCHES.forEach(function (sw) {
-    var btns = Array.prototype.slice.call(box.querySelectorAll('button[' + sw[0] + ']'));
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.p3-bar button[' + sw[0] + ']'));   // only the switches: the casting machines carry a data-cast mark too
     btns.forEach(function (b, i) {
       b.addEventListener('click', function (ev) { ev.stopPropagation(); choose(sw, b.getAttribute(sw[0])); });
       b.addEventListener('keydown', function (ev) {                                        // arrow keys move between the choices
@@ -2484,7 +2489,7 @@
   }
   var sway = { x: 0, y: 0, tx: 0, ty: 0 };
   window.addEventListener('pointermove', function (ev) {
-    if (reduceMotion) return;
+    if (reduceMotion || ev.pointerType === 'touch') return;      // a finger scrolls the page: keep the machines still under it
     var r = box.getBoundingClientRect();
     sway.tx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width / 2)));
     sway.ty = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height / 2)));
@@ -2497,15 +2502,17 @@
   }
   var closeUp = null;
 
-  var running = false, raf = 0, last = 0;
+  var running = false, raf = 0, last = 0, drawn = 0;
   function renderOnce() {
-    if (!W) return;
+    if (!W || broken) return;
+    if (effort) renderer.shadowMap.needsUpdate = !running || drawn++ % 5 === 0;
     placeCamera(); if (metal === 'al') updateAl(simTime); else update(simTime);
     renderer.render(world, camera); placeTags();
   }
   function frame(now) {
     raf = 0;
     if (!running) return;
+    if (effort && now - last < 30) { raf = requestAnimationFrame(frame); return; }      // 30 pictures a second are enough on a phone
     var dt = Math.min(0.1, (now - last) / 1000); last = now;
     simTime += dt;
     renderOnce();
@@ -2517,11 +2524,46 @@
     if (go && !running) { running = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); }
     if (!go) running = false;
   }
-  document.addEventListener('visibilitychange', sync);
+  document.addEventListener('visibilitychange', function () {
+    sync();
+    if (document.hidden || !wanted) return;
+    if (broken) repair(); else if (!running) renderOnce();
+  });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }).observe(box);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(box);
   else window.addEventListener('resize', resize);
-  renderer.domElement.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); fail(); });
+  /* ---------- the graphics stopped ----------
+     Phones take the graphics memory away when it runs short, or while another app is open. The picture is then gone for
+     good, so start it again on a fresh canvas, with less work each time. Only if that keeps failing, the drawn plant
+     takes over. Everything else (machines, route, clock of the heat) is still in memory and carries on. */
+  var broken = false, tries = 0, repairTimer = 0;
+  function graphicsStopped(ev) {
+    if (ev.target !== renderer.domElement || broken) return;
+    broken = true;
+    box.classList.remove('is-ready');                 // shows "Loading the plant…"
+    clearTimeout(repairTimer);
+    repairTimer = setTimeout(repair, 300);
+  }
+  function repair() {
+    clearTimeout(repairTimer);
+    if (!broken || document.hidden) return;           // in the background: wait until the page is looked at again
+    if (++tries > 4) { fail(); return; }
+    effort = Math.min(3, Math.max(effort, 1) + 1);
+    var old = renderer;
+    old.domElement.removeEventListener('webglcontextlost', graphicsStopped);
+    old.domElement.remove();
+    try {
+      if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+      sun.shadow.mapSize.setScalar(1024);
+      old.dispose();
+      makeRenderer();
+    } catch (e) { repairTimer = setTimeout(repair, 1500 * tries); return; }
+    broken = false;
+    applyTheme();
+    resize();
+    if (wanted) box.classList.add('is-ready');
+    setTimeout(function () { if (!broken) tries = 0; }, 60000);
+  }
 
   linkTags();
   applyRoute();
@@ -2529,7 +2571,7 @@
   resize();
 
   window.M4Plant3D = {
-    start: function () { wanted = true; resize(); box.classList.add('is-ready'); sync(); },
+    start: function () { wanted = true; resize(); if (broken) repair(); else box.classList.add('is-ready'); sync(); },
     stop: function () { wanted = false; sync(); },
     // for testing: jump to a moment of the heat
     at: function (t) { simTime = t; renderOnce(); },
