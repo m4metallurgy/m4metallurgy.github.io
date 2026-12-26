@@ -8,12 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>m4metallurgy</title>
-  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium and battery metals plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals and magnet plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <link rel="canonical" href="https://m4metallurgy.github.io/">
   <meta property="og:site_name" content="m4metallurgy">
   <meta property="og:type" content="website">
   <meta property="og:title" content="m4metallurgy">
-  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium and battery metals plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals and magnet plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <meta property="og:url" content="https://m4metallurgy.github.io/">
   <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261226e">
+  <link rel="stylesheet" href="styles.css?v=20261226f">
   <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -36,13 +36,13 @@
     <!-- ============ HERO: Jerry's desk, and the plant (click Jerry to switch) ============
          Hover an item to see its label, click it for a pop-up.
          Pop-up texts live in the <template> blocks further down: edit them freely. -->
-    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium or battery metals are made.">
+    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals or rare earth magnets are made.">
 
       <!-- plant mode: a steel-blue wall panel -->
       <div class="plant-wall" aria-hidden="true"></div>
 
       <!-- ===== plant mode in 3D: primary metallurgy left of Jerry, casting right of him =====
-           Five plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js) and battery metals (plant3d-li.js). The switch in the middle picks one.
+           Six plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js), battery metals (plant3d-li.js) and rare earths (plant3d-re.js). The switch in the middle picks one.
            The buttons below sit over the machines: hover for a label, click for a pop-up.
            Their labels and pop-ups change with the route (data-label and data-pop are set by the two scripts).
            data-for="steel" or "al": shown only while that metal is chosen. -->
@@ -214,6 +214,50 @@
           <button type="button" class="hot p3-tag p3-by" data-p3="b_bag" data-cast data-pop="" data-label="" hidden><span class="p3-name">Precursor and lithium</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="b_ingot" data-cast data-pop="" data-label="" hidden><span class="p3-name">Lithium bars</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="b_goods" data-cast data-pop="" data-label="" hidden><span class="p3-name">What they become</span></button>
+          <!-- the rare earth and magnet plant -->
+          <button type="button" class="hot p3-tag" data-p3="r_pit" data-pop="" data-label="" hidden><span class="p3-name">Rock mine</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_mill" data-pop="" data-label="" hidden><span class="p3-name">Ball mill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_magsep" data-pop="" data-label="" hidden><span class="p3-name">Magnetic ring</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_float" data-pop="" data-label="" hidden><span class="p3-name">Flotation</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_kiln" data-pop="" data-label="" hidden><span class="p3-name">Acid kiln</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_hill" data-pop="" data-label="" hidden><span class="p3-name">Clay hill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_basin" data-pop="" data-label="" hidden><span class="p3-name">Collecting pond</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_carb" data-pop="" data-label="" hidden><span class="p3-name">Carbonate tank</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_old" data-pop="" data-label="" hidden><span class="p3-name">Old motors and disks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_drum" data-pop="" data-label="" hidden><span class="p3-name">Hydrogen drum</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_sieve" data-pop="" data-label="" hidden><span class="p3-name">Sieve</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_clean" data-pop="" data-label="" hidden><span class="p3-name">Cleaning tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_leach" data-pop="" data-label="" hidden><span class="p3-name">Leach tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_sx" data-pop="" data-label="" hidden><span class="p3-name">Separation hall</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_oxide" data-pop="" data-label="" hidden><span class="p3-name">Oxide kiln</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_cell" data-pop="" data-label="" hidden><span class="p3-name">Electrolysis cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_retort" data-cast data-pop="" data-label="" hidden><span class="p3-name">Vacuum furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_strip" data-cast data-pop="" data-label="" hidden><span class="p3-name">Strip caster</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_hydro" data-cast data-pop="" data-label="" hidden><span class="p3-name">Hydrogen vessel</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_jet" data-cast data-pop="" data-label="" hidden><span class="p3-name">Jet mill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_press" data-cast data-pop="" data-label="" hidden><span class="p3-name">Press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_sinter" data-cast data-pop="" data-label="" hidden><span class="p3-name">Sintering furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_magnet" data-cast data-pop="" data-label="" hidden><span class="p3-name">Magnetiser</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_motor" data-cast data-pop="" data-label="" hidden><span class="p3-name">Motor</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_smret" data-cast data-pop="" data-label="" hidden><span class="p3-name">Vacuum furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_spin" data-cast data-pop="" data-label="" hidden><span class="p3-name">Melt spinner</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_mix" data-cast data-pop="" data-label="" hidden><span class="p3-name">Mixing screw</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_mould" data-cast data-pop="" data-label="" hidden><span class="p3-name">Moulding press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_smco" data-cast data-pop="" data-label="" hidden><span class="p3-name">Samarium-cobalt furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="r_sat" data-cast data-pop="" data-label="" hidden><span class="p3-name">Satellite</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_pond" data-pop="" data-label="" hidden><span class="p3-name">Tailings pond</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_store" data-pop="" data-label="" hidden><span class="p3-name">Covered store</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_ek" data-pop="" data-label="" hidden><span class="p3-name">Test plot</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_sorted" data-pop="" data-label="" hidden><span class="p3-name">Copper, aluminium, steel</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_sludge" data-pop="" data-label="" hidden><span class="p3-name">Cutting sludge</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_bars" data-pop="" data-label="" hidden><span class="p3-name">Oxide and metal</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_diff" data-cast data-pop="" data-label="" hidden><span class="p3-name">Diffusion</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_cut" data-cast data-pop="" data-label="" hidden><span class="p3-name">Cutting and coating</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_car" data-cast data-pop="" data-label="" hidden><span class="p3-name">Electric car</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_wind" data-cast data-pop="" data-label="" hidden><span class="p3-name">Wind turbine</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_rings" data-cast data-pop="" data-label="" hidden><span class="p3-name">Bonded rings</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_smblk" data-cast data-pop="" data-label="" hidden><span class="p3-name">Samarium-cobalt blocks</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="r_small" data-cast data-pop="" data-label="" hidden><span class="p3-name">What they become</span></button>
         </div>
         <div class="p3-bar p3-bar-m">
           <span class="p3-switch p3-metal" role="radiogroup" aria-label="Which metal the plant makes">
@@ -222,6 +266,7 @@
             <button type="button" role="radio" aria-checked="false" data-metal="cu">Copper</button>
             <button type="button" role="radio" aria-checked="false" data-metal="ti">Titanium</button>
             <button type="button" role="radio" aria-checked="false" data-metal="li" aria-label="Battery metals">Battery<span class="p3-long"> metals</span></button>
+            <button type="button" role="radio" aria-checked="false" data-metal="re">Rare earths</button>
           </span>
         </div>
         <div class="p3-bar p3-bar-l">
@@ -249,9 +294,14 @@
             <button type="button" role="radio" aria-checked="false" data-li-route="nickel">Nickel</button>
             <button type="button" role="radio" aria-checked="false" data-li-route="recycle">Recycling</button>
           </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Rare earth route" data-for="re">
+            <button type="button" role="radio" aria-checked="true" data-re-route="rock">Rock</button>
+            <button type="button" role="radio" aria-checked="false" data-re-route="clay">Clay</button>
+            <button type="button" role="radio" aria-checked="false" data-re-route="recycle">Recycling</button>
+          </span>
         </div>
         <div class="p3-bar p3-bar-r">
-          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span>
+          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span><span class="p3-title" data-for="re">Magnets</span>
           <span class="p3-switch" role="radiogroup" aria-label="Casting" data-for="steel">
             <button type="button" role="radio" aria-checked="true" data-cast="cc">Continuous</button>
             <button type="button" role="radio" aria-checked="false" data-cast="ingot">Ingot</button>
@@ -272,6 +322,10 @@
           <span class="p3-switch" role="radiogroup" aria-label="What the battery metals become" data-for="li">
             <button type="button" role="radio" aria-checked="true" data-li-cast="battery">Battery</button>
             <button type="button" role="radio" aria-checked="false" data-li-cast="metal">Metal</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Kind of magnet" data-for="re">
+            <button type="button" role="radio" aria-checked="true" data-re-cast="sinter">Sintered</button>
+            <button type="button" role="radio" aria-checked="false" data-re-cast="bonded">Bonded</button>
           </span>
         </div>
       </div>
@@ -480,7 +534,7 @@
           <span class="rim"></span>
         </div>
         <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
-        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium or battery metals are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals or rare earth magnets are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
           <span class="me" aria-hidden="true">
             <span class="outfit outfit-casual is-on">
               <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
@@ -604,6 +658,7 @@
         <li><a href="copper/index.html">All copper steps</a></li>
         <li><a href="titanium/index.html">All titanium steps</a></li>
         <li><a href="battery-metals/index.html">All battery metal steps</a></li>
+        <li><a href="rare-earths/index.html">All rare earth and magnet steps</a></li>
         <li class="taps-wide"><button type="button" class="taps-back">Back to my desk</button></li>
       </ul>
     </nav>
@@ -822,7 +877,7 @@
     <li>Hard hat on. Let's cast some metal. 🔥</li>
     <li data-touch="Tap a machine to learn what it does.">Hover over the machines to learn what they do.</li>
     <li>The metal is made on the left. It is cast on the right.</li>
-    <li>Steel, aluminium, copper, titanium or battery metals? Pick one with the switch at the top.</li>
+    <li>Steel, aluminium, copper, titanium, battery metals or rare earths? Pick one with the switch at the top.</li>
   </ul>
 
   <!-- ============ POP-UP TEXTS (edit freely) ============ -->
@@ -1724,6 +1779,153 @@
     <a class="pop-btn" href="battery-metals/waste.html">Full explanation →</a>
     <a class="pop-more" href="battery-metals/black-mass.html">Recycling instead of mining</a>
   </template>
+  <!-- the 3D plant: rare earths and magnets -->
+  <template id="pop-rm-ore">
+    <h3>🪨 Hard rock</h3>
+    <p>This rock came from deep in the Earth. It holds up to 8% rare earths, mostly the light ones: cerium, lanthanum, neodymium.</p>
+    <p>Rare earths are not rare. There is more cerium than copper in the crust. But good ore is rare.</p>
+    <a class="pop-btn" href="rare-earths/ore.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/concentrate.html">What happens to the rock</a>
+  </template>
+  <template id="pop-rm-flot">
+    <h3>🫧 Foam and magnets</h3>
+    <p>The rock is ground to flour. A soap makes the rare earth grains stick to air bubbles. They rise into the foam, the rest sinks.</p>
+    <p>So 6% rare earths become 50 to 60%.</p>
+    <a class="pop-btn" href="rare-earths/concentrate.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/waste.html">Where the rest goes</a>
+  </template>
+  <template id="pop-rm-clay">
+    <h3>🏞️ Clay hill</h3>
+    <p>This clay holds the heavy rare earths: dysprosium, terbium. They only sit on the surface of the clay.</p>
+    <p>Salt water is pumped into the hill. It pushes the rare earths off, and they swim out at the bottom. Cheap, but bad for the water of the valley.</p>
+    <a class="pop-btn" href="rare-earths/clay.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/purify.html">What happens to the solution</a>
+  </template>
+  <template id="pop-rm-kiln">
+    <h3>🔥 Acid kiln</h3>
+    <p>The powder turns with strong sulphuric acid in a hot kiln. The acid breaks the mineral, and after that the rare earths dissolve in water.</p>
+    <p>Above 300 °C the radioactive thorium stays behind in the cake. That is good.</p>
+    <a class="pop-btn" href="rare-earths/cracking.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/waste.html">What happens to the thorium</a>
+  </template>
+  <template id="pop-rm-purify">
+    <h3>🧪 Cleaning tanks</h3>
+    <p>A little base is added to the solution. Iron and thorium fall out as brown mud, then aluminium as white flakes. The rare earths stay.</p>
+    <p>The mud with thorium is radioactive and must be stored.</p>
+    <a class="pop-btn" href="rare-earths/purify.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/waste.html">Thorium and waste</a>
+  </template>
+  <template id="pop-rm-sx">
+    <h3>⚗️ Separation hall</h3>
+    <p>Oil and water are stirred and part again. The oil takes a little more of the smaller ion. One tank does almost nothing, but hundreds in a row give pure metals.</p>
+    <p>This is the hardest step, and more than 90% of the magnet metals pass through plants in China.</p>
+    <a class="pop-btn" href="rare-earths/separation.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/oxide.html">What comes next</a>
+  </template>
+  <template id="pop-rm-oxide">
+    <h3>🧂 Oxide kiln</h3>
+    <p>Oxalic acid makes pink crystals fall out of the solution. In the kiln they lose water and gas. Pale violet neodymium oxide stays.</p>
+    <p>One kilogram cost about 73 dollars in 2025.</p>
+    <a class="pop-btn" href="rare-earths/oxide.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/electrolysis.html">From oxide to metal</a>
+  </template>
+  <template id="pop-rm-cell">
+    <h3>⚡ Electrolysis cell</h3>
+    <p>Neodymium oxide dissolves in a bath of molten fluoride at about 1,050 °C. Current pulls the metal out. It drips down and collects in a pot.</p>
+    <p>If the bath runs out of oxide, a strong climate gas forms. So feeding is everything.</p>
+    <a class="pop-btn" href="rare-earths/electrolysis.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/reduction.html">How dysprosium is made</a>
+  </template>
+  <template id="pop-rm-retort">
+    <h3>🫙 Vacuum furnace</h3>
+    <p>Dysprosium and terbium melt too high for the electrolysis cell. Here calcium takes the fluorine away from them, and the liquid metal sinks to the bottom.</p>
+    <p>A little of these metals keeps a magnet strong in a hot car motor.</p>
+    <a class="pop-btn" href="rare-earths/reduction.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/diffusion.html">How they are used sparingly</a>
+  </template>
+  <template id="pop-rm-strip">
+    <h3>🌀 Strip caster</h3>
+    <p>Neodymium, iron and one percent of boron melt together. The melt freezes on a turning copper drum to a strip only 0.3 mm thick.</p>
+    <p>Fast cooling gives fine crystals, each with a thin film of neodymium around it.</p>
+    <a class="pop-btn" href="rare-earths/strip-casting.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/powder.html">What happens to the flakes</a>
+  </template>
+  <template id="pop-rm-hydro">
+    <h3>💨 Hydrogen and jet mill</h3>
+    <p>Hydrogen creeps into the borders between the crystals. They swell and the flakes fall apart by themselves. Nitrogen jets then break the grains down to 3 to 5 micrometres.</p>
+    <p>Each grain is now one single crystal.</p>
+    <a class="pop-btn" href="rare-earths/powder.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/pressing.html">How they are lined up</a>
+  </template>
+  <template id="pop-rm-press">
+    <h3>🧲 Press with field</h3>
+    <p>A strong magnetic field turns every crystal into the same direction, like billions of small compasses. Then the press squeezes them together.</p>
+    <p>Without the field the magnet would have only a quarter of the energy.</p>
+    <a class="pop-btn" href="rare-earths/pressing.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/sintering.html">Into the furnace</a>
+  </template>
+  <template id="pop-rm-sinter">
+    <h3>🔥 Sintering furnace</h3>
+    <p>At about 1,060 °C the borders between the crystals melt and pull them together. The block shrinks and becomes dense.</p>
+    <p>A second heating at 500 to 600 °C spreads a film of 3 nanometres around each crystal. It makes the magnet stubborn.</p>
+    <a class="pop-btn" href="rare-earths/sintering.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/diffusion.html">Better with dysprosium</a>
+  </template>
+  <template id="pop-rm-gbd">
+    <h3>🎯 Diffusion furnace</h3>
+    <p>A thin layer with dysprosium or terbium lies on the block. At 900 °C the atoms creep in along the borders and form a hard skin around each crystal.</p>
+    <p>This way a motor magnet needs far less of these rare metals.</p>
+    <a class="pop-btn" href="rare-earths/diffusion.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/uses.html">Where such magnets work</a>
+  </template>
+  <template id="pop-rm-finish">
+    <h3>🛡️ Cutting and coating</h3>
+    <p>Wires with diamond grains cut the brittle block. A coat of nickel, copper and nickel keeps water away, because the borders between the crystals rust fast.</p>
+    <p>The swarf is collected. It is valuable.</p>
+    <a class="pop-btn" href="rare-earths/finishing.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/recycling.html">What happens to the swarf</a>
+  </template>
+  <template id="pop-rm-magnet">
+    <h3>⚡ Magnetiser</h3>
+    <p>Capacitors empty into a copper coil within milliseconds. The field is about 50,000 times stronger than that of the Earth. After this flash the part is a magnet for good.</p>
+    <p>It is done last, often in the finished rotor.</p>
+    <a class="pop-btn" href="rare-earths/magnetising.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/uses.html">What magnets do</a>
+  </template>
+  <template id="pop-rm-spin">
+    <h3>🧩 Melt spinner</h3>
+    <p>A jet of melt hits a fast copper wheel and freezes in a thousandth of a second. The ribbon is ground to powder and mixed with nylon or glue.</p>
+    <p>Bonded magnets are weaker, but they come out of the mould in their final shape.</p>
+    <a class="pop-btn" href="rare-earths/bonded.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/uses.html">Where they are used</a>
+  </template>
+  <template id="pop-rm-smco">
+    <h3>🛰️ Samarium-cobalt</h3>
+    <p>This magnet has worked since the late 1960s. It is weaker than neodymium, but it stands 300 °C and does not rust.</p>
+    <p>It is half cobalt, so it is expensive. Satellites and jet engines use it.</p>
+    <a class="pop-btn" href="rare-earths/samarium-cobalt.html">Full explanation →</a>
+  </template>
+  <template id="pop-rm-car">
+    <h3>🚗 Electric car and wind turbine</h3>
+    <p>The drive motor of an electric car holds 1 to 2 kg of strong magnets. A big wind turbine at sea can hold several tonnes.</p>
+    <p>The magnets give their field for free. So the motor is small and wastes little power.</p>
+    <a class="pop-btn" href="rare-earths/uses.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/recycling.html">What happens after their life</a>
+  </template>
+  <template id="pop-rm-drum">
+    <h3>♻️ Hydrogen drum</h3>
+    <p>Old hard disks and motors tumble in hydrogen. Only the magnets fall to powder. A sieve separates it from steel and aluminium.</p>
+    <p>The powder becomes a new magnet with about 90% less energy, says one industrial study.</p>
+    <a class="pop-btn" href="rare-earths/recycling.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/powder.html">Why hydrogen works</a>
+  </template>
+  <template id="pop-rm-pond">
+    <h3>☢️ Pond and store</h3>
+    <p>Fine sand from flotation settles behind a dam. The residue with thorium lies in its own covered store, because it stays weakly radioactive for billions of years.</p>
+    <p>The pond near Baotou covers about 12 square kilometres.</p>
+    <a class="pop-btn" href="rare-earths/waste.html">Full explanation →</a>
+    <a class="pop-more" href="rare-earths/purify.html">Where thorium is taken out</a>
+  </template>
 
   <template id="pop-sensors">
     <h3>📡 Sensors</h3>
@@ -1743,7 +1945,7 @@
 
   <script src="world-map.js?v=20261215b"></script>
   <script src="world.js?v=20261226e"></script>
-  <script src="script.js?v=20261226e"></script>
-  <script src="plant3d-loader.js?v=20261226e"></script>
+  <script src="script.js?v=20261226f"></script>
+  <script src="plant3d-loader.js?v=20261226f"></script>
 </body>
 </html>

@@ -1077,7 +1077,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
 .p3-bar-l { left: 16px; }
 .p3-bar-r { right: 16px; }
 .p3-bar-m { left: 50%; translate: -50% 0; width: max-content; }
-.plant3d:not([data-metal="steel"]) [data-for="steel"], .plant3d:not([data-metal="al"]) [data-for="al"], .plant3d:not([data-metal="cu"]) [data-for="cu"], .plant3d:not([data-metal="ti"]) [data-for="ti"], .plant3d:not([data-metal="li"]) [data-for="li"] { display: none; }
+.plant3d:not([data-metal="steel"]) [data-for="steel"], .plant3d:not([data-metal="al"]) [data-for="al"], .plant3d:not([data-metal="cu"]) [data-for="cu"], .plant3d:not([data-metal="ti"]) [data-for="ti"], .plant3d:not([data-metal="li"]) [data-for="li"], .plant3d:not([data-metal="re"]) [data-for="re"] { display: none; }
 .p3-title {
   padding: 4px 10px; border-radius: 999px;
   background: rgba(255,255,255,.8); color: #2b2622;
@@ -1097,7 +1097,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
 .p3-switch.p3-metal { background: rgba(43,38,34,.86); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .p3-switch.p3-metal button { padding: 6px 16px; font-size: 14px; }
 @media (max-width: 1500px) { .p3-bar-l .p3-title, .p3-bar-r .p3-title { display: none; } }
-@media (max-width: 1420px) { .plant3d[data-metal="cu"] .p3-bar-l .p3-title, .plant3d[data-metal="cu"] .p3-bar-r .p3-title, .plant3d[data-metal="li"] .p3-bar-l .p3-title, .plant3d[data-metal="li"] .p3-bar-r .p3-title { display: none; } }
+.plant3d[data-metal="cu"] .p3-bar-l .p3-title, .plant3d[data-metal="cu"] .p3-bar-r .p3-title, .plant3d[data-metal="li"] .p3-bar-l .p3-title, .plant3d[data-metal="li"] .p3-bar-r .p3-title { display: none; }   /* long switches: no room for the titles beside six metals */
 @media (min-width: 701px) and (max-width: 1180px) { .p3-bar-l, .p3-bar-r { top: 56px; } }   /* no room for three switches in one row */
 
 @media (max-width: 700px) {
@@ -1120,6 +1120,14 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
   .p3-switch.p3-metal button { padding: 4px 7px; font-size: 11px; }
   .plant3d[data-metal="cu"] .p3-bar-r { top: 65px; }   /* three copper routes need the whole row: casting goes one row lower */
 }
+@media (max-width: 480px) {   /* six metals: two rows of three, the other two switches below */
+  .p3-switch.p3-metal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 16px; }
+  .p3-bar-l, .p3-bar-r { top: 67px; }
+}
+/* where the two switches don't fit side by side, the second one goes to the empty floor at the bottom */
+@media (max-width: 400px) { .plant3d[data-metal="cu"] .p3-bar-r { top: auto; bottom: 6px; } .plant3d[data-metal="cu"] .p3-bar-r button { padding: 3px 5px; } }
+@media (max-width: 360px) { .plant3d[data-metal="li"] .p3-bar-r { top: auto; bottom: 6px; } }
+@media (max-width: 345px) { .plant3d[data-metal="al"] .p3-bar-r { top: auto; bottom: 6px; } .plant3d[data-metal="al"] .p3-bar-r button { padding: 3px 4px; font-size: 10px; } }
 @media (max-width: 700px) {
   /* on a phone the names would cover the plant: tap a machine instead */
   .p3-name { display: none; }

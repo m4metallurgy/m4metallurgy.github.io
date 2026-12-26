@@ -1,4 +1,4 @@
-// Loads the 3D plant (three.js, plant3d-al.js for aluminium, plant3d-cu.js for copper, plant3d-ti.js for titanium, plant3d-li.js for battery metals, plant3d.js for steel and the rest) the first time Jerry suits up.
+// Loads the 3D plant (three.js, plant3d-al.js for aluminium, plant3d-cu.js for copper, plant3d-ti.js for titanium, plant3d-li.js for battery metals, plant3d-re.js for rare earths, plant3d.js for steel and the rest) the first time Jerry suits up.
 // Everything comes from this folder. If the browser can't do 3D, the drawn plant stays instead.
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
     box.remove();
   }
   window.addEventListener('m4-plant3d-failed', fail);
-  var V = '?v=20261226e'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
+  var V = '?v=20261226f'; // bump with the ?v= in index.html after changing these files, so browsers fetch the new ones
   function load(src, next) {
     var s = document.createElement('script');
     s.src = src + V;
@@ -34,11 +34,13 @@
             load('plant3d-cu.js', function () {
               load('plant3d-ti.js', function () {
                 load('plant3d-li.js', function () {
-                  load('plant3d.js', function () {
-                    if (state === 'failed') return;
-                    if (!window.M4Plant3D) { fail(); return; }
-                    state = 'ready';
-                    sync();
+                  load('plant3d-re.js', function () {
+                    load('plant3d.js', function () {
+                      if (state === 'failed') return;
+                      if (!window.M4Plant3D) { fail(); return; }
+                      state = 'ready';
+                      sync();
+                    });
                   });
                 });
               });

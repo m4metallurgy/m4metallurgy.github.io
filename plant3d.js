@@ -1,5 +1,5 @@
 // m4metallurgy: the plant in 3D, shown when Jerry suits up. This file draws the steel plant; plant3d-al.js and
-// plant3d-cu.js, plant3d-ti.js and plant3d-li.js draw the aluminium, copper, titanium and battery metals plants with the helpers from here. The switch at the top picks one of them.
+// plant3d-cu.js, plant3d-ti.js, plant3d-li.js and plant3d-re.js draw the aluminium, copper, titanium, battery metals and rare earth plants with the helpers from here. The switch at the top picks one of them.
 //   Left of Jerry:  primary metallurgy. BF–BOF route (raw materials, crushing and screening, coke ovens, sinter strand
 //                   and pellet disc, blast furnace with stoves, torpedo car, desulphurisation, oxygen converter) or EAF
 //                   route (ore and pellets, reducing gas, DRI shaft furnace, HBI briquetting, scrap yard, electric arc
@@ -420,9 +420,9 @@
   var route = 'bof', cast = 'cc';
   try { route = localStorage.getItem('m4-plant-route') === 'eaf' ? 'eaf' : 'bof'; cast = localStorage.getItem('m4-plant-cast') === 'ingot' ? 'ingot' : 'cc'; } catch (e) { /* ignore */ }
   // which metal: the process pages come back with #plant (steel) or #aluminium, else the last choice counts
-  var metal = 'steel', alRoute = 'primary', alCast = 'dc', cuRoute = 'pyro', cuCast = 'rod', tiRoute = 'ore', tiCast = 'forge', liRoute = 'brine', liCast = 'battery';
+  var metal = 'steel', alRoute = 'primary', alCast = 'dc', cuRoute = 'pyro', cuCast = 'rod', tiRoute = 'ore', tiCast = 'forge', liRoute = 'brine', liCast = 'battery', reRoute = 'rock', reCast = 'sinter';
   try {
-    metal = { al: 'al', cu: 'cu', ti: 'ti', li: 'li' }[localStorage.getItem('m4-plant-metal')] || 'steel';
+    metal = { al: 'al', cu: 'cu', ti: 'ti', li: 'li', re: 're' }[localStorage.getItem('m4-plant-metal')] || 'steel';
     alRoute = localStorage.getItem('m4-plant-al-route') === 'recycled' ? 'recycled' : 'primary';
     alCast = localStorage.getItem('m4-plant-al-cast') === 'trc' ? 'trc' : 'dc';
     cuRoute = { hydro: 'hydro', scrap: 'scrap' }[localStorage.getItem('m4-plant-cu-route')] || 'pyro';
@@ -431,8 +431,10 @@
     tiCast = { cast: 'cast', print: 'print' }[localStorage.getItem('m4-plant-ti-cast')] || 'forge';
     liRoute = { rock: 'rock', nickel: 'nickel', recycle: 'recycle' }[localStorage.getItem('m4-plant-li-route')] || 'brine';
     liCast = localStorage.getItem('m4-plant-li-cast') === 'metal' ? 'metal' : 'battery';
+    reRoute = { clay: 'clay', recycle: 'recycle' }[localStorage.getItem('m4-plant-re-route')] || 'rock';
+    reCast = localStorage.getItem('m4-plant-re-cast') === 'bonded' ? 'bonded' : 'sinter';
   } catch (e) { /* ignore */ }
-  if (location.hash === '#plant') metal = 'steel'; else if (location.hash === '#aluminium') metal = 'al'; else if (location.hash === '#copper') metal = 'cu'; else if (location.hash === '#titanium') metal = 'ti'; else if (location.hash === '#battery-metals') metal = 'li';
+  if (location.hash === '#plant') metal = 'steel'; else if (location.hash === '#aluminium') metal = 'al'; else if (location.hash === '#copper') metal = 'cu'; else if (location.hash === '#titanium') metal = 'ti'; else if (location.hash === '#battery-metals') metal = 'li'; else if (location.hash === '#rare-earths') metal = 're';
 
   // ---------- ground, rails, distant plant ----------
   // the front part (FLOOR_FRONT) only shows in narrow windows and on phones, where the view reaches further down
@@ -2303,8 +2305,8 @@
     });
   }
 
-  /* ---------- the other plants (plant3d-al.js, plant3d-cu.js, plant3d-ti.js, plant3d-li.js), each built the first time it is chosen ---------- */
-  var others = { al: { make: 'M4AluminiumPlant' }, cu: { make: 'M4CopperPlant' }, ti: { make: 'M4TitaniumPlant' }, li: { make: 'M4BatteryPlant' } };
+  /* ---------- the other plants (plant3d-al.js, plant3d-cu.js, plant3d-ti.js, plant3d-li.js, plant3d-re.js), each built the first time it is chosen ---------- */
+  var others = { al: { make: 'M4AluminiumPlant' }, cu: { make: 'M4CopperPlant' }, ti: { make: 'M4TitaniumPlant' }, li: { make: 'M4BatteryPlant' }, re: { make: 'M4RareEarthPlant' } };
   function buildOther(key) {
     var o = others[key];
     if (o.plant || !window[o.make]) return;
@@ -2334,8 +2336,8 @@
     o.lists.sparkSets.forEach(function (e) { updateSparks(e, time); });
     farSmokes.forEach(function (e) { updateSmoke(e, time); });         // the chimneys in the haze belong to every plant
   }
-  function routeNow() { return metal === 'al' ? alRoute : metal === 'cu' ? cuRoute : metal === 'ti' ? tiRoute : metal === 'li' ? liRoute : route; }
-  function castNowOf() { return metal === 'al' ? alCast : metal === 'cu' ? cuCast : metal === 'ti' ? tiCast : metal === 'li' ? liCast : cast; }
+  function routeNow() { return metal === 'al' ? alRoute : metal === 'cu' ? cuRoute : metal === 'ti' ? tiRoute : metal === 'li' ? liRoute : metal === 're' ? reRoute : route; }
+  function castNowOf() { return metal === 'al' ? alCast : metal === 'cu' ? cuCast : metal === 'ti' ? tiCast : metal === 'li' ? liCast : metal === 're' ? reCast : cast; }
   function fits(want, now) { return !want || (Array.isArray(want) ? want.indexOf(now) >= 0 : want === now); }
   function pick(v) { return v && typeof v === 'object' && !Array.isArray(v) && (v.bof || v.eaf) ? v[route] : v; }
   var corners = [];
@@ -2437,7 +2439,9 @@
     ['data-ti-route', function () { return tiRoute; }, function (v) { tiRoute = v; }, 'm4-plant-ti-route'],
     ['data-ti-cast', function () { return tiCast; }, function (v) { tiCast = v; }, 'm4-plant-ti-cast'],
     ['data-li-route', function () { return liRoute; }, function (v) { liRoute = v; }, 'm4-plant-li-route'],
-    ['data-li-cast', function () { return liCast; }, function (v) { liCast = v; }, 'm4-plant-li-cast']
+    ['data-li-cast', function () { return liCast; }, function (v) { liCast = v; }, 'm4-plant-li-cast'],
+    ['data-re-route', function () { return reRoute; }, function (v) { reRoute = v; }, 'm4-plant-re-route'],
+    ['data-re-cast', function () { return reCast; }, function (v) { reCast = v; }, 'm4-plant-re-cast']
   ];
   function choose(sw, value) {
     if (sw[1]() === value) return;
