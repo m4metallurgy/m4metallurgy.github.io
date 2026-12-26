@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Global metal production · m4metallurgy</title>
+  <meta name="description" content="Who makes the world&#x27;s metal, and how much. Figures for 2025 and the latest months of 2026, from worldsteel and the US Geological Survey.">
+  <link rel="canonical" href="https://m4metallurgy.github.io/metal-production.html">
+  <meta property="og:site_name" content="m4metallurgy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Global metal production">
+  <meta property="og:description" content="Who makes the world&#x27;s metal, and how much. Figures for 2025 and the latest months of 2026, from worldsteel and the US Geological Survey.">
+  <meta property="og:url" content="https://m4metallurgy.github.io/metal-production.html">
+  <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261225g">
+  <link rel="stylesheet" href="concept.css?v=20261225g">
+  <link rel="stylesheet" href="metal-production.css?v=20261225g">
+  <script src="theme.js?v=20261224c"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- Global metal production insights (the globe on the desk).
+       The charts are drawn from the tables under each one: to update a number, edit the table row
+       (the data-v value is what the bar uses; the text in the cells is what people read).
+       Nothing here is fetched online: it is a snapshot, dated below. -->
+  <main class="cx-page mp">
+    <a class="cx-back" href="index.html">← Back to my desk</a>
+    <header class="cx-head mp-head">
+      <a class="cx-shelf" href="index.html" title="Back to my desk"><img src="img/globe.webp" alt="" width="124" height="170"></a>
+      <div>
+        <p class="cx-kicker">The globe on my desk</p>
+        <h1>Global metal production</h1>
+        <p class="cx-lede">Who makes the world's metal, and how much. Figures for 2025 and the latest months of 2026, from worldsteel and the US Geological Survey.</p>
+        <p class="cx-small mp-asof">Snapshot as of 13 Dec 2026. The figures don't update by themselves.</p>
+      </div>
+    </header>
+
+    <!-- headline numbers -->
+    <section class="mp-tiles" aria-label="Headline numbers">
+      <div class="mp-tile">
+        <p class="mp-tile-label">World crude steel, 2025</p>
+        <p class="mp-tile-value">1,849 Mt</p>
+        <p class="mp-tile-delta">▼ 2.0% vs 2024</p>
+      </div>
+      <div class="mp-tile">
+        <p class="mp-tile-label">Steel so far in 2026</p>
+        <p class="mp-tile-value">≈1,500 Mt</p>
+        <p class="mp-tile-delta">Jan–Oct, ▼ 0.8% vs a year before</p>
+      </div>
+      <div class="mp-tile">
+        <p class="mp-tile-label">Steel used per person, 2025</p>
+        <p class="mp-tile-value">209 kg</p>
+        <p class="mp-tile-delta">finished steel, world average</p>
+      </div>
+      <div class="mp-tile">
+        <p class="mp-tile-label">Direct reduced iron, 2025</p>
+        <p class="mp-tile-value">153 Mt</p>
+        <p class="mp-tile-delta">iron made without a blast furnace</p>
+      </div>
+    </section>
+
+    <!-- how steel is made -->
+    <section class="cx-card">
+      <h2>How the world's steel is made (2025)</h2>
+      <div class="mp-seg" data-table="t-route" role="img" aria-label="Steel by route in 2025: oxygen converter 69.4 percent, electric arc furnace 30.3 percent, other 0.3 percent"></div>
+      <p class="mp-note">Seven in ten tonnes still start as iron ore in a blast furnace and are refined in an oxygen converter. The rest is mostly scrap (and some direct reduced iron) melted in electric arc furnaces, the route most green-steel plans grow.</p>
+      <p class="mp-note">See how it works, machine by machine: <a href="process/index.html">from ore to steel</a>, <a href="aluminium/index.html">from bauxite to billet</a>, <a href="copper/index.html">from ore to wire</a> (copper), <a href="titanium/index.html">from black sand to jet engines</a> (titanium) and <a href="battery-metals/index.html">from salt lake to battery</a> (lithium, nickel, cobalt).</p>
+      <details class="mp-table">
+        <summary>Numbers as a table</summary>
+        <table id="t-route">
+          <thead><tr><th>Route</th><th>Share of crude steel</th></tr></thead>
+          <tbody>
+            <tr data-v="69.4"><td>Oxygen converter (BOF)</td><td>69.4%</td></tr>
+            <tr data-v="30.3"><td>Electric arc furnace (EAF)</td><td>30.3%</td></tr>
+            <tr data-v="0.3"><td>Other (open hearth)</td><td>0.3%</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- top countries -->
+    <section class="cx-card">
+      <h2>Top 10 steel-making countries (2025)</h2>
+      <p class="mp-sub">Crude steel, million tonnes. Point at a bar for the change since 2024.</p>
+      <div class="mp-bars" data-table="t-countries" data-unit="Mt" data-world="1848.9"></div>
+      <p class="mp-note"><b>China made 52%</b> of the world's steel, about as much as everyone else put together, even after a 4.4% drop.
+        <b>India grew 10.4%</b>, the fastest of the big producers, and is a clear number two. Germany fell 8.6%.</p>
+      <details class="mp-table">
+        <summary>Numbers as a table</summary>
+        <table id="t-countries">
+          <thead><tr><th>Country</th><th>Mt</th><th>vs 2024</th></tr></thead>
+          <tbody>
+            <tr data-v="960.8"><td>China</td><td>960.8</td><td>−4.4%</td></tr>
+            <tr data-v="164.9"><td>India</td><td>164.9</td><td>+10.4%</td></tr>
+            <tr data-v="81.9"><td>United States</td><td>81.9</td><td>+3.0%</td></tr>
+            <tr data-v="80.7"><td>Japan</td><td>80.7</td><td>−3.9%</td></tr>
+            <tr data-v="67.9"><td>Russia</td><td>67.9</td><td>−4.4%</td></tr>
+            <tr data-v="62.2"><td>South Korea</td><td>62.2</td><td>−2.2%</td></tr>
+            <tr data-v="38.1"><td>Türkiye</td><td>38.1</td><td>+3.3%</td></tr>
+            <tr data-v="34.1"><td>Germany</td><td>34.1</td><td>−8.6%</td></tr>
+            <tr data-v="33.4"><td>Brazil</td><td>33.4</td><td>−1.5%</td></tr>
+            <tr data-v="32.0"><td>Iran</td><td>32.0</td><td>+1.9%</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- regions -->
+    <section class="cx-card">
+      <h2>Steel by region (2025)</h2>
+      <p class="mp-sub">Crude steel, million tonnes.</p>
+      <div class="mp-bars" data-table="t-regions" data-unit="Mt" data-world="1843.2"></div>
+      <p class="mp-note">Asia makes almost three quarters of the world's steel. The European Union, the next biggest region, makes less than a tenth of Asia's output.</p>
+      <details class="mp-table">
+        <summary>Numbers as a table</summary>
+        <table id="t-regions">
+          <thead><tr><th>Region</th><th>Mt</th></tr></thead>
+          <tbody>
+            <tr data-v="1353.4"><td>Asia</td><td>1,353.4</td></tr>
+            <tr data-v="126.0"><td>European Union (27)</td><td>126.0</td></tr>
+            <tr data-v="107.4"><td>North America</td><td>107.4</td></tr>
+            <tr data-v="83.2"><td>Russia, other CIS and Ukraine</td><td>83.2</td></tr>
+            <tr data-v="57.3"><td>Middle East</td><td>57.3</td></tr>
+            <tr data-v="44.6"><td>Other Europe</td><td>44.6</td></tr>
+            <tr data-v="41.5"><td>South America</td><td>41.5</td></tr>
+            <tr data-v="29.8"><td>Africa</td><td>29.8</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- other metals -->
+    <section class="cx-card">
+      <h2>Beyond steel: who leads each metal (2025)</h2>
+      <p class="mp-sub">The top country's share of world production. Point at a bar for the tonnes.</p>
+      <div class="mp-bars mp-pct" data-table="t-leaders" data-unit="%"></div>
+      <p class="mp-note"><b>Indonesia mines two thirds of the world's nickel</b>, the metal in stainless steel and many batteries.
+        China makes three in five tonnes of aluminium. Copper is the most spread out: Chile leads with under a quarter.</p>
+      <details class="mp-table">
+        <summary>Numbers as a table</summary>
+        <table id="t-leaders">
+          <thead><tr><th>Metal</th><th>Top producer</th><th>Top producer's share</th><th>World total</th></tr></thead>
+          <tbody>
+            <tr data-v="67" data-tip="Indonesia 2.6 Mt of 3.9 Mt"><td>Nickel (mined)</td><td>Indonesia</td><td>67%</td><td>3.9 Mt</td></tr>
+            <tr data-v="61" data-tip="China 45 Mt of 74 Mt"><td>Aluminium (primary)</td><td>China</td><td>61%</td><td>74 Mt</td></tr>
+            <tr data-v="52" data-tip="China 960.8 Mt of 1,848.9 Mt"><td>Crude steel</td><td>China</td><td>52%</td><td>1,849 Mt</td></tr>
+            <tr data-v="38" data-tip="Australia 980 Mt of 2,600 Mt"><td>Iron ore (usable ore)</td><td>Australia</td><td>38%</td><td>2,600 Mt</td></tr>
+            <tr data-v="32" data-tip="China 4.1 Mt of 13 Mt"><td>Zinc (mined)</td><td>China</td><td>32%</td><td>13 Mt</td></tr>
+            <tr data-v="23" data-tip="Chile 5.3 Mt of 23 Mt"><td>Copper (mined)</td><td>Chile</td><td>23%</td><td>23 Mt</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- companies -->
+    <section class="cx-card">
+      <h2>The biggest steel companies (2025)</h2>
+      <p class="mp-sub">Crude steel, million tonnes.</p>
+      <div class="mp-bars" data-table="t-companies" data-unit="Mt" data-world="1848.9"></div>
+      <p class="mp-note">China Baowu alone makes more steel than any country except China and India.</p>
+      <details class="mp-table">
+        <summary>Numbers as a table</summary>
+        <table id="t-companies">
+          <thead><tr><th>Company</th><th>Mt</th></tr></thead>
+          <tbody>
+            <tr data-v="124.76"><td>China Baowu Group</td><td>124.8</td></tr>
+            <tr data-v="63.43"><td>ArcelorMittal</td><td>63.4</td></tr>
+            <tr data-v="57.78"><td>Nippon Steel</td><td>57.8</td></tr>
+            <tr data-v="57.61"><td>Ansteel Group</td><td>57.6</td></tr>
+            <tr data-v="42.49"><td>HBIS Group</td><td>42.5</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <!-- latest month -->
+    <section class="cx-card">
+      <h2>The latest month: October 2026</h2>
+      <p>The world made <b>142.4 Mt</b> of crude steel in October 2026, 1.1% less than in October 2025.
+        China made 70.8 Mt (−1.6%) and India 14.5 Mt (+3.6%). The United States grew 8.4% to 7.5 Mt,
+        and Vietnam jumped 28.5% to 2.7 Mt, while Germany fell 9.6%.</p>
+    </section>
+
+    <section class="cx-card mp-sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>worldsteel, <a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/" target="_blank" rel="noopener noreferrer">World Steel in Figures 2026</a>: world total, countries (China, Russia, Iran and the US are estimates), regions, routes, steel use, DRI, companies</li>
+        <li>worldsteel October 2026 figures, as reported by <a href="https://gmk.center/en/news/global-steel-production-fell-by-1-1-y-y-in-october/" target="_blank" rel="noopener noreferrer">GMK Center</a> (24 Nov 2026)</li>
+        <li>US Geological Survey, <a href="https://pubs.usgs.gov/publication/mcs2026" target="_blank" rel="noopener noreferrer">Mineral Commodity Summaries 2026</a>: aluminium, copper, zinc, nickel and iron ore (2025 estimates)</li>
+      </ul>
+      <p class="cx-small">Mt = million tonnes. USGS figures for 2025 are estimates, rounded by the USGS.</p>
+    </section>
+
+    <nav class="cx-next" aria-label="More"><a href="index.html">← Back to my desk</a><a href="concepts.html">Concepts I explain →</a></nav>
+  </main>
+  <div class="mp-tip" role="tooltip" hidden></div>
+  <script src="concept.js?v=20261224c"></script>
+  <script src="metal-production.js?v=20261215b"></script>
+</body>
+</html>

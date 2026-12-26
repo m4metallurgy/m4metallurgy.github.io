@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same rule as index.html: only files from this folder, nothing leaves this computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Concepts I explain · m4metallurgy</title>
+  <meta name="description" content="Metallurgy concepts explained with everyday analogies: the iron–carbon diagram, TTT and CCT, Ellingham, continuous casting, casting defects, heat treatment, furnaces and software.">
+  <link rel="canonical" href="https://m4metallurgy.github.io/concepts.html">
+  <meta property="og:site_name" content="m4metallurgy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Concepts I explain">
+  <meta property="og:description" content="Metallurgy concepts explained with everyday analogies: the iron–carbon diagram, TTT and CCT, Ellingham, continuous casting, casting defects, heat treatment, furnaces and software.">
+  <meta property="og:url" content="https://m4metallurgy.github.io/concepts.html">
+  <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261225g">
+  <link rel="stylesheet" href="concept.css?v=20261225g">
+  <script src="theme.js?v=20261224c"></script>
+</head>
+<body>
+  <button class="theme-toggle" type="button" aria-label="Switch light and dark mode" title="Switch light and dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- The list of concept pages. To add one, copy a <li> below and point it at the new page. -->
+  <main class="cx-page">
+    <a class="cx-back" href="index.html">← Back to my desk</a>
+    <header class="cx-head">
+      <a class="cx-shelf" href="index.html" title="Back to my desk"><img src="img/books.webp" alt="" width="274" height="184"></a>
+      <p class="cx-kicker">The books on my desk</p>
+      <h1>Concepts I explain</h1>
+      <p class="cx-lede">One page per concept, each with an everyday analogy. Pick one.</p>
+      <p class="cx-small cx-pre">New to the physics and chemistry underneath? Start with <a href="basics.html">the basics</a> (the glass flask on my desk).</p>
+    </header>
+    <ul class="cx-list">
+      <li><a href="fe-c.html"><span class="ico" aria-hidden="true">📈</span><b>The iron–carbon phase diagram</b><span>Phases, reactions, and cooling an alloy step by step.</span></a></li>
+      <li><a href="ttt-cct.html"><span class="ico" aria-hidden="true">⏱️</span><b>TTT and CCT diagrams</b><span>When steel cools too fast for the Fe–C diagram: pearlite, bainite or martensite.</span></a></li>
+      <li><a href="ellingham.html"><span class="ico" aria-hidden="true">🔻</span><b>The Ellingham diagram</b><span>Which oxides are stable, and what can reduce them at what temperature.</span></a></li>
+      <li><a href="continuous-casting.html"><span class="ico" aria-hidden="true">🔥</span><b>Continuous casting</b><span>Liquid steel in, solid slab out, without stopping.</span></a></li>
+      <li><a href="casting-defects/index.html"><span class="ico" aria-hidden="true">🔎</span><b>Casting defects</b><span>Cracks, bubbles, slag and breakouts: what goes wrong when steel freezes, and how plants stop it.</span></a></li>
+      <li><a href="agglomeration.html"><span class="ico" aria-hidden="true">⚫</span><b>Agglomeration: sinter and pellets</b><span>Why iron ore fines get baked into lumps.</span></a></li>
+      <li><a href="heat-treatment.html"><span class="ico" aria-hidden="true">🌡️</span><b>Heat treatment: quench and temper</b><span>Same steel, very different properties.</span></a></li>
+      <li><a href="furnaces.html"><span class="ico" aria-hidden="true">🏭</span><b>Types of furnaces</b><span>Fuel, resistance, induction, arc, beam and sun: from a lab bench furnace to a blast furnace.</span></a></li>
+      <li><a href="software.html"><span class="ico" aria-hidden="true">💻</span><b>Software for metallurgy</b><span>Which tool for which job, what each does best, and where it falls short.</span></a></li>
+    </ul>
+    <h2 class="cx-part">How metal is made, step by step</h2>
+    <ul class="cx-list">
+      <li><a href="process/index.html"><span class="ico" aria-hidden="true">🏗️</span><b>From ore to steel</b><span>31 steps, one page each: from the raw materials to the hot rolling mill.</span></a></li>
+      <li><a href="aluminium/index.html"><span class="ico" aria-hidden="true">🥫</span><b>From bauxite to billet</b><span>18 steps of aluminium making, from red earth or old cans to new metal.</span></a></li>
+      <li><a href="copper/index.html"><span class="ico" aria-hidden="true">🟠</span><b>From ore to wire</b><span>18 steps of copper making, from an open pit or old cables to bright rod.</span></a></li>
+      <li><a href="titanium/index.html"><span class="ico" aria-hidden="true">✈️</span><b>From black sand to jet engines</b><span>19 steps of titanium making, from beach sand or clean chips to forged, cast and printed parts.</span></a></li>
+      <li><a href="battery-metals/index.html"><span class="ico" aria-hidden="true">🔋</span><b>From salt lake to battery</b><span>21 steps of lithium, nickel and cobalt making, from brine, rock or old batteries to new cells.</span></a></li>
+    </ul>
+  </main>
+  <script src="concept.js?v=20261224c"></script>
+</body>
+</html>
