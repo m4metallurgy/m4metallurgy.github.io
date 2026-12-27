@@ -8,12 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>m4metallurgy</title>
-  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals and magnet plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals, magnet and gold plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <link rel="canonical" href="https://m4metallurgy.github.io/">
   <meta property="og:site_name" content="m4metallurgy">
   <meta property="og:type" content="website">
   <meta property="og:title" content="m4metallurgy">
-  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals and magnet plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals, magnet and gold plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <meta property="og:url" content="https://m4metallurgy.github.io/">
   <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261226f">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
   <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -36,13 +36,13 @@
     <!-- ============ HERO: Jerry's desk, and the plant (click Jerry to switch) ============
          Hover an item to see its label, click it for a pop-up.
          Pop-up texts live in the <template> blocks further down: edit them freely. -->
-    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals or rare earth magnets are made.">
+    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals, rare earth magnets or gold are made.">
 
       <!-- plant mode: a steel-blue wall panel -->
       <div class="plant-wall" aria-hidden="true"></div>
 
       <!-- ===== plant mode in 3D: primary metallurgy left of Jerry, casting right of him =====
-           Six plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js), battery metals (plant3d-li.js) and rare earths (plant3d-re.js). The switch in the middle picks one.
+           Seven plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js), battery metals (plant3d-li.js), rare earths (plant3d-re.js) and gold (plant3d-au.js). The switch in the middle picks one.
            The buttons below sit over the machines: hover for a label, click for a pop-up.
            Their labels and pop-ups change with the route (data-label and data-pop are set by the two scripts).
            data-for="steel" or "al": shown only while that metal is chosen. -->
@@ -258,6 +258,54 @@
           <button type="button" class="hot p3-tag p3-by" data-p3="r_rings" data-cast data-pop="" data-label="" hidden><span class="p3-name">Bonded rings</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="r_smblk" data-cast data-pop="" data-label="" hidden><span class="p3-name">Samarium-cobalt blocks</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="r_small" data-cast data-pop="" data-label="" hidden><span class="p3-name">What they become</span></button>
+          <!-- the gold plant -->
+          <button type="button" class="hot p3-tag" data-p3="g_pit" data-pop="" data-label="" hidden><span class="p3-name">Gold mine</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_mill" data-pop="" data-label="" hidden><span class="p3-name">Ball mill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_leach" data-pop="" data-label="" hidden><span class="p3-name">Leach tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_pox" data-pop="" data-label="" hidden><span class="p3-name">Autoclave</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_roast" data-pop="" data-label="" hidden><span class="p3-name">Roaster</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_cip" data-pop="" data-label="" hidden><span class="p3-name">Carbon tanks</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_strip" data-pop="" data-label="" hidden><span class="p3-name">Stripping column</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_ew" data-pop="" data-label="" hidden><span class="p3-name">Plating cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_heap" data-pop="" data-label="" hidden><span class="p3-name">Heap</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_pond" data-pop="" data-label="" hidden><span class="p3-name">Gold pond</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_vac" data-pop="" data-label="" hidden><span class="p3-name">Filter and vacuum tower</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_zinc" data-pop="" data-label="" hidden><span class="p3-name">Zinc and filter press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_oven" data-pop="" data-label="" hidden><span class="p3-name">Mud oven</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_phones" data-pop="" data-label="" hidden><span class="p3-name">Old phones</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_shred" data-pop="" data-label="" hidden><span class="p3-name">Shredder</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_cufce" data-pop="" data-label="" hidden><span class="p3-name">Copper furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_oldj" data-pop="" data-label="" hidden><span class="p3-name">Old jewellery</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_melt" data-pop="" data-label="" hidden><span class="p3-name">Melting coil</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_assay" data-pop="" data-label="" hidden><span class="p3-name">Assay furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_dore" data-pop="" data-label="" hidden><span class="p3-name">Doré furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_cl" data-pop="" data-label="" hidden><span class="p3-name">Chlorine furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_cell" data-pop="" data-label="" hidden><span class="p3-name">Electrolysis cell</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_acid" data-pop="" data-label="" hidden><span class="p3-name">Acid reactors</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_cast" data-cast data-pop="" data-label="" hidden><span class="p3-name">Casting wheel</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_stamp" data-cast data-pop="" data-label="" hidden><span class="p3-name">Stamp</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_vault" data-cast data-pop="" data-label="" hidden><span class="p3-name">Vault</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_alloy" data-cast data-pop="" data-label="" hidden><span class="p3-name">Small caster</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_roll" data-cast data-pop="" data-label="" hidden><span class="p3-name">Rolling mill</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_leaf" data-cast data-pop="" data-label="" hidden><span class="p3-name">Leaf hammers</span></button>
+          <button type="button" class="hot p3-tag" data-p3="g_rings" data-cast data-pop="" data-label="" hidden><span class="p3-name">Jewellery</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_bowl" data-pop="" data-label="" hidden><span class="p3-name">Spinning bowl</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_sluice" data-pop="" data-label="" hidden><span class="p3-name">Gold by hand</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_bug" data-pop="" data-label="" hidden><span class="p3-name">Bacteria tanks</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_dam" data-pop="" data-label="" hidden><span class="p3-name">Tailings dam</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_detox" data-pop="" data-label="" hidden><span class="p3-name">Cleaning tank</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_drums" data-pop="" data-label="" hidden><span class="p3-name">Zinc dust</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_boards" data-pop="" data-label="" hidden><span class="p3-name">Circuit boards</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_sorted" data-pop="" data-label="" hidden><span class="p3-name">Steel and aluminium</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_plates" data-pop="" data-label="" hidden><span class="p3-name">Copper plates</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_balance" data-pop="" data-label="" hidden><span class="p3-name">Balance</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_raw" data-pop="" data-label="" hidden><span class="p3-name">Raw bars and slag</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_cells" data-pop="" data-label="" hidden><span class="p3-name">Row of cells</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_powder" data-pop="" data-label="" hidden><span class="p3-name">White and brown powder</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_coins" data-cast data-pop="" data-label="" hidden><span class="p3-name">Coins</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_bank" data-cast data-pop="" data-label="" hidden><span class="p3-name">Pure bars</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_chip" data-cast data-pop="" data-label="" hidden><span class="p3-name">Chip and phone</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="g_webb" data-cast data-pop="" data-label="" hidden><span class="p3-name">Space telescope</span></button>
         </div>
         <div class="p3-bar p3-bar-m">
           <span class="p3-switch p3-metal" role="radiogroup" aria-label="Which metal the plant makes">
@@ -267,6 +315,7 @@
             <button type="button" role="radio" aria-checked="false" data-metal="ti">Titanium</button>
             <button type="button" role="radio" aria-checked="false" data-metal="li" aria-label="Battery metals">Battery<span class="p3-long"> metals</span></button>
             <button type="button" role="radio" aria-checked="false" data-metal="re">Rare earths</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="au">Gold</button>
           </span>
         </div>
         <div class="p3-bar p3-bar-l">
@@ -299,9 +348,15 @@
             <button type="button" role="radio" aria-checked="false" data-re-route="clay">Clay</button>
             <button type="button" role="radio" aria-checked="false" data-re-route="recycle">Recycling</button>
           </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Gold route" data-for="au">
+            <button type="button" role="radio" aria-checked="true" data-au-route="rock">Rock</button>
+            <button type="button" role="radio" aria-checked="false" data-au-route="heap">Heap</button>
+            <button type="button" role="radio" aria-checked="false" data-au-route="tough">Tough ore</button>
+            <button type="button" role="radio" aria-checked="false" data-au-route="recycle">Recycling</button>
+          </span>
         </div>
         <div class="p3-bar p3-bar-r">
-          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span><span class="p3-title" data-for="re">Magnets</span>
+          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span><span class="p3-title" data-for="re">Magnets</span><span class="p3-title" data-for="au">Making</span>
           <span class="p3-switch" role="radiogroup" aria-label="Casting" data-for="steel">
             <button type="button" role="radio" aria-checked="true" data-cast="cc">Continuous</button>
             <button type="button" role="radio" aria-checked="false" data-cast="ingot">Ingot</button>
@@ -326,6 +381,10 @@
           <span class="p3-switch" role="radiogroup" aria-label="Kind of magnet" data-for="re">
             <button type="button" role="radio" aria-checked="true" data-re-cast="sinter">Sintered</button>
             <button type="button" role="radio" aria-checked="false" data-re-cast="bonded">Bonded</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="What the gold becomes" data-for="au">
+            <button type="button" role="radio" aria-checked="true" data-au-cast="bars">Bars</button>
+            <button type="button" role="radio" aria-checked="false" data-au-cast="jewel">Jewellery</button>
           </span>
         </div>
       </div>
@@ -534,7 +593,7 @@
           <span class="rim"></span>
         </div>
         <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
-        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals or rare earth magnets are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals, rare earth magnets or gold are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
           <span class="me" aria-hidden="true">
             <span class="outfit outfit-casual is-on">
               <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
@@ -659,6 +718,7 @@
         <li><a href="titanium/index.html">All titanium steps</a></li>
         <li><a href="battery-metals/index.html">All battery metal steps</a></li>
         <li><a href="rare-earths/index.html">All rare earth and magnet steps</a></li>
+        <li><a href="gold/index.html">All gold steps</a></li>
         <li class="taps-wide"><button type="button" class="taps-back">Back to my desk</button></li>
       </ul>
     </nav>
@@ -877,7 +937,7 @@
     <li>Hard hat on. Let's cast some metal. 🔥</li>
     <li data-touch="Tap a machine to learn what it does.">Hover over the machines to learn what they do.</li>
     <li>The metal is made on the left. It is cast on the right.</li>
-    <li>Steel, aluminium, copper, titanium, battery metals or rare earths? Pick one with the switch at the top.</li>
+    <li>Steel, aluminium, copper, titanium, battery metals, rare earths or gold? Pick one with the switch at the top.</li>
   </ul>
 
   <!-- ============ POP-UP TEXTS (edit freely) ============ -->
@@ -1926,6 +1986,160 @@
     <a class="pop-btn" href="rare-earths/waste.html">Full explanation →</a>
     <a class="pop-more" href="rare-earths/purify.html">Where thorium is taken out</a>
   </template>
+  <!-- the 3D plant: gold -->
+  <template id="pop-au-ore">
+    <h3>🪨 Gold ore</h3>
+    <p>The white bands are quartz. The gold in them is far too fine to see. A tonne of this rock holds only a few grams.</p>
+    <p>Gold is found as metal, so nothing has to be reduced. It only has to be found.</p>
+    <a class="pop-btn" href="gold/ore.html">Full explanation →</a>
+    <a class="pop-more" href="gold/small-scale.html">Gold mining by hand</a>
+  </template>
+  <template id="pop-au-mill">
+    <h3>⚙️ Ball mills</h3>
+    <p>Steel balls tumble in a turning drum and grind the ore to flour. This is the biggest use of power in the mill.</p>
+    <p>Only when the rock is fine can the liquid reach the gold.</p>
+    <a class="pop-btn" href="gold/grinding.html">Full explanation →</a>
+    <a class="pop-more" href="gold/ore.html">What is in the rock</a>
+  </template>
+  <template id="pop-au-bowl">
+    <h3>🌀 Gravity bowl</h3>
+    <p>This bowl spins so fast that everything in it weighs 60 times as much. Heavy gold grains stay in its rings. Light sand flies out.</p>
+    <p>So the coarse gold is caught before it ever sees cyanide.</p>
+    <a class="pop-btn" href="gold/grinding.html">Full explanation →</a>
+    <a class="pop-more" href="gold/small-scale.html">The old way: pan and sluice</a>
+  </template>
+  <template id="pop-au-leach">
+    <h3>🧪 Leach tanks</h3>
+    <p>Rock flour, water and a little cyanide. Stirrers and air bubbles do the rest. In about a day the gold is dissolved.</p>
+    <p>Lime keeps the pulp alkaline, so that no poisonous gas can form.</p>
+    <a class="pop-btn" href="gold/cyanide.html">Full explanation →</a>
+    <a class="pop-more" href="gold/footprint.html">What happens to the cyanide?</a>
+  </template>
+  <template id="pop-au-heap">
+    <h3>⛰️ Heap leaching</h3>
+    <p>A hill of poor ore on a plastic sheet. Weak cyanide drips on it for weeks and washes the gold out at the bottom.</p>
+    <p>No grinding is needed. That makes even half a gram per tonne worth mining.</p>
+    <a class="pop-btn" href="gold/heap.html">Full explanation →</a>
+    <a class="pop-more" href="gold/cyanide.html">Why cyanide dissolves gold</a>
+  </template>
+  <template id="pop-au-pox">
+    <h3>🥘 Autoclave</h3>
+    <p>A pressure cooker for rock. At 190 to 230 °C, with acid and oxygen, pyrite falls apart and lets its gold go.</p>
+    <p>The burning sulfur keeps it hot.</p>
+    <a class="pop-btn" href="gold/tough-ore.html">Full explanation →</a>
+    <a class="pop-more" href="gold/ore.html">Why some gold is locked in</a>
+  </template>
+  <template id="pop-au-roast">
+    <h3>🔥 Roaster</h3>
+    <p>Pyrite burns to red iron oxide full of pores. Cyanide can now reach the gold inside.</p>
+    <p>The gas holds sulfur dioxide and must be cleaned. Often it is made into sulfuric acid.</p>
+    <a class="pop-btn" href="gold/tough-ore.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-bug">
+    <h3>🦠 Bacteria tanks</h3>
+    <p>Bacteria that live on iron and sulfur eat the pyrite away. They like it warm and sour: 40 to 45 °C and strong acid.</p>
+    <p>It takes 4 to 6 days, but it needs no pressure and no fire.</p>
+    <a class="pop-btn" href="gold/tough-ore.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-cip">
+    <h3>⚫ Carbon tanks</h3>
+    <p>Grains of burnt coconut shell float in the pulp and collect the gold. They move from tank to tank against the flow.</p>
+    <p>A screen keeps the grains and lets the mud pass. More than 99% of the dissolved gold is caught.</p>
+    <a class="pop-btn" href="gold/carbon.html">Full explanation →</a>
+    <a class="pop-more" href="gold/stripping.html">How the gold comes off again</a>
+  </template>
+  <template id="pop-au-strip">
+    <h3>♨️ Stripping column</h3>
+    <p>Hot liquid with caustic soda runs through the loaded carbon and washes the gold off.</p>
+    <p>The clean carbon is heated and goes back to the tanks.</p>
+    <a class="pop-btn" href="gold/stripping.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-ew">
+    <h3>🔌 Electrowinning</h3>
+    <p>A current runs through the rich liquid. Gold grows on steel wool.</p>
+    <p>One pass catches about 70%, so the liquid goes round and round.</p>
+    <a class="pop-btn" href="gold/stripping.html">Full explanation →</a>
+    <a class="pop-more" href="gold/dore.html">Next: melting</a>
+  </template>
+  <template id="pop-au-zinc">
+    <h3>🌫️ Zinc plant</h3>
+    <p>Zinc dust drops into the clear gold solution. Zinc dissolves, and the gold falls out as dark mud.</p>
+    <p>Before that, a vacuum tower sucks the air out of the water.</p>
+    <a class="pop-btn" href="gold/zinc.html">Full explanation →</a>
+    <a class="pop-more" href="gold/heap.html">Where the solution comes from</a>
+  </template>
+  <template id="pop-au-dore">
+    <h3>🔥 Doré furnace</h3>
+    <p>Gold mud and steel wool melt with borax. The slag floats, the metal sinks. Moulds like stairs catch both.</p>
+    <p>The bar is called doré. It still holds a lot of silver.</p>
+    <a class="pop-btn" href="gold/dore.html">Full explanation →</a>
+    <a class="pop-more" href="gold/chlorine.html">Next: refining</a>
+  </template>
+  <template id="pop-au-miller">
+    <h3>🟢 Chlorine furnace</h3>
+    <p>Chlorine bubbles through molten gold. Iron, zinc and lead leave as fume. Silver and copper float up as salt.</p>
+    <p>After about 35 minutes the gold is 99.6% pure.</p>
+    <a class="pop-btn" href="gold/chlorine.html">Full explanation →</a>
+    <a class="pop-more" href="gold/electrolysis.html">How to get four nines</a>
+  </template>
+  <template id="pop-au-cell">
+    <h3>🔋 Gold electrolysis</h3>
+    <p>Plates of 99.6% gold dissolve, and thin sheets of pure gold grow beside them.</p>
+    <p>Silver falls to the bottom, platinum stays in the liquid. The result is 99.99% gold.</p>
+    <a class="pop-btn" href="gold/electrolysis.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-vault">
+    <h3>🏦 The vault</h3>
+    <p>A Good Delivery bar weighs 10.9 to 13.4 kg and holds at least 99.5% gold.</p>
+    <p>Central banks own about 39,300 t of gold in all.</p>
+    <a class="pop-btn" href="gold/electrolysis.html">Full explanation →</a>
+    <a class="pop-more" href="gold/uses.html">Where gold is used</a>
+  </template>
+  <template id="pop-au-alloy">
+    <h3>💍 Alloys</h3>
+    <p>Silver and copper make gold hard. 18 carat means 75% gold. More copper makes it red.</p>
+    <p>A small continuous caster pulls strip and rod out of the melt, much like in a steel plant.</p>
+    <a class="pop-btn" href="gold/alloys.html">Full explanation →</a>
+    <a class="pop-more" href="gold/leaf-and-wire.html">Leaf and wire</a>
+  </template>
+  <template id="pop-au-leaf">
+    <h3>✨ Gold leaf</h3>
+    <p>Rolled to 17 µm, then beaten between paper. In the end the leaf is 50 to 100 nm thin, a few hundred atoms.</p>
+    <p>No other metal can do that.</p>
+    <a class="pop-btn" href="gold/leaf-and-wire.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-uses">
+    <h3>📱 Uses</h3>
+    <p>44% of all gold is jewellery. Banks and savers hold most of the rest.</p>
+    <p>Technology takes about 323 t a year: contacts, chips, quick tests and catalysts.</p>
+    <a class="pop-btn" href="gold/uses.html">Full explanation →</a>
+    <a class="pop-more" href="gold/recycling.html">And back again</a>
+  </template>
+  <template id="pop-au-shred">
+    <h3>♻️ Electronic scrap</h3>
+    <p>A tonne of old phones holds 300 to 350 g of gold, a hundred times more than good ore.</p>
+    <p>But only 22% of all electronic waste is properly collected.</p>
+    <a class="pop-btn" href="gold/recycling.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-regia">
+    <h3>👑 Royal water</h3>
+    <p>Nitric and hydrochloric acid together dissolve gold. Neither can do it alone.</p>
+    <p>Sulfur dioxide then makes the gold fall out as brown powder with 99.99%.</p>
+    <a class="pop-btn" href="gold/recycling.html">Full explanation →</a>
+    <a class="pop-more" href="gold/electrolysis.html">Another way to four nines</a>
+  </template>
+  <template id="pop-au-pan">
+    <h3>🥘 Gold by hand</h3>
+    <p>About 15 million people win gold with simple tools. A sluice catches the heavy grains behind small bars.</p>
+    <p>Many still use mercury. Borax is safer and can even give more gold.</p>
+    <a class="pop-btn" href="gold/small-scale.html">Full explanation →</a>
+  </template>
+  <template id="pop-au-dam">
+    <h3>🌍 Tailings dam</h3>
+    <p>Nearly all the rock is left as wet flour. It settles behind a dam, and the water goes back to the mill.</p>
+    <p>Before that, sulfur dioxide and air destroy the cyanide.</p>
+    <a class="pop-btn" href="gold/footprint.html">Full explanation →</a>
+  </template>
 
   <template id="pop-sensors">
     <h3>📡 Sensors</h3>
@@ -1945,7 +2159,7 @@
 
   <script src="world-map.js?v=20261215b"></script>
   <script src="world.js?v=20261226e"></script>
-  <script src="script.js?v=20261226f"></script>
-  <script src="plant3d-loader.js?v=20261226f"></script>
+  <script src="script.js?v=20261226g"></script>
+  <script src="plant3d-loader.js?v=20261226g"></script>
 </body>
 </html>
