@@ -135,8 +135,8 @@
     say(nextLine(outfit));
     if (next === 'plant') startReadouts(); else stopReadouts();
   }
-  // the explanation pages link back with index.html#plant (steel), #aluminium, #copper, #titanium, #battery-metals, #rare-earths or #gold: open straight into plant mode
-  if (/^#(plant|aluminium|copper|titanium|battery-metals|rare-earths|gold)$/.test(location.hash)) setTimeout(function () { setMode('plant', true); }, 0);
+  // the explanation pages link back with index.html#plant (steel), #aluminium, #copper, #titanium, #battery-metals, #rare-earths, #gold or #silicon: open straight into plant mode
+  if (/^#(plant|aluminium|copper|titanium|battery-metals|rare-earths|gold|silicon)$/.test(location.hash)) setTimeout(function () { setMode('plant', true); }, 0);
   var askedAt = 0;
   btn.addEventListener('click', function () {
     // in the plant Jerry stands right between the machines: one stray tap on him must not make the plant disappear
@@ -389,7 +389,7 @@
   var tapList = document.querySelector('.taps-list'), tapTimer = 0;
   function fillTaps() {
     var plantBox = document.querySelector('.plant3d');
-    var groups = [['Making the metal', []], [{ li: 'Batteries and metal', re: 'Making magnets', au: 'Bars, coins and jewellery' }[plantBox && plantBox.getAttribute('data-metal')] || 'Casting and shaping', []], ['What else comes out', []]];
+    var groups = [['Making the metal', []], [{ li: 'Batteries and metal', re: 'Making magnets', au: 'Bars, coins and jewellery', si: 'Crystals, solar cells and chips' }[plantBox && plantBox.getAttribute('data-metal')] || 'Casting and shaping', []], ['What else comes out', []]];
     Array.prototype.forEach.call(scene.querySelectorAll('.p3-tag:not([hidden])'), function (m) {
       var tpl = document.getElementById('pop-' + m.getAttribute('data-pop'));
       var link = tpl && tpl.content.querySelector('.pop-btn');

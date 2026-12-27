@@ -8,12 +8,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>m4metallurgy</title>
-  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals, magnet and gold plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta name="description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals, magnet, gold and silicon plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <link rel="canonical" href="https://m4metallurgy.github.io/">
   <meta property="og:site_name" content="m4metallurgy">
   <meta property="og:type" content="website">
   <meta property="og:title" content="m4metallurgy">
-  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals, magnet and gold plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
+  <meta property="og:description" content="Metallurgy explained in plain words: a 3D steel, aluminium, copper, titanium, battery metals, magnet, gold and silicon plant to click through, phase diagrams, casting defects, heat treatment and furnaces, with sources you can check.">
   <meta property="og:url" content="https://m4metallurgy.github.io/">
   <meta property="og:image" content="https://m4metallurgy.github.io/img/share/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261226g">
+  <link rel="stylesheet" href="styles.css?v=20261227s">
   <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -36,13 +36,13 @@
     <!-- ============ HERO: Jerry's desk, and the plant (click Jerry to switch) ============
          Hover an item to see its label, click it for a pop-up.
          Pop-up texts live in the <template> blocks further down: edit them freely. -->
-    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals, rare earth magnets or gold are made.">
+    <section class="scene" data-mode="office" aria-label="Jerry's workshop. Click Jerry to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals, rare earth magnets, gold or silicon are made.">
 
       <!-- plant mode: a steel-blue wall panel -->
       <div class="plant-wall" aria-hidden="true"></div>
 
       <!-- ===== plant mode in 3D: primary metallurgy left of Jerry, casting right of him =====
-           Seven plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js), battery metals (plant3d-li.js), rare earths (plant3d-re.js) and gold (plant3d-au.js). The switch in the middle picks one.
+           Eight plants share this stage: steel (plant3d.js), aluminium (plant3d-al.js), copper (plant3d-cu.js), titanium (plant3d-ti.js), battery metals (plant3d-li.js), rare earths (plant3d-re.js), gold (plant3d-au.js) and silicon (plant3d-si.js). The switch in the middle picks one.
            The buttons below sit over the machines: hover for a label, click for a pop-up.
            Their labels and pop-ups change with the route (data-label and data-pop are set by the two scripts).
            data-for="steel" or "al": shown only while that metal is chosen. -->
@@ -306,6 +306,46 @@
           <button type="button" class="hot p3-tag p3-by" data-p3="g_bank" data-cast data-pop="" data-label="" hidden><span class="p3-name">Pure bars</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="g_chip" data-cast data-pop="" data-label="" hidden><span class="p3-name">Chip and phone</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="g_webb" data-cast data-pop="" data-label="" hidden><span class="p3-name">Space telescope</span></button>
+          <!-- the silicon plant -->
+          <button type="button" class="hot p3-tag" data-p3="s_yard" data-pop="" data-label="" hidden><span class="p3-name">Quartz and carbon</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_panels" data-pop="" data-label="" hidden><span class="p3-name">Old panels</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_press" data-pop="" data-label="" hidden><span class="p3-name">Dust press</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_saf" data-pop="" data-label="" hidden><span class="p3-name">Arc furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_boiler" data-pop="" data-label="" hidden><span class="p3-name">Boiler</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_filter" data-pop="" data-label="" hidden><span class="p3-name">Filter</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_ladle" data-pop="" data-label="" hidden><span class="p3-name">Ladle</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_cast" data-cast data-pop="" data-label="" hidden><span class="p3-name">Casting bed</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_tcs" data-pop="" data-label="" hidden><span class="p3-name">Gas reactor</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_col" data-pop="" data-label="" hidden><span class="p3-name">Distillation columns</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_loop" data-pop="" data-label="" hidden><span class="p3-name">Converter</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_slag" data-pop="" data-label="" hidden><span class="p3-name">Slag ladle</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_vac" data-pop="" data-label="" hidden><span class="p3-name">Vacuum furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_bell" data-pop="" data-label="" hidden><span class="p3-name">Siemens reactor</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_fbr" data-pop="" data-label="" hidden><span class="p3-name">Fluid bed</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_block" data-pop="" data-label="" hidden><span class="p3-name">Block furnace</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_brick" data-pop="" data-label="" hidden><span class="p3-name">Block saw</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_cz" data-pop="" data-label="" hidden><span class="p3-name">Crystal puller</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_fz" data-cast data-pop="" data-label="" hidden><span class="p3-name">Float zone</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_cz2" data-cast data-pop="" data-label="" hidden><span class="p3-name">More pullers</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_saw" data-pop="" data-label="" hidden><span class="p3-name">Wire saw</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_cell" data-cast data-pop="" data-label="" hidden><span class="p3-name">Cell line</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_field" data-cast data-pop="" data-label="" hidden><span class="p3-name">Solar panels</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_polish" data-cast data-pop="" data-label="" hidden><span class="p3-name">Polisher</span></button>
+          <button type="button" class="hot p3-tag" data-p3="s_fab" data-cast data-pop="" data-label="" hidden><span class="p3-name">Chip factory</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_frames" data-pop="" data-label="" hidden><span class="p3-name">Frames and glass</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_fesi" data-pop="" data-label="" hidden><span class="p3-name">Ferrosilicon and steel coils</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_lumps" data-pop="" data-label="" hidden><span class="p3-name">Silicon lumps</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_tanks" data-pop="" data-label="" hidden><span class="p3-name">Liquid tanks</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_used" data-pop="" data-label="" hidden><span class="p3-name">Slag and lime</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_rods" data-pop="" data-label="" hidden><span class="p3-name">Rods and chunks</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_beads" data-pop="" data-label="" hidden><span class="p3-name">Granules</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_tops" data-pop="" data-label="" hidden><span class="p3-name">Blocks and dirty tops</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_ingots" data-pop="" data-label="" hidden><span class="p3-name">Single crystals</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_wafers" data-pop="" data-label="" hidden><span class="p3-name">Wafers and sawing dust</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_square" data-cast data-pop="" data-label="" hidden><span class="p3-name">Squaring</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_stack" data-cast data-pop="" data-label="" hidden><span class="p3-name">New panels</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_grind" data-cast data-pop="" data-label="" hidden><span class="p3-name">Grinding and etching</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="s_chip" data-cast data-pop="" data-label="" hidden><span class="p3-name">Printed wafer and chip</span></button>
         </div>
         <div class="p3-bar p3-bar-m">
           <span class="p3-switch p3-metal" role="radiogroup" aria-label="Which metal the plant makes">
@@ -316,6 +356,7 @@
             <button type="button" role="radio" aria-checked="false" data-metal="li" aria-label="Battery metals">Battery<span class="p3-long"> metals</span></button>
             <button type="button" role="radio" aria-checked="false" data-metal="re">Rare earths</button>
             <button type="button" role="radio" aria-checked="false" data-metal="au">Gold</button>
+            <button type="button" role="radio" aria-checked="false" data-metal="si">Silicon</button>
           </span>
         </div>
         <div class="p3-bar p3-bar-l">
@@ -354,9 +395,15 @@
             <button type="button" role="radio" aria-checked="false" data-au-route="tough">Tough ore</button>
             <button type="button" role="radio" aria-checked="false" data-au-route="recycle">Recycling</button>
           </span>
+          <span class="p3-switch" role="radiogroup" aria-label="Silicon route" data-for="si">
+            <button type="button" role="radio" aria-checked="true" data-si-route="siemens">Rods</button>
+            <button type="button" role="radio" aria-checked="false" data-si-route="granules">Granules</button>
+            <button type="button" role="radio" aria-checked="false" data-si-route="short">Short cut</button>
+            <button type="button" role="radio" aria-checked="false" data-si-route="recycle">Recycling</button>
+          </span>
         </div>
         <div class="p3-bar p3-bar-r">
-          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span><span class="p3-title" data-for="re">Magnets</span><span class="p3-title" data-for="au">Making</span>
+          <span class="p3-title" data-for="steel">Casting</span><span class="p3-title" data-for="al">Casting</span><span class="p3-title" data-for="cu">Casting</span><span class="p3-title" data-for="ti">Shaping</span><span class="p3-title" data-for="li">Making</span><span class="p3-title" data-for="re">Magnets</span><span class="p3-title" data-for="au">Making</span><span class="p3-title" data-for="si">Making</span>
           <span class="p3-switch" role="radiogroup" aria-label="Casting" data-for="steel">
             <button type="button" role="radio" aria-checked="true" data-cast="cc">Continuous</button>
             <button type="button" role="radio" aria-checked="false" data-cast="ingot">Ingot</button>
@@ -385,6 +432,10 @@
           <span class="p3-switch" role="radiogroup" aria-label="What the gold becomes" data-for="au">
             <button type="button" role="radio" aria-checked="true" data-au-cast="bars">Bars</button>
             <button type="button" role="radio" aria-checked="false" data-au-cast="jewel">Jewellery</button>
+          </span>
+          <span class="p3-switch" role="radiogroup" aria-label="What the silicon becomes. Chips need silicon from rods" data-for="si">
+            <button type="button" role="radio" aria-checked="true" data-si-cast="solar">Solar</button>
+            <button type="button" role="radio" aria-checked="false" data-si-cast="chip">Chip</button>
           </span>
         </div>
       </div>
@@ -593,7 +644,7 @@
           <span class="rim"></span>
         </div>
         <!-- Jerry: at his desk (your desk picture), or standing in the plant (safety gear). Images in img/ -->
-        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals, rare earth magnets or gold are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
+        <button class="avatar-btn" type="button" aria-label="Jerry. Click to switch between the desk and the plant, where steel, aluminium, copper, titanium, battery metals, rare earth magnets, gold or silicon are made." data-label="Suit me up!" data-note="470 14 150" data-arrow="M404 18 C 390 19, 377 27, 367 38" data-label-plant="Back to my desk">
           <span class="me" aria-hidden="true">
             <span class="outfit outfit-casual is-on">
               <img class="outfit-img" src="img/me-desk.webp" alt="" width="1366" height="932" draggable="false">
@@ -719,6 +770,7 @@
         <li><a href="battery-metals/index.html">All battery metal steps</a></li>
         <li><a href="rare-earths/index.html">All rare earth and magnet steps</a></li>
         <li><a href="gold/index.html">All gold steps</a></li>
+        <li><a href="silicon/index.html">All silicon steps</a></li>
         <li class="taps-wide"><button type="button" class="taps-back">Back to my desk</button></li>
       </ul>
     </nav>
@@ -937,7 +989,7 @@
     <li>Hard hat on. Let's cast some metal. 🔥</li>
     <li data-touch="Tap a machine to learn what it does.">Hover over the machines to learn what they do.</li>
     <li>The metal is made on the left. It is cast on the right.</li>
-    <li>Steel, aluminium, copper, titanium, battery metals, rare earths or gold? Pick one with the switch at the top.</li>
+    <li>Steel, aluminium, copper, titanium, battery metals, rare earths, gold or silicon? Pick one with the switch at the top.</li>
   </ul>
 
   <!-- ============ POP-UP TEXTS (edit freely) ============ -->
@@ -2140,6 +2192,176 @@
     <p>Before that, sulfur dioxide and air destroy the cyanide.</p>
     <a class="pop-btn" href="gold/footprint.html">Full explanation →</a>
   </template>
+  <!-- the 3D plant: silicon -->
+  <template id="pop-si-yard">
+    <h3>🪨 Raw materials</h3>
+    <p>White lumps of quartz, black coal and wood chips. Sand would be too fine.</p>
+    <p>What is in the stone ends up in the silicon, so it must be clean.</p>
+    <a class="pop-btn" href="silicon/quartz.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/arc-furnace.html">Next: arc furnace</a>
+  </template>
+  <template id="pop-si-furnace">
+    <h3>⚡ Arc furnace</h3>
+    <p>Three carbon electrodes make arcs deep in the charge, at about 2,000 °C.</p>
+    <p>Carbon takes the oxygen from the quartz. Liquid silicon runs out at the bottom.</p>
+    <a class="pop-btn" href="silicon/arc-furnace.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/refining.html">Next: refining</a>
+  </template>
+  <template id="pop-si-ladle">
+    <h3>🥣 Refining ladle</h3>
+    <p>Oxygen bubbles through the silicon. Aluminium and calcium leave as slag. Iron stays.</p>
+    <p>White smoke shows where silicon burns in air.</p>
+    <a class="pop-btn" href="silicon/refining.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/silica-fume.html">Where the smoke goes</a>
+  </template>
+  <template id="pop-si-cast">
+    <h3>🧱 Casting and crushing</h3>
+    <p>Silicon freezes in flat moulds. It is brittle like glass, so a crusher breaks it.</p>
+    <p>This silicon is about 99% pure.</p>
+    <a class="pop-btn" href="silicon/refining.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/trichlorosilane.html">Next: into a gas</a>
+  </template>
+  <template id="pop-si-filter">
+    <h3>🌫️ Filter house</h3>
+    <p>The smoke is pure silica in tiny balls. Cloth bags catch it.</p>
+    <p>It makes concrete strong and dense.</p>
+    <a class="pop-btn" href="silicon/silica-fume.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/footprint.html">Dust and health</a>
+  </template>
+  <template id="pop-si-boiler">
+    <h3>♨️ Boiler and turbine</h3>
+    <p>The furnace gas is hot. It makes steam, and steam makes electricity.</p>
+    <p>One plant in Norway gets back more than a quarter of its power.</p>
+    <a class="pop-btn" href="silicon/silica-fume.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-ferro">
+    <h3>🤝 Ferrosilicon</h3>
+    <p>With iron in the furnace you get ferrosilicon. Steel plants use it to take oxygen out of liquid steel.</p>
+    <p>Electrical steel for motors and transformers holds about 3% silicon.</p>
+    <a class="pop-btn" href="silicon/ferrosilicon.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/arc-furnace.html">The same furnace</a>
+  </template>
+  <template id="pop-si-tcs">
+    <h3>🧪 Trichlorosilane reactor</h3>
+    <p>Silicon powder floats in hydrogen chloride gas at about 300 °C. It becomes a liquid that boils at 32 °C.</p>
+    <p>A liquid can be cleaned much better than a solid.</p>
+    <a class="pop-btn" href="silicon/trichlorosilane.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/distillation.html">Next: the columns</a>
+  </template>
+  <template id="pop-si-loop">
+    <h3>🔁 Converter</h3>
+    <p>Much of the chlorine compound comes back unused. The converter makes it fit for use again.</p>
+    <p>So the chlorine goes round and round.</p>
+    <a class="pop-btn" href="silicon/trichlorosilane.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-columns">
+    <h3>🗼 Distillation columns</h3>
+    <p>The liquid boils and condenses again and again. Boron leaves at the top, phosphorus at the bottom.</p>
+    <p>This is where silicon becomes ultra pure.</p>
+    <a class="pop-btn" href="silicon/distillation.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/siemens.html">Next: rods</a>
+    <a class="pop-more" href="silicon/granules.html">Or: granules</a>
+  </template>
+  <template id="pop-si-siemens">
+    <h3>🔔 Siemens reactor</h3>
+    <p>Clean gas flows over glowing rods at 1,100 °C. Silicon settles on them until they are as thick as a thigh.</p>
+    <p>It takes days and a lot of power.</p>
+    <a class="pop-btn" href="silicon/siemens.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/crystal-pulling.html">Next: one crystal</a>
+  </template>
+  <template id="pop-si-fbr">
+    <h3>🫧 Fluid bed reactor</h3>
+    <p>Seed grains dance in silane gas at about 700 °C and grow into beads.</p>
+    <p>It needs much less power than rods.</p>
+    <a class="pop-btn" href="silicon/granules.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/crystal-pulling.html">Next: one crystal</a>
+  </template>
+  <template id="pop-si-slag">
+    <h3>✂️ Slag treatment</h3>
+    <p>Lime and quartz slag is mixed into liquid silicon. It takes the boron.</p>
+    <p>The slag must be changed several times.</p>
+    <a class="pop-btn" href="silicon/short-cut.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-vacuum">
+    <h3>🌀 Vacuum furnace</h3>
+    <p>Without air above it, phosphorus boils out of the liquid silicon.</p>
+    <a class="pop-btn" href="silicon/short-cut.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/block-casting.html">Next: freeze slowly</a>
+  </template>
+  <template id="pop-si-block">
+    <h3>🧊 Block casting</h3>
+    <p>Silicon freezes slowly from below. Metals stay in the liquid and end in the top layer, which is cut off.</p>
+    <a class="pop-btn" href="silicon/block-casting.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/wafers.html">Next: sawing</a>
+  </template>
+  <template id="pop-si-cz">
+    <h3>🕯️ Crystal puller</h3>
+    <p>A seed is pulled slowly out of liquid silicon. A single crystal grows below it, as tall as a person.</p>
+    <p>It takes about a day.</p>
+    <a class="pop-btn" href="silicon/crystal-pulling.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/wafers.html">Next: the saw</a>
+  </template>
+  <template id="pop-si-fz">
+    <h3>🪄 Float zone</h3>
+    <p>A copper ring melts a short part of a rod. The liquid hangs free and freezes as a single crystal.</p>
+    <p>No crucible, so hardly any oxygen.</p>
+    <a class="pop-btn" href="silicon/float-zone.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-square">
+    <h3>🔲 Squaring</h3>
+    <p>The round crystal gets four flat sides. The cut pieces are melted again.</p>
+    <a class="pop-btn" href="silicon/wafers.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-saw">
+    <h3>🧇 Wire saw</h3>
+    <p>One long wire with diamonds cuts thousands of wafers at once.</p>
+    <p>A quarter of the silicon becomes dust.</p>
+    <a class="pop-btn" href="silicon/wafers.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/solar-cell.html">To the solar cell</a>
+    <a class="pop-more" href="silicon/polishing.html">To the polisher</a>
+  </template>
+  <template id="pop-si-grind">
+    <h3>⚙️ Grinding and etching</h3>
+    <p>A fine wheel makes the wafer flat. Then a bath eats away the damaged layer.</p>
+    <a class="pop-btn" href="silicon/polishing.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-polish">
+    <h3>🪞 Polishing</h3>
+    <p>Tiny silica balls and a weak base make the wafer flat almost to the last atom.</p>
+    <a class="pop-btn" href="silicon/polishing.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/chips.html">Next: the chip</a>
+  </template>
+  <template id="pop-si-cell">
+    <h3>☀️ Cell line</h3>
+    <p>Wafers get pyramids, boron, phosphorus, a blue coat and silver lines.</p>
+    <a class="pop-btn" href="silicon/solar-cell.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-module">
+    <h3>🔆 Panels</h3>
+    <p>Cells behind glass. They turn about 23.5% of the light into power, for about 30 years.</p>
+    <a class="pop-btn" href="silicon/solar-cell.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/recycling.html">And after that?</a>
+  </template>
+  <template id="pop-si-fab">
+    <h3>💻 Chip factory</h3>
+    <p>Light prints tiny switches onto the wafer, layer by layer.</p>
+    <p>It takes more than three months.</p>
+    <a class="pop-btn" href="silicon/chips.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/uses.html">Other uses of silicon</a>
+  </template>
+  <template id="pop-si-panel">
+    <h3>♻️ Old panels</h3>
+    <p>Frame off, glass off, cells out. Most of the weight is glass.</p>
+    <p>A big wave of old panels comes after 2030.</p>
+    <a class="pop-btn" href="silicon/recycling.html">Full explanation →</a>
+  </template>
+  <template id="pop-si-kerf">
+    <h3>🧱 Dust press</h3>
+    <p>Fine sawing dust is pressed into lumps so that it can go into the arc furnace.</p>
+    <p>Shown in pilot plants only.</p>
+    <a class="pop-btn" href="silicon/recycling.html">Full explanation →</a>
+    <a class="pop-more" href="silicon/arc-furnace.html">The arc furnace</a>
+  </template>
 
   <template id="pop-sensors">
     <h3>📡 Sensors</h3>
@@ -2159,7 +2381,7 @@
 
   <script src="world-map.js?v=20261215b"></script>
   <script src="world.js?v=20261226e"></script>
-  <script src="script.js?v=20261226g"></script>
-  <script src="plant3d-loader.js?v=20261226g"></script>
+  <script src="script.js?v=20261227s"></script>
+  <script src="plant3d-loader.js?v=20261227s"></script>
 </body>
 </html>
