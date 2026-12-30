@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Jerry at the m4metallurgy desk with books, a flask, a laptop and a globe">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261227s">
+  <link rel="stylesheet" href="styles.css?v=20261230r">
   <script src="theme.js?v=20261224c"></script>
 </head>
 <body>
@@ -53,13 +53,18 @@
           <button type="button" class="hot p3-tag" data-p3="crush" data-pop="" data-label=""><span class="p3-name">Ore conditioning</span></button>
           <button type="button" class="hot p3-tag" data-p3="coke" data-pop="" data-label=""><span class="p3-name">Coke ovens</span></button>
           <button type="button" class="hot p3-tag" data-p3="lime" data-pop="" data-label=""><span class="p3-name">Lime kiln</span></button>
-          <button type="button" class="hot p3-tag" data-p3="gasred" data-pop="" data-label=""><span class="p3-name">Reducing gas</span></button>
+          <button type="button" class="hot p3-tag" data-p3="gasred" data-pop="" data-label=""><span class="p3-name">Gas loop</span></button>
+          <button type="button" class="hot p3-tag" data-p3="h2" data-pop="" data-label=""><span class="p3-name">Hydrogen plant</span></button>
           <button type="button" class="hot p3-tag" data-p3="agglo" data-pop="" data-label=""><span class="p3-name">Agglomeration</span></button>
           <button type="button" class="hot p3-tag" data-p3="furnace" data-pop="" data-label=""><span class="p3-name">Blast furnace</span></button>
           <button type="button" class="hot p3-tag" data-p3="stoves" data-pop="" data-label=""><span class="p3-name">Hot blast stoves</span></button>
           <button type="button" class="hot p3-tag" data-p3="torpedo" data-pop="" data-label=""><span class="p3-name">Torpedo car</span></button>
+          <button type="button" class="hot p3-tag" data-p3="hbi" data-pop="" data-label=""><span class="p3-name">Briquetting (HBI)</span></button>
+          <button type="button" class="hot p3-tag" data-p3="hotdri" data-pop="" data-label=""><span class="p3-name">Hot conveyor</span></button>
           <button type="button" class="hot p3-tag" data-p3="desulph" data-pop="" data-label=""><span class="p3-name">Desulphurisation</span></button>
           <button type="button" class="hot p3-tag" data-p3="scrap" data-pop="" data-label=""><span class="p3-name">Scrap yard</span></button>
+          <button type="button" class="hot p3-tag" data-p3="charge" data-pop="" data-label=""><span class="p3-name">Scrap preheating</span></button>
+          <button type="button" class="hot p3-tag" data-p3="power" data-pop="" data-label=""><span class="p3-name">Power supply</span></button>
           <button type="button" class="hot p3-tag" data-p3="oxygen" data-pop="" data-label=""><span class="p3-name">Oxygen plant</span></button>
           <button type="button" class="hot p3-tag" data-p3="conv" data-pop="" data-label=""><span class="p3-name">Oxygen converter (BOF)</span></button>
           <button type="button" class="hot p3-tag" data-p3="lf" data-pop="" data-label=""><span class="p3-name">Ladle furnace</span></button>
@@ -81,7 +86,7 @@
           <button type="button" class="hot p3-tag p3-by" data-p3="slagbof" data-pop="" data-label=""><span class="p3-name">Converter slag</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="gasbof" data-pop="" data-label=""><span class="p3-name">Converter gas</span></button>
           <button type="button" class="hot p3-tag p3-by" data-p3="slageaf" data-pop="" data-label=""><span class="p3-name">EAF slag</span></button>
-          <button type="button" class="hot p3-tag p3-by" data-p3="dusteaf" data-pop="" data-label=""><span class="p3-name">Fume &amp; dust</span></button>
+          <button type="button" class="hot p3-tag p3-by" data-p3="dusteaf" data-pop="" data-label=""><span class="p3-name">Off-gas &amp; dust</span></button>
           <!-- the aluminium plant -->
           <button type="button" class="hot p3-tag" data-p3="a_yard" data-pop="" data-label="" hidden><span class="p3-name">Bauxite</span></button>
           <button type="button" class="hot p3-tag" data-p3="a_mill" data-pop="" data-label="" hidden><span class="p3-name">Grinding mill</span></button>
@@ -362,9 +367,11 @@
         <div class="p3-bar p3-bar-l">
           <span class="p3-title">Primary metallurgy</span>
           <span class="p3-switch" role="radiogroup" aria-label="Steelmaking route" data-for="steel">
-            <button type="button" role="radio" aria-checked="true" data-route="bof">BF–BOF</button>
-            <button type="button" role="radio" aria-checked="false" data-route="eaf">EAF</button>
+            <button type="button" role="radio" aria-checked="true" data-route="bof" title="Blast furnace and oxygen converter">BF–BOF</button>
+            <button type="button" role="radio" aria-checked="false" data-route="scrap" title="Scrap in an electric arc furnace">Scrap–EAF</button>
+            <button type="button" role="radio" aria-checked="false" data-route="dri" title="Direct reduced iron in an electric arc furnace">DRI–EAF</button>
           </span>
+          <span class="p3-note3" data-for="steel" aria-live="polite"><span data-rt="bof">Ore and coke → hot metal → steel</span><span data-rt="scrap">Old steel, melted with electricity</span><span data-rt="dri">Ore and gas or hydrogen → solid iron → steel</span></span>
           <span class="p3-switch" role="radiogroup" aria-label="Aluminium route" data-for="al">
             <button type="button" role="radio" aria-checked="true" data-al-route="primary">From bauxite</button>
             <button type="button" role="radio" aria-checked="false" data-al-route="recycled">From scrap</button>
@@ -1045,16 +1052,21 @@
 
   <!-- the 3D plant (plant3d.js): primary metallurgy -->
   <template id="pop-p3-yard-bf">
-    <h3>⛰️ Raw materials: BF–BOF route</h3>
+    <span class="pop-rt pop-rt-bf">BF–BOF route</span>
+    <h3>⛰️ Raw materials</h3>
     <p>Iron ore (fines and lumps), coke made from coking coal, and fluxes such as limestone and dolomite. For each tonne of hot metal, a blast furnace takes roughly 1.5 to 1.6 t of iron-bearing burden (sinter, pellets, lump ore) and about 0.5 t of carbon as coke and injected coal.</p>
     <a class="pop-btn" href="process/raw-materials.html">Full explanation →</a>
+    <a class="pop-more" href="process/route-bf-bof.html">The whole BF–BOF route →</a>
   </template>
-  <template id="pop-p3-yard-eaf">
-    <h3>⛰️ Raw materials: EAF route</h3>
-    <p>Steel scrap is the main feed. Pellets from high-grade ore are turned into direct reduced iron (DRI), which dilutes the impurities that come with scrap or replaces scrap altogether. Lime builds the slag.</p>
-    <a class="pop-btn" href="process/raw-materials.html#eaf">Full explanation →</a>
+  <template id="pop-p3-yard-dri">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
+    <h3>🟤 Ore and pellets for direct reduction</h3>
+    <p>Nothing melts in the shaft furnace, so every bit of rock in the ore travels on into the arc furnace. That is why this route needs the purest pellets: 67% iron or more, with 3 to 4% of rock at most. A thin coating of lime or bauxite keeps them from sticking together.</p>
+    <a class="pop-btn" href="process/dr-pellets.html">Full explanation →</a>
+    <a class="pop-more" href="process/route-dri-eaf.html">The whole DRI–EAF route →</a>
   </template>
   <template id="pop-p3-coke">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>⬛ Coke ovens</h3>
     <p>Coal is shut into narrow brick ovens without air and heated from the sides to about 1000 to 1100 °C, for about 18 hours in one plant. The gas and tar leave, and strong, porous coke stays behind: the only solid that still holds the blast furnace open when everything else softens and melts. A ram pushes the glowing coke into a car, and water or nitrogen cools it. The gas is cleaned and burned all over the steelworks.</p>
     <a class="pop-btn" href="process/coke-ovens.html">Full explanation →</a>
@@ -1065,18 +1077,22 @@
     <a class="pop-btn" href="process/lime-kiln.html">Full explanation →</a>
   </template>
   <template id="pop-p3-gasred">
-    <h3>💧 Reducing gas</h3>
-    <p>The shaft furnace needs hot gas that takes oxygen out of the ore. In the box on the left, natural gas reacts with CO₂ and steam in tubes full of nickel catalyst and becomes hydrogen and carbon monoxide. In the hall beside it, electrolysers split water into hydrogen and oxygen. How clean that hydrogen is depends on the power that made it.</p>
-    <a class="pop-btn" href="process/reducing-gas.html">Full explanation →</a>
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
+    <h3>♻️ The gas loop</h3>
+    <p>Only about a third of the hydrogen reacts in one trip through the shaft. So the used gas is washed in the scrubber (white tower), pressed by compressors, heated and blown in again (orange pipe). With natural gas, a reformer on the left turns methane into hydrogen and carbon monoxide, or an absorber takes the CO₂ out. With hydrogen, both can be left out.</p>
+    <a class="pop-btn" href="process/gas-loop.html">Full explanation →</a>
+    <a class="pop-more" href="process/reducing-gas.html">How the reducing gas is made →</a>
   </template>
   <template id="pop-p3-desulph">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>🌀 Hot metal desulphurisation</h3>
     <p>Sulphur makes steel brittle, and the converter hardly removes it. So a ceramic paddle stirs lime into the hot metal first, or a lance blows in magnesium. The sulphur goes into the slag on top, and the slag is raked off before the iron is charged.</p>
     <a class="pop-btn" href="process/hot-metal-desulphurisation.html">Full explanation →</a>
   </template>
   <template id="pop-p3-scrap">
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF route</span>
     <h3>🧲 Scrap yard</h3>
-    <p>Old cars, bridges and machines are cut or shredded, sorted into grades and checked for radioactive sources. A crane with a magnet fills the basket for the arc furnace. Copper is the problem: the furnace can’t take it out again, so it has to be found here.</p>
+    <p>Old cars, bridges and machines are cut or shredded and sorted into grades. A crane with a magnet fills the basket for the arc furnace. Copper is the problem: the furnace can’t take it out again, so it has to be found here.</p>
     <a class="pop-btn" href="process/scrap-yard.html">Full explanation →</a>
   </template>
   <template id="pop-p3-oxygen">
@@ -1090,50 +1106,101 @@
     <a class="pop-btn" href="process/ore-conditioning.html">Full explanation →</a>
   </template>
   <template id="pop-p3-agglo">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>⚫ Agglomeration</h3>
     <p><strong>Sinter strand:</strong> ore fines, coke breeze, fluxes and recycled fines are ignited under a hood. Air sucked down through the moving bed burns the coke, and the particles fuse at about 1300 °C.</p>
     <p><strong>Pelletizing disc:</strong> very fine concentrate with a little bentonite rolls into green balls, which are then fired hard at about 1250 to 1350 °C.</p>
     <a class="pop-btn" href="process/sintering.html">Full explanation →</a>
   </template>
   <template id="pop-p3-pellet">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
     <h3>⚫ Pelletizing</h3>
     <p>High-grade concentrate is rolled into green pellets in a rotating disc and then fired hard. Pellets for direct reduction need a lot of iron and very little gangue, because everything that isn't iron ends up as slag in the arc furnace.</p>
     <a class="pop-btn" href="process/pelletizing.html">Full explanation →</a>
   </template>
   <template id="pop-p3-bf">
+    <span class="pop-rt pop-rt-bf">BF–BOF route</span>
     <h3>🔥 Blast furnace</h3>
     <p>Sinter, pellets, lump ore and coke go in at the top in layers. Hot blast at about 1000 to 1250 °C, often with injected coal, comes in through the tuyeres near the bottom. The coke burns to carbon monoxide, which rises and reduces the iron oxides. Liquid hot metal (about 4.5% carbon, around 1500 °C) and slag collect in the hearth and are tapped out.</p>
     <a class="pop-btn" href="process/blast-furnace.html">Full explanation →</a>
+    <a class="pop-more" href="process/route-bf-bof.html">The whole BF–BOF route →</a>
   </template>
   <template id="pop-p3-stoves">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>Hot blast stoves</h3>
     <p>Tall towers full of checker bricks. They are heated by burning blast furnace gas, then cold air is blown through and comes out at about 1000 to 1250 °C. Three or four stoves take turns, so the blast never stops.</p>
     <a class="pop-btn" href="process/hot-blast-stoves.html">Full explanation →</a>
   </template>
   <template id="pop-p3-torpedo">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>🚃 Torpedo car</h3>
     <p>A refractory-lined rail car that carries hot metal from the blast furnace to the steel shop. Sulphur used to be removed in the car itself; today it is more often done in a ladle at a station. At the converter the hot metal is poured into a charging ladle.</p>
     <a class="pop-btn" href="process/torpedo-car.html">Full explanation →</a>
   </template>
   <template id="pop-p3-bof">
+    <span class="pop-rt pop-rt-bf">BF–BOF route</span>
     <h3>💨 Oxygen converter (BOF)</h3>
     <p>The converter is charged with scrap (about 15 to 25%) and hot metal. A water-cooled lance blows pure oxygen onto the bath: carbon burns out as CO, and silicon, manganese and phosphorus go into the lime slag. A blow takes about 15 to 20 minutes, then the converter tilts and taps the steel into a ladle.</p>
     <a class="pop-btn" href="process/oxygen-converter.html">Full explanation →</a>
   </template>
   <template id="pop-p3-dri">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
     <h3>💧 DRI shaft furnace</h3>
-    <p>Pellets move down the shaft while hot reducing gas (hydrogen, or hydrogen and carbon monoxide from natural gas) flows up at about 900 to 1000 °C. The oxygen leaves as water vapour (and CO₂) and the iron stays solid: direct reduced iron. With green hydrogen, the off-gas is mostly water.</p>
+    <p>The furnace is cut open so you can look in. Red pellets sink for hours, while hot gas (blue dots: hydrogen, or hydrogen and carbon monoxide from natural gas) comes in through the orange ring at about 900 to 1000 °C and rises between them. The oxygen leaves as water vapour (and CO₂). Nothing melts: at the bottom the pellets come out as solid, grey sponge iron.</p>
     <a class="pop-btn" href="process/dri-shaft-furnace.html">Full explanation →</a>
+    <a class="pop-more" href="process/hydrogen-reduction.html">What changes with hydrogen →</a>
   </template>
   <template id="pop-p3-hbi">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
     <h3>Briquetting (HBI)</h3>
-    <p>Hot DRI, at about 700 °C, is pressed between two rolls into dense briquettes: hot briquetted iron. HBI doesn't re-oxidize or heat up on its own as easily as loose DRI, so it can be stored and shipped.</p>
+    <p>Hot DRI, at about 700 °C, is pressed between two rolls into dense briquettes: hot briquetted iron. HBI doesn't re-oxidize or heat up on its own as easily as loose DRI, so it can be stored and shipped, here by rail.</p>
     <a class="pop-btn" href="process/hbi-briquetting.html">Full explanation →</a>
   </template>
   <template id="pop-p3-eaf">
-    <h3>⚡ Electric arc furnace</h3>
-    <p>The roof swings open and a bucket drops scrap in. Three graphite electrodes strike arcs of several thousand degrees that melt it, and DRI or HBI can be fed through the roof. Injected oxygen and carbon make a foamy slag that shields the arcs. At about 1600 to 1650 °C the furnace tilts and taps the steel into a ladle.</p>
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF route</span>
+    <h3>⚡ Electric arc furnace, fed with scrap</h3>
+    <p>The wall is cut open so you can look in. The roof swings away and a bucket drops cold scrap in. Three graphite electrodes strike arcs of several thousand degrees that bore down through the heap and melt it, and wall burners help. Then oxygen and carbon make the slag foam, and the foam hides the arcs. At about 1600 to 1650 °C the furnace tilts and taps the steel into a ladle.</p>
     <a class="pop-btn" href="process/electric-arc-furnace.html">Full explanation →</a>
+    <a class="pop-more" href="process/burners-and-foam.html">Burners, oxygen and foam →</a>
+    <a class="pop-more" href="process/furnace-vessel.html">Vessel, lining and tapping →</a>
+  </template>
+  <template id="pop-p3-arrival">
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF route</span>
+    <h3>🚃 Scrap arrival</h3>
+    <p>The raw material of this route is old steel. Trains and trucks bring it over a scale and through the yellow gate, which measures radioactivity: one lost radiation source could spoil a whole furnace. Then a crane with a magnet unloads the wagon.</p>
+    <a class="pop-btn" href="process/scrap-yard.html">Full explanation →</a>
+    <a class="pop-more" href="process/route-scrap-eaf.html">The whole Scrap–EAF route →</a>
+  </template>
+  <template id="pop-p3-charge">
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF route</span>
+    <h3>🏗️ Charging and preheating scrap</h3>
+    <p>Two ways into the furnace are shown here. The bucket drops cold scrap through the open roof. The belt feeds scrap all the time, and in the tunnel the hot furnace gas flows the other way and warms it. In 56 furnaces of one country, bucket furnaces needed 441 kWh of electricity per tonne on average, belt furnaces 369 and shaft furnaces 308. A real plant usually has only one of these.</p>
+    <a class="pop-btn" href="process/scrap-charging.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-power">
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF</span> <span class="pop-rt pop-rt-dri">DRI–EAF</span>
+    <h3>🔌 Power supply</h3>
+    <p>An arc furnace has its own transformer yard. The big transformer brings the voltage of the power line down, and a second one beside the furnace feeds the three electrodes with a low voltage and a huge current. The arcs flicker, so a compensator with coils (grey rings) and capacitors (white boxes) keeps the grid calm: 5 to 6 times less flicker.</p>
+    <a class="pop-btn" href="process/arc-power.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-h2">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
+    <h3>💧 Hydrogen plant</h3>
+    <p>Rectifiers (left) turn grid power into direct current. In the stacks it splits water into hydrogen and oxygen. Then the hydrogen is dried, pressed and stored. One tonne of sponge iron takes about 58 kg of hydrogen, and each kilogram costs about 55 kWh. The hydrogen is only as clean as that electricity.</p>
+    <a class="pop-btn" href="process/hydrogen-plant.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-hotdri">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
+    <h3>🚚 Hot conveyor</h3>
+    <p>Sponge iron leaves the shaft at 600 to 700 °C. A closed conveyor filled with nitrogen carries it to the roof of the arc furnace before it cools. Every 100 °C kept saves about 20 kWh of electricity per tonne. Air must stay out, because hot sponge iron burns.</p>
+    <a class="pop-btn" href="process/hot-dri-transport.html">Full explanation →</a>
+  </template>
+  <template id="pop-p3-eaf-dri">
+    <span class="pop-rt pop-rt-dri">DRI–EAF route</span>
+    <h3>⚡ Electric arc furnace, fed with sponge iron</h3>
+    <p>Same furnace, another life. The roof stays shut and hot sponge iron rains in between the arcs, so the bath stays flat and the slag foams nearly all the time. The iron brings rock and some oxide with it, so this route needs more electricity (530 to 680 kWh per tonne against 340 to 390 with scrap) and makes more slag. In return the steel is very low in copper and nitrogen.</p>
+    <a class="pop-btn" href="process/dri-melting.html">Full explanation →</a>
+    <a class="pop-more" href="process/electric-arc-furnace.html">The furnace itself →</a>
   </template>
   <template id="pop-p3-lf">
     <h3>🧪 Ladle furnace: conditioning the steel</h3>
@@ -1147,34 +1214,41 @@
   </template>
   <!-- the 3D plant: what comes out besides iron and steel (slag, gas, dust) -->
   <template id="pop-p3-slag-bf">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>🟠 Blast furnace slag</h3>
     <p>The ore's gangue, the coke ash and the limestone melt together into slag, about 0.25 to 0.3 t for every tonne of hot metal. It floats on the iron, runs off in its own channel and is hit with water jets, so it freezes into glassy sand. Ground fine, that sand replaces part of the cement in concrete.</p>
     <a class="pop-btn" href="process/by-products.html#slag-bf">Full explanation →</a>
   </template>
   <template id="pop-p3-gas-bf">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>💨 Blast furnace gas</h3>
     <p>The gas leaving the top is still about a fifth to a quarter carbon monoxide. A dust catcher and a wet scrubber clean it, then it heats the hot blast stoves, fires boilers and power plants, and waits in a gas holder. The blue bands show it flowing. A flare burns it only when there is too much.</p>
     <a class="pop-btn" href="process/by-products.html#gas-bf">Full explanation →</a>
   </template>
   <template id="pop-p3-slag-bof">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>🟠 Converter slag</h3>
     <p>Lime picks up the silicon, manganese, phosphorus and some iron that the oxygen burns out of the hot metal. After tapping, the converter turns further and pours this slag into a slag pot. Once cooled and aged, it is used in roads and as aggregate.</p>
     <a class="pop-btn" href="process/by-products.html#slag-bof">Full explanation →</a>
   </template>
   <template id="pop-p3-gas-bof">
+    <span class="pop-rt">BF–BOF route</span>
     <h3>💨 Converter gas</h3>
     <p>During the blow the carbon leaves as carbon monoxide. When the gas is rich enough and low in oxygen it is cooled, cleaned and recovered as fuel (the blue bands). At the start and the end of the blow it is burned off at the flare instead.</p>
     <a class="pop-btn" href="process/by-products.html#gas-bof">Full explanation →</a>
   </template>
   <template id="pop-p3-slag-eaf">
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF</span> <span class="pop-rt pop-rt-dri">DRI–EAF</span>
     <h3>🟠 EAF slag</h3>
-    <p>Carbon and oxygen injected under the slag make it foam and cover the arcs. The extra slag overflows the slag door into a pit, where it cools and is sprayed with water before a loader digs it out. Processed EAF slag is used as aggregate.</p>
+    <p>Carbon and oxygen injected under the slag make it foam and cover the arcs. The extra slag overflows the slag door into a pit, where it cools and is sprayed with water before a loader digs it out. Furnaces fed with sponge iron make 1.5 to 2 times as much slag. Processed EAF slag is used as aggregate.</p>
     <a class="pop-btn" href="process/by-products.html#slag-eaf">Full explanation →</a>
   </template>
   <template id="pop-p3-dust-eaf">
-    <h3>🟤 Fume and dust</h3>
-    <p>A duct above the furnace pulls the hot fume into a baghouse (the brown bands). Fabric filters catch the dust, about 10 to 20 kg per tonne of steel and rich in zinc from galvanized scrap. Most of it goes to a Waelz kiln that recovers the zinc. Only clean gas leaves the stack.</p>
-    <a class="pop-btn" href="process/by-products.html#dust-eaf">Full explanation →</a>
+    <span class="pop-rt pop-rt-scrap">Scrap–EAF</span> <span class="pop-rt pop-rt-dri">DRI–EAF</span>
+    <h3>🟤 Off-gas and dust</h3>
+    <p>A quarter to a third of the energy put into the furnace leaves as hot gas. Air burns its carbon monoxide, the tall boiler cools it and makes steam, and a house full of cloth bags catches the dust. With scrap, the dust holds zinc from galvanized steel, and most of it goes to a zinc plant. Only clean gas leaves the stack.</p>
+    <a class="pop-btn" href="process/eaf-off-gas.html">Full explanation →</a>
+    <a class="pop-more" href="process/by-products.html#dust-eaf">What happens to the dust →</a>
   </template>
   <!-- the 3D plant: casting -->
   <template id="pop-p3-turret">
@@ -2380,8 +2454,8 @@
   </template>
 
   <script src="world-map.js?v=20261215b"></script>
-  <script src="world.js?v=20261226e"></script>
-  <script src="script.js?v=20261227s"></script>
-  <script src="plant3d-loader.js?v=20261227s"></script>
+  <script src="world.js?v=20261230r"></script>
+  <script src="script.js?v=20261230r"></script>
+  <script src="plant3d-loader.js?v=20261230r"></script>
 </body>
 </html>

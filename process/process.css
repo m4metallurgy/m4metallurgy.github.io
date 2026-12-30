@@ -23,12 +23,65 @@
 .pr-routes { display: grid; gap: 6px; margin: -6px 0 18px; }
 .pr-route { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .pr-route-name { flex: 0 0 auto; width: 138px; font: 700 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pr-route a.pr-route-name { display: flex; align-items: center; gap: 7px; width: 104px; padding: 3px 0; border: 0; border-radius: 0; background: none; color: var(--rt); font: 700 13px var(--sans); letter-spacing: 0; text-transform: none; text-decoration: none; }
+.pr-route a.pr-route-name::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--rt); flex: 0 0 auto; }
+.pr-route a.pr-route-name:hover, .pr-route a.pr-route-name[aria-current] { background: none; color: var(--rt); text-decoration: underline; }
+.pr-r-side > .pr-route-name { width: 104px; font: 700 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--rt); }
 .pr-route ol { display: flex; gap: 4px; margin: 0; padding: 2px 0 4px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
 .pr-route li { display: flex; align-items: center; flex: 0 0 auto; }
 .pr-route li + li::before { content: "›"; margin-right: 4px; color: var(--muted); font: 700 14px var(--sans); }
 .pr-route a { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: 600 12.5px var(--sans); text-decoration: none; white-space: nowrap; }
 .pr-route a:hover { border-color: var(--accent); color: var(--accent-text); }
 .pr-route a[aria-current="page"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+.pr-route li a[aria-current="page"] { background: var(--rt, var(--accent-fill)); border-color: var(--rt, var(--accent-fill)); }
+[data-theme="dark"] .pr-r-bf li a[aria-current="page"], [data-theme="dark"] .pr-r-eaf li a[aria-current="page"], [data-theme="dark"] .pr-r-dri li a[aria-current="page"], [data-theme="dark"] .pr-r-side li a[aria-current="page"] { color: #14202b; }
+
+/* one colour for each route, the same on every page and in the 3D plant */
+.pr-r-bf { --rt: #a8441f; --rt-soft: #fbeae3; }
+.pr-r-eaf { --rt: #1f63ad; --rt-soft: #e6f0fb; }
+.pr-r-dri { --rt: #1d7a4f; --rt-soft: #e3f4ea; }
+.pr-r-side { --rt: #6b5aa6; --rt-soft: #eeebf8; }
+[data-theme="dark"] .pr-r-bf { --rt: #f0956f; --rt-soft: #3b241b; }
+[data-theme="dark"] .pr-r-eaf { --rt: #86b9f2; --rt-soft: #1b2b3e; }
+[data-theme="dark"] .pr-r-dri { --rt: #7fd3a6; --rt-soft: #183227; }
+[data-theme="dark"] .pr-r-side { --rt: #b7a9ea; --rt-soft: #2a2540; }
+
+/* the three cards at the top of the overview pages and of the page with all steps */
+.pr-choose { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 22px; }
+.pr-ch { font-family: var(--sans); display: grid; gap: 2px; padding: 14px 16px 13px; border: 1.5px solid var(--line); border-top: 5px solid var(--rt); border-radius: 14px; background: var(--card); color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.4; }
+.pr-ch b { font-size: 18px; color: var(--rt); }
+.pr-ch i { font-style: normal; color: var(--muted); font-size: 13px; }
+.pr-ch-ico { font-size: 22px; line-height: 1.2; }
+.pr-ch:hover { border-color: var(--rt); }
+.pr-ch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pr-ch[aria-current] { background: var(--rt-soft); border-color: var(--rt); }
+@media (max-width: 720px) { .pr-choose { grid-template-columns: 1fr; gap: 8px; } .pr-ch { grid-template-columns: 34px 1fr; column-gap: 8px; padding: 10px 12px; } .pr-ch-ico { grid-row: 1 / 4; } .pr-ch > :not(.pr-ch-ico) { grid-column: 2; } }
+
+/* the table with all three routes */
+/* the three routes side by side: the own column stands out */
+.pr-cmp3 th[scope="col"] a { color: inherit; }
+.pr-cmp3 .pr-own { background: var(--rt-soft); }
+.pr-cmp3 thead .pr-own { color: var(--rt); }
+.pr-cmp3 tbody th { text-align: left; font-weight: 600; }
+@media (max-width: 720px) {
+  .pr-rx.pr-cmp3 caption { display: block; width: auto; }
+  .pr-rx.pr-cmp3 thead { display: none; }
+  .pr-rx.pr-cmp3 tbody th { display: block; padding: 0 0 2px; }
+  .pr-rx.pr-cmp3 td { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 4px 6px; }
+  .pr-rx.pr-cmp3 td::before { content: attr(data-r); font-weight: 700; color: var(--muted); }
+}
+/* the page with all steps */
+.pr-pick { margin: 0 0 -6px; font: 16px/1.6 var(--sans); }
+.pr-flow-wrap.pr-r-bf h2, .pr-flow-wrap.pr-r-eaf h2, .pr-flow-wrap.pr-r-dri h2 { padding-left: 12px; border-left: 7px solid var(--rt); color: var(--rt); }
+.pr-flow-wrap[class*="pr-r-"] > .cx-small a { color: var(--rt); font-weight: 700; white-space: nowrap; }
+.pr-r-bf .pr-flow .pr-n, .pr-r-eaf .pr-flow .pr-n, .pr-r-dri .pr-flow .pr-n { background: var(--rt); color: var(--card); }
+.pr-flow-more { margin: 14px 0 8px; font: 14.5px var(--sans); }
+.pr-cmp3 th.pr-r-bf, .pr-cmp3 th.pr-r-eaf, .pr-cmp3 th.pr-r-dri { color: var(--rt); border-top: 4px solid var(--rt); }
+
+/* a short pointer to the pages that go further */
+.pr-see { margin: -4px 0 18px; padding: 11px 15px 12px; border: 1px solid var(--line); border-left: 5px solid var(--rt, var(--accent)); border-radius: 12px; background: var(--card); font: 14.5px/1.6 var(--sans); }
+.pr-see a { color: var(--steel); white-space: nowrap; }
+[data-theme="dark"] .pr-see a { color: #8fbbe8; }
 
 /* hero picture from the 3D plant */
 .pr-hero { margin: 0 0 18px; }
@@ -191,7 +244,7 @@
 /* phones */
 @media (max-width: 720px) {
   .pr-route { flex-direction: column; align-items: stretch; gap: 2px; }
-  .pr-route-name { width: auto; }
+  .pr-route-name, .pr-route a.pr-route-name { width: auto; }
   .pr-hero-2 .pr-hero-imgs { grid-template-columns: 1fr; }
   .pr-io { grid-template-columns: 1fr; }
   .pr-io-arrow { width: 34px; margin: 0 auto; transform: rotate(90deg); }
@@ -306,3 +359,8 @@
 .pr-tab tr:last-child td { border-bottom: 0; }
 .pr-tab td.num, .pr-tab th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media print { .pr-dive > summary::after { content: none; } }
+/* narrow phones: long web addresses and big numbers must not push the page wider than the screen */
+.pr-src a { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 345px) { .pr-glance { grid-template-columns: 1fr; } }
+/* six key numbers: two rows of three, so long numbers have room */
+@media (min-width: 721px) { .pr-glance:has(> li:nth-child(6)) { grid-template-columns: repeat(3, 1fr); } }

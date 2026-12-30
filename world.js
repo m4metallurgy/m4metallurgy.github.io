@@ -10,7 +10,7 @@
   var D = {
     steel: {
       name: 'Steel',
-      src: '<a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/" target="_blank" rel="noopener noreferrer">worldsteel, World Steel in Figures 2026</a> (2025 data; China, Russia, Iran and the US are estimates; CO₂ figures are 2024 averages).',
+      src: '<a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/" target="_blank" rel="noopener noreferrer">worldsteel, World Steel in Figures 2026</a> (2025 data; China, Russia, Iran and the US are estimates). CO₂: <a href="https://worldsteel.org/wp-content/uploads/Sustainability-Indicators-2026.pdf" target="_blank" rel="noopener noreferrer">Sustainability Indicators 2026</a>.',
       country: {
         lead: 'China made more crude steel in 2025 than the rest of the world put together: 960.8 of 1,848.9 Mt.',
         groups: [
@@ -25,13 +25,13 @@
       },
       method: {
         lead: '7 in 10 tonnes still come from the blast furnace and oxygen converter, the route with the highest CO₂. Electric furnaces make 30%.',
-        link: ['agglomeration.html', 'Sinter and pellets: how ore is prepared for the blast furnace'],
+        link: ['process/index.html', 'The three routes to steel: BF–BOF, Scrap–EAF and DRI–EAF'],
         groups: [
           { title: 'World crude steel by route, 2025', unit: '%', rows: [
             ['Blast furnace + oxygen converter (BOF)', 69.4], ['Electric furnace (EAF)', 30.3], ['Open hearth and other', 0.3]] },
-          { title: 'CO₂ per tonne of crude steel, by route', unit: 't CO₂', rows: [
-            ['Blast furnace + oxygen converter', 2.34], ['Direct reduced iron + electric furnace', 1.47],
-            ['Scrap + electric furnace', 0.69], ['World average', 1.92]] },
+          { title: 'CO₂ per tonne of crude steel, by route, 2025', unit: 't CO₂', rows: [
+            ['Blast furnace + oxygen converter', 2.38], ['Direct reduced iron + electric furnace', 1.47],
+            ['Scrap + electric furnace', 0.73], ['World average', 1.95]] },
           { title: 'Electric furnace share in the big producers, 2025', unit: '%', geo: true, rows: [
             ['Iran', 91.9], ['Italy', 90.1], ['Türkiye', 72.2], ['United States', 71.3], ['India (incl. induction)', 57.7],
             ['European Union', 45.8], ['Russia', 33.0], ['Germany', 30.6], ['South Korea', 27.0], ['Japan', 25.8],

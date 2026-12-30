@@ -46,8 +46,8 @@
 .ov-map svg { min-width: 760px; }
 .ov-line { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .ov-line.ov-feed { stroke: var(--muted); stroke-width: 2.4; stroke-dasharray: 6 5; opacity: .75; }
-.ov-line.ov-bf { stroke: #f47230; } .ov-line.ov-eaf { stroke: #257de0; } .ov-line.ov-cc { stroke: #00a37f; } .ov-line.ov-in { stroke: #8a5cd0; }
-.ov-tip.ov-bf { fill: #f47230; } .ov-tip.ov-eaf { fill: #257de0; } .ov-tip.ov-cc { fill: #00a37f; } .ov-tip.ov-in { fill: #8a5cd0; }
+.ov-line.ov-bf { stroke: #f47230; } .ov-line.ov-eaf { stroke: #257de0; } .ov-line.ov-dri { stroke: #2f9e5f; } .ov-line.ov-cc { stroke: #0f93a8; } .ov-line.ov-in { stroke: #8a5cd0; }
+.ov-tip.ov-bf { fill: #f47230; } .ov-tip.ov-eaf { fill: #257de0; } .ov-tip.ov-dri { fill: #2f9e5f; } .ov-tip.ov-cc { fill: #0f93a8; } .ov-tip.ov-in { fill: #8a5cd0; }
 .ov-st { cursor: pointer; }
 .ov-st circle { fill: var(--card); stroke: var(--text); stroke-width: 3; }
 .ov-st .ov-hit { fill: transparent; }
@@ -56,6 +56,8 @@
 .ov-st:hover circle, .ov-st:focus-visible circle { fill: #ffd43b; }
 .ov-st:hover text, .ov-st:focus-visible text { text-decoration: underline; }
 .ov-st:focus-visible { outline: none; } .ov-st:focus-visible .ov-hit { stroke: var(--text); stroke-width: 2; }
+.ov-w1 { color: #c4501a; } .ov-w2 { color: #1f63ad; } .ov-w3 { color: #1d7a4f; }
+[data-theme="dark"] .ov-w1 { color: #f0956f; } [data-theme="dark"] .ov-w2 { color: #86b9f2; } [data-theme="dark"] .ov-w3 { color: #7fd3a6; }
 .ov-by circle { stroke-dasharray: 5 4; }
 .dp-chart.ov-wide { max-width: none; }
 @media (max-width: 720px) { .dp-chart.ov-wide { min-width: 760px; } .dp-chart.ov-wide text, .dp-chart.ov-wide .dp-tick { font-size: 13px; } }

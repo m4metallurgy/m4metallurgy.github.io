@@ -447,6 +447,10 @@ svg .hot:hover, svg .hot:focus-visible, svg .hot.is-open { filter: drop-shadow(0
   box-shadow: 0 3px 0 var(--ink);
 }
 .pop-btn:hover { transform: translateY(-1px); }
+/* which steelmaking route a machine belongs to: the same three colours as on the process pages */
+.pop-rt { display: inline-block; margin: 0 2px 6px 0; padding: 2px 9px; border-radius: 999px; background: #a8441f; color: #fff; font: 700 12px/1.5 var(--sans); }
+.pop-rt-scrap { background: #1f63ad; }
+.pop-rt-dri { background: #1d7a4f; }
 .pop-more { display: block; width: max-content; margin: 10px 0 0 2px; color: var(--accent-text); font: 700 13.5px/1.4 var(--sans); }
 .pop-list { margin: 0; padding: 0; list-style: none; }
 .pop-list li { padding: 7px 0; border-top: 1px dashed var(--line); }
@@ -1096,6 +1100,11 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
 .p3-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .p3-switch.p3-metal { background: rgba(43,38,34,.86); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .p3-switch.p3-metal button { padding: 6px 14px; font-size: 14px; }
+/* one line under the switch says what the chosen steel route is */
+.p3-note3 { position: absolute; left: 0; top: calc(100% + 6px); padding: 3px 11px; border-radius: 999px; background: rgba(255,255,255,.8); color: #2b2622; font: 700 12px/1.4 var(--sans); white-space: nowrap; }
+[data-theme="dark"] .p3-note3 { background: rgba(22,26,33,.8); color: #e9e1d5; }
+.p3-note3 > span { display: none; }
+.plant3d[data-steel-route="bof"] [data-rt="bof"], .plant3d[data-steel-route="scrap"] [data-rt="scrap"], .plant3d[data-steel-route="dri"] [data-rt="dri"] { display: inline; }
 .p3-bar-l .p3-title, .p3-bar-r .p3-title { display: none; }   /* eight metals: no room for titles beside the switches */
 @media (min-width: 701px) and (max-width: 1499px) { .p3-bar-l, .p3-bar-r { top: 56px; } }
 @media (min-width: 701px) and (max-width: 770px) { .p3-switch.p3-metal button { padding: 6px 11px; } }   /* no room for three switches in one row */
@@ -1104,7 +1113,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
   .plant3d { border-radius: 18px; }
   .p3-bar { top: 6px; gap: 4px; }
   .p3-bar-l { left: 6px; } .p3-bar-r { right: 6px; }
-  .p3-title, .p3-long { display: none; }
+  .p3-title, .p3-long, .p3-note3 { display: none; }
   .p3-switch button { padding: 3px 7px; font-size: 11px; }
   .p3-switch.p3-metal button { padding: 4px 10px; font-size: 12px; }
   .p3-bar-l, .p3-bar-r { top: 38px; }              /* the metal on top, its two switches in the row below */
@@ -1125,6 +1134,7 @@ button.wp-name:hover, button.wp-name:focus-visible { color: var(--accent-text); 
   .p3-bar-l, .p3-bar-r { top: 67px; }
 }
 /* where the two switches don't fit side by side, the second one goes to the empty floor at the bottom */
+@media (max-width: 400px) { .plant3d[data-metal="steel"] .p3-bar-r { top: auto; bottom: 6px; } }
 @media (max-width: 400px) { .plant3d[data-metal="cu"] .p3-bar-r { top: auto; bottom: 6px; } .plant3d[data-metal="cu"] .p3-bar-r button { padding: 3px 5px; } }
 @media (max-width: 360px) { .plant3d[data-metal="li"] .p3-bar-r { top: auto; bottom: 6px; } }
 @media (max-width: 380px) { .plant3d[data-metal="au"] .p3-bar-r, .plant3d[data-metal="si"] .p3-bar-r { top: auto; bottom: 6px; } }

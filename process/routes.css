@@ -1,0 +1,197 @@
+/* Pages of the three steel routes. Loads after aluminium.css and only adds what the moving drawings need. */
+@media (min-width: 721px) { .rm-page .pr-rx .pr-eq { width: 34%; } }
+.rm-fig { position: relative; }
+.rm-fig .rm-on { fill: #fff; font-weight: 700; }
+.rm-fig .rm-ond { fill: #1f1b17; font-weight: 700; }
+.rm-page .rm-fig .rm-dk text, .rm-page .rm-fig .rm-dk tspan { fill: #1f1b17; }
+.rm-fig .rm-t7 { font-size: 7px; }
+.rm-fig .rm-t8 { font-size: 8.5px; }
+.rm-fig .rm-t11 { font-size: 11px; }
+.rm-fig .rm-edge { stroke: #4b525c; stroke-width: 1.3; stroke-linejoin: round; }
+.rm-fig .rm-edged { stroke: #4a545f; stroke-width: 1.2; stroke-linejoin: round; }
+.rm-fig .rm-wall { fill: #7b8490; stroke: #4b525c; stroke-width: 1.3; stroke-linejoin: round; }
+.rm-fig .rm-line { fill: none; stroke: #4b525c; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.rm-fig .rm-bub { fill: #fff; fill-opacity: .8; stroke: #7f97ab; stroke-width: 1.2; }
+.rm-fig .rm-hotbub { fill: #fff6d8; fill-opacity: .75; stroke: #d08a3a; stroke-width: 1; }
+.rm-fig .rm-grain { fill: #3b3633; stroke: #14110f; stroke-width: .8; }
+.rm-fig .rm-rock { fill: #a79b8b; stroke: #6f665a; stroke-width: .8; }
+.rm-fig .rm-quartz { fill: #f0e4c4; stroke: #a8926a; stroke-width: .8; }
+.rm-fig .rm-zircon { fill: #d9a0a6; stroke: #7d4a50; stroke-width: .8; }
+.rm-fig .rm-rutile { fill: #a63b22; stroke: #55180b; stroke-width: .8; }
+.rm-fig .rm-sponge { fill: #9aa4ae; stroke: #59636e; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-atom { fill: #b6c0ca; stroke: #59636e; stroke-width: 1; }
+.rm-fig .rm-oxy { fill: #d9402f; stroke: #7c1a10; stroke-width: .8; }
+.rm-fig .rm-mgd { fill: #ffd08a; stroke: #b0641c; stroke-width: .9; }
+.rm-fig .rm-saltd { fill: #fff1df; stroke: #c98a52; stroke-width: .9; }
+.rm-fig .rm-tid { fill: #dfe5ea; stroke: #59636e; stroke-width: .8; }
+.rm-fig .rm-coal { fill: #26221f; stroke: #000; stroke-width: .6; }
+.rm-fig .rm-clb { fill: #dbe78f; fill-opacity: .85; stroke: #7f9a1e; stroke-width: 1; }
+.rm-fig .rm-white { fill: #fff; stroke: #97a3ae; stroke-width: .9; }
+.rm-fig .rm-hall { fill: #7c5cd6; stroke: #3d2a80; stroke-width: 1; }
+.rm-fig .rm-heavy { fill: #2d6a4f; stroke: #12382a; stroke-width: 1; }
+.rm-fig .rm-lid { fill: #f3b6d6; stroke: #a02f6e; stroke-width: 1; }
+.rm-fig .rm-nid { fill: #6fcf9a; stroke: #1f7a4e; stroke-width: 1; }
+.rm-fig .rm-cod { fill: #f08ba3; stroke: #a12f4e; stroke-width: 1; }
+.rm-fig .rm-mnd { fill: #d9c3e8; stroke: #7a5a92; stroke-width: 1; }
+.rm-fig .rm-cud { fill: #e2a07a; stroke: #8a4a2a; stroke-width: 1; }
+.rm-fig .rm-nad { fill: #fff; stroke: #8a97a5; stroke-width: 1; }
+.rm-fig .rm-spod { fill: #cfe0d2; stroke: #5f7a68; stroke-width: 1; }
+.rm-fig .rm-feld { fill: #f0d2c2; stroke: #a57c68; stroke-width: .9; }
+.rm-fig .rm-graph { fill: #34343a; stroke: #000; stroke-width: .7; }
+.rm-fig .rm-water { fill: #5aa9cc; }
+.rm-fig .rm-cond { fill: none; stroke: #d99a00; stroke-width: 3; stroke-linecap: round; }
+.rm-fig .rm-panel { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+.rm-fig .rm-inside { fill: #fff4e6; }
+.rm-fig .rm-soft { fill: #eef2f6; }
+.rm-fig .rm-ground { fill: #b9a98f; }
+.rm-fig .rm-bar { fill: var(--line); }
+[data-theme="dark"] .rm-fig .rm-inside { fill: #3a2a1c; }
+[data-theme="dark"] .rm-fig .rm-soft { fill: #2c3540; }
+[data-theme="dark"] .rm-fig .rm-line { stroke: #aab4bf; }
+
+/* streams: dashes that run along the line */
+.rm-fig .rm-flow { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 7; animation: rm-run 1.2s linear infinite; }
+.rm-fig .rm-fast { animation-duration: .6s; }
+@keyframes rm-run { to { stroke-dashoffset: -16; } }
+.rm-fig .rm-f-gas { stroke: #6f86a6; }
+.rm-fig .rm-f-hot { stroke: #e8590c; }
+.rm-fig .rm-f-water { stroke: #1f7fb8; }
+.rm-fig .rm-f-cl { stroke: #7f9a1e; }
+.rm-fig .rm-f-ti { stroke: #5f6b78; }
+.rm-fig .rm-f-slag { stroke: #8a5a34; }
+.rm-fig .rm-f-dark { stroke: #6b625a; }
+.rm-fig .rm-f-ticl { stroke: #b39a1c; }
+.rm-fig .rm-f-mg { stroke: #c8691f; }
+.rm-fig .rm-f-air { stroke: #3b8fd6; }
+.rm-fig .rm-f-green { stroke: #2f9e44; }
+.rm-fig .rm-f-beam { stroke: #7c5cd6; }
+.rm-fig .rm-f-li { stroke: #c2468a; }
+.rm-fig .rm-f-ni { stroke: #2f9e68; }
+.rm-fig .rm-f-co { stroke: #c8456b; }
+.rm-fig .rm-f-mn { stroke: #b9798a; }
+.rm-fig .rm-f-brine { stroke: #2f8aa3; }
+.rm-fig .rm-f-acid { stroke: #a8861f; }
+.rm-fig .rm-f-elec { stroke: #d99a00; }
+[data-theme="dark"] .rm-fig .rm-f-ti { stroke: #aab6c2; }
+[data-theme="dark"] .rm-fig .rm-f-cl { stroke: #b3c94d; }
+[data-theme="dark"] .rm-fig .rm-f-ticl { stroke: #dcc75a; }
+[data-theme="dark"] .rm-fig .rm-f-dark { stroke: #a39a90; }
+[data-theme="dark"] .rm-fig .rm-f-slag { stroke: #c08a5c; }
+[data-theme="dark"] .rm-fig .rm-sky0 { stop-color: #1d2b3b; }
+[data-theme="dark"] .rm-fig .rm-sky1 { stop-color: #3d5165; }
+.rm-stop .rm-flow { animation-play-state: paused; }
+
+/* the button that stops the drawing (added by routes.js) */
+.rm-play { position: absolute; top: 8px; right: 8px; z-index: 1; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font: 600 12.5px var(--sans); cursor: pointer; }
+.rm-play:hover { border-color: var(--accent); color: var(--accent-text); }
+.rm-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rm-fig .rm-flow { animation: none; } }
+@media print { .rm-play { display: none; } }
+
+/* more elements and minerals */
+.rm-fig .rm-nd { fill: #b79be0; stroke: #5a3f8f; stroke-width: 1; }
+.rm-fig .rm-pr { fill: #a6d58f; stroke: #4c7a3a; stroke-width: 1; }
+.rm-fig .rm-dy { fill: #ffd166; stroke: #946c10; stroke-width: 1; }
+.rm-fig .rm-ce { fill: #f4b183; stroke: #a35a2a; stroke-width: 1; }
+.rm-fig .rm-la { fill: #fff; stroke: #7c8794; stroke-width: 1; }
+.rm-fig .rm-sm { fill: #f2a0b5; stroke: #a13e5c; stroke-width: 1; }
+.rm-fig .rm-fe { fill: #a9b3be; stroke: #4b525c; stroke-width: 1; }
+.rm-fig .rm-bo { fill: #59b38a; stroke: #1e6446; stroke-width: 1; }
+.rm-fig .rm-th { fill: #c9d63f; stroke: #58600f; stroke-width: 1.2; }
+.rm-fig .rm-nh { fill: #8fd0e8; stroke: #2b7391; stroke-width: 1; }
+.rm-fig .rm-h2 { fill: #fff; stroke: #2f7fc4; stroke-width: 1.2; }
+.rm-fig .rm-bast { fill: #d99a5b; stroke: #7a4a1e; stroke-width: .9; }
+.rm-fig .rm-mona { fill: #b5651d; stroke: #5c2f0a; stroke-width: .9; }
+.rm-fig .rm-calc { fill: #f1ece2; stroke: #9b927f; stroke-width: .9; }
+.rm-fig .rm-cry { fill: #c3ccd5; stroke: #4f5964; stroke-width: 1.1; stroke-linejoin: round; }
+.rm-fig .rm-ndrich { fill: #6d5a96; stroke: #3b2c5e; stroke-width: .8; }
+.rm-fig .rm-axis { fill: none; stroke: #c92a2a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rm-fig .rm-north { fill: #d64545; stroke: #7d1f1f; stroke-width: 1.2; }
+.rm-fig .rm-south { fill: #3f74c9; stroke: #1d3f78; stroke-width: 1.2; }
+.rm-fig .rm-field { fill: none; stroke: #2f7fc4; stroke-width: 1.8; stroke-dasharray: 7 6; animation: rm-run 1.3s linear infinite; }
+.rm-stop .rm-field { animation-play-state: paused; }
+[data-theme="dark"] .rm-fig .rm-field { stroke: #7db8ec; }
+[data-theme="dark"] .rm-fig .rm-axis { stroke: #ff8787; }
+.rm-dk .rm-axis { stroke: #c92a2a !important; }
+@media (prefers-reduced-motion: reduce) { .rm-fig .rm-field { animation: none; } }
+
+/* one colour for each thing, used in every drawing */
+.rm-rx2 .pr-eq { width: 48%; }
+.rm-fig .rm-au { fill: #ffc933; stroke: #8a5f00; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-ag { fill: #f3f6f9; stroke: #7c8794; stroke-width: 1; }
+.rm-fig .rm-cu { fill: #e08a5a; stroke: #7e3c18; stroke-width: 1; }
+.rm-fig .rm-zn { fill: #b9c9dc; stroke: #4c6480; stroke-width: 1; }
+.rm-fig .rm-pb { fill: #8b8fa0; stroke: #474a58; stroke-width: 1; }
+.rm-fig .rm-hg { fill: #cfd8e2; stroke: #5b6a7a; stroke-width: 1; }
+.rm-fig .rm-cn { fill: #7cc79b; stroke: #22633f; stroke-width: 1; }
+.rm-fig .rm-pyr { fill: #d9bf62; stroke: #7a6118; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-asp { fill: #b8bcc4; stroke: #565c66; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-carb { fill: #34302d; stroke: #0f0d0c; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-bug { fill: #8fd06a; stroke: #356b1c; stroke-width: 1; }
+.rm-fig .rm-slg { fill: #5f8a6d; stroke: #25442f; stroke-width: 1; }
+.rm-fig .rm-f-au { stroke: #c58a12; }
+.rm-fig .rm-f-cn { stroke: #3a8f63; }
+[data-theme="dark"] .rm-fig .rm-f-au { stroke: #f2bf3a; }
+[data-theme="dark"] .rm-fig .rm-f-cn { stroke: #7cc79b; }
+.rm-fig .rm-si { fill: #4b6fae; stroke: #1f3560; stroke-width: 1; }
+.rm-fig .rm-ph { fill: #ffa94d; stroke: #9a5200; stroke-width: 1; }
+.rm-fig .rm-imp { fill: #b5532a; stroke: #5e2408; stroke-width: 1; }
+.rm-fig .rm-ald { fill: #c9b8ea; stroke: #64509a; stroke-width: 1; }
+.rm-fig .rm-cad { fill: #f3e08a; stroke: #8b7413; stroke-width: 1; }
+.rm-fig .rm-bond { fill: none; stroke: #8a97ab; stroke-linecap: round; }
+.rm-fig .rm-siq { fill: #8ea3c6; stroke: #33425e; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-sip { fill: #5f7296; stroke: #28344b; stroke-width: 1; stroke-linejoin: round; }
+.rm-fig .rm-fumed { fill: #fdfdfd; stroke: #8d97a5; stroke-width: .8; }
+.rm-fig .rm-elec { fill: #2f7fc4; stroke: #123d66; stroke-width: 1; }
+.rm-fig .rm-hole { fill: #fff; stroke: #d6336c; stroke-width: 2; }
+.rm-fig .rm-cuw { fill: none; stroke: #c4714a; stroke-width: 9; stroke-linecap: round; }
+.rm-fig .rm-wire { fill: none; stroke: #5f6975; stroke-width: 2; }
+.rm-fig .rm-grid { fill: none; stroke: #dfe5ec; stroke-width: 1.6; }
+.rm-fig .rm-sun { fill: #ffd43b; stroke: #e8a200; stroke-width: 1.4; }
+.rm-fig .rm-f-si { stroke: #4b6fae; }
+.rm-fig .rm-f-tcs { stroke: #4f9a48; }
+.rm-fig .rm-f-h2 { stroke: #2f7fc4; }
+.rm-fig .rm-f-fume { stroke: #8d97a5; }
+[data-theme="dark"] .rm-fig .rm-f-si { stroke: #8fb0ea; }
+[data-theme="dark"] .rm-fig .rm-f-tcs { stroke: #8fd487; }
+[data-theme="dark"] .rm-fig .rm-f-h2 { stroke: #7db8ec; }
+[data-theme="dark"] .rm-fig .rm-bond { stroke: #71809a; }
+.rm-fig .rm-cem { fill: #a8a199; stroke: #57514a; stroke-width: 1; stroke-linejoin: round; }
+
+/* the two electric routes */
+.rm-fig .rm-se { stroke: #3d444d; stroke-width: .7; stroke-linejoin: round; }
+.rm-fig .rm-arcl { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.rm-fig .rm-pipel { fill: none; stroke: #0f4d73; stroke-width: 1.2; }
+.rm-fig .rm-puff { fill: #aeb7c1; }
+.rm-fig .rm-steam { fill: #dfeefb; stroke: #a9c9e4; stroke-width: .6; }
+.rm-fig .rm-dustd { fill: #a9825f; stroke: #5e4227; stroke-width: .6; }
+.rm-fig .rm-tag circle { fill: var(--accent-fill); }
+.rm-fig .rm-tag text { fill: #fff; font: 700 12px var(--sans); }
+.rm-fig .rm-f-o2 { stroke: #3f74d0; }
+.rm-fig .rm-f-co2 { stroke: #7a6a5c; }
+.rm-fig .rm-f-dust { stroke: #9a7b5c; }
+.rm-fig .rm-f-steel { stroke: #e8720c; stroke-width: 5; }
+[data-theme="dark"] .rm-fig .rm-f-o2 { stroke: #8fb4f2; }
+[data-theme="dark"] .rm-fig .rm-f-co2 { stroke: #b3a292; }
+[data-theme="dark"] .rm-fig .rm-f-dust { stroke: #c8a583; }
+.rm-fig .rm-zone { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.rm-fig .rm-hotline { fill: none; stroke: #e8590c; stroke-width: 2.6; }
+.rm-fig .rm-coldline { fill: none; stroke: #2f7fc4; stroke-width: 2.6; }
+
+/* machine by machine */
+.pr-mach { list-style: none; margin: 0; padding: 0; }
+.pr-mach li { display: grid; grid-template-columns: 30px minmax(130px, 1.1fr) 2.2fr 2fr; gap: 4px 14px; align-items: baseline; padding: 11px 4px; border-top: 1px solid var(--line); }
+.pr-mach li:first-child { border-top: 0; }
+.pr-m-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--rt); color: var(--card); font: 700 13px var(--sans); }
+.pr-m-name { font-weight: 700; color: var(--rt); }
+.pr-m-num { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 720px) { .pr-mach li { grid-template-columns: 30px 1fr; } .pr-m-name, .pr-m-job, .pr-m-num { grid-column: 2; } .pr-m-n { grid-row: 1; } }
+.pr-over .rm-fig .rm-tag circle { fill: var(--rt); }
+[data-theme="dark"] .pr-over .rm-fig .rm-tag text { fill: #14202b; }
+
+.pr-over .pr-mach { padding: 0; margin: 0; }
+.pr-mach li { font-family: var(--sans); }
+.pr-mach li { font-size: 15px; line-height: 1.5; }
+.pr-m-num { font-size: 14px; }
+/* six facts: two rows of three */
+@media (min-width: 721px) { .rm-page .pr-glance { grid-template-columns: repeat(3, 1fr); } }

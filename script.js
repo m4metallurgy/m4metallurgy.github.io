@@ -135,8 +135,8 @@
     say(nextLine(outfit));
     if (next === 'plant') startReadouts(); else stopReadouts();
   }
-  // the explanation pages link back with index.html#plant (steel), #aluminium, #copper, #titanium, #battery-metals, #rare-earths, #gold or #silicon: open straight into plant mode
-  if (/^#(plant|aluminium|copper|titanium|battery-metals|rare-earths|gold|silicon)$/.test(location.hash)) setTimeout(function () { setMode('plant', true); }, 0);
+  // the explanation pages link back with index.html#plant (steel), #bf-bof, #scrap-eaf or #dri-eaf (steel, that route), #aluminium, #copper, #titanium, #battery-metals, #rare-earths, #gold or #silicon: open straight into plant mode
+  if (/^#(plant|bf-bof|scrap-eaf|dri-eaf|aluminium|copper|titanium|battery-metals|rare-earths|gold|silicon)$/.test(location.hash)) setTimeout(function () { setMode('plant', true); }, 0);
   var askedAt = 0;
   btn.addEventListener('click', function () {
     // in the plant Jerry stands right between the machines: one stray tap on him must not make the plant disappear
